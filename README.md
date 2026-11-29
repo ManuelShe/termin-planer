@@ -1,229 +1,104 @@
-# Zeitplaner
+# 🍕 Pizzaabend-Rechner
 
-Eine kleine Webapp für Termine: Aus der gewünschten Ankunftszeit rechnet sie aus, **wann man mit der Vorbereitung anfangen** und **wann man losgehen bzw. losfahren** muss – zu Fuß, mit dem Rad, Auto oder Bus – auch mit Zwischenstopps und weiteren Stationen unterwegs. Dazu erzeugt sie einen Text, den man in die Notizen des Kalendertermins kopiert. Ein Link in diesem Text öffnet später genau diesen Zeitplan wieder in der App.
+**Version 1.6**
 
-Seit Version 8.0 plant sie außerdem **Abläufe** – z. B. eine Feier, eine Veranstaltung oder einen Tag mit vielen Programmpunkten: wann mit welcher Vorbereitung beginnen, wann kommen die Gäste, wann ist welcher Programmpunkt.
+Eine kleine Web-App für den Pizzaabend mit vielen Gästen: Personenzahl eingeben, und die App berechnet Teig, Beläge, Einkaufsliste und einen Zeitplan bis zur ersten Pizza aus dem Gas-Pizzaofen.
 
-Die App läuft komplett im Browser auf Handy, Tablet und Computer – ohne Server, ohne Konto, ohne Installation.
+**Zur App:** https://DEINNAME.github.io/pizza-rechner/
+<!-- DEINNAME durch den eigenen GitHub-Namen ersetzen -->
+
+---
 
 ## Funktionen
 
-**Weg oder Ablauf**
-- Oben in den Einstellungen: „Was planst du?“ – **🚗 Weg** (wie bisher) oder **📋 Ablauf**. Umschalten legt einen neuen Plan an (mit „Rückgängig“)
-- Im Ablauf gibt es statt Stationen **Punkte**: Orga, Programmpunkt, Fester Zeitpunkt, Pause, Weg und Ende – jeweils mit Dauer (auch „ca.“), „Fest um“ und frei wählbarem Symbol (Haken, Einkaufen, Werkzeug, Kochen, Essen, Mikrofon, Musik, Feier, Foto, Geschenk, Auto …)
-- **Abstand danach:** Zeit zwischen dem Ende eines Punkts und dem nächsten Punkt, auch „ca.“ (Link-Kürzel `q`). „bis …“ im Ablauf ist immer das Ende der Dauer; bleibt bis zum nächsten festen Zeitpunkt noch Zeit, steht „… frei“ dabei
-- **Gleichzeitig mit dem Punkt davor:** beginnt zur selben Zeit und verschiebt die Zeiten danach nicht (z. B. Dekorieren, während das Essen vorbereitet wird)
-- **Orga** ist alles, was man selbst davor und danach erledigt (Einkaufen, Aufbau, Abbau …). Das Klemmbrett oben blendet alle Orga-Punkte aus bzw. wieder ein (im Link gespeichert); erledigte Orga-Punkte verschwinden automatisch einzeln
-- **Beispiele:** Leerer Ablauf, Feier / Fest, Veranstaltung. Eigene Vorlagen merken sich, ob sie Weg oder Ablauf sind
-- Jeder Punkt zeigt Beginn und „bis …“; die Zusammenfassung lautet z. B. „7 Std. 50 Min. gesamt · 10 Punkte“
-- Im Läuft-Modus (Ortsmarke) heißen die Knöpfe **„Gestartet“** und **„Fertig“** – dauert ein Punkt länger, rutscht alles danach mit
-- Bis zu 20 Stationen bzw. Punkte
+- **Navigationsleiste:** Bleibt oben stehen und führt direkt zu Einstellungen, Pizzen, Zeitplan, Einkauf, Rezept, Mise en place und Hinweisen; der aktuelle Bereich ist markiert.
+- **Teigrechner:** Neapolitanischer Pizzateig mit 63 % Wasser und 20 h kalter Gare. Die App berechnet die Mengen für die eingestellte Personenzahl (Erwachsene und Kinder) und den Hunger.
+  - **Teiglinggewicht:** Wird automatisch passend zu Gästezahl und Ofengröße (12 oder 16 Zoll) gewählt oder lässt sich frei einstellen.
+  - **Salz:** üblich (30 g pro kg Mehl) oder weniger (20 g pro kg).
+  - **Hefe:** Trockenhefe oder Frischhefe.
+  - **Kneten:** mit Maschine, aufgeteilt in mehrere Durchgänge, mit Anzeige der erwarteten Knetzeit, oder von Hand mit eigener Knetzeit pro Portion.
+- **Teigboxen:** Zeigt, wie die Teiglinge gleichmäßig auf die Boxen verteilt werden. Reichen die Boxen nicht, werden die vorhandenen voll belegt und die fehlenden gemeldet.
+- **Pizzasorten:**
+  - Die Sorten werden je nach Personenzahl automatisch ausgewählt, von Margherita bis Hawaii, mit Dessertpizza zum Schluss.
+  - Die Anzahl pro Sorte lässt sich manuell festlegen; die übrigen Pizzen werden automatisch auf die anderen Sorten verteilt.
+  - Eigene Pizzen mit eigenen Zutaten lassen sich anlegen.
+  - Unter „Details“ stehen die Zutatenmengen pro Pizza und insgesamt.
+  - Käse: Fior di Latte, geriebener Pizzakäse oder gemischt.
+- **Einkaufsliste:**
+  - Mengen in Packungsgrößen, zum Abhaken.
+  - Eigene Einträge sind möglich.
+  - Die Liste lässt sich kopieren.
+- **Zeitplan:**
+  - Alle Schritte vom Einkaufen bis zur letzten Pizza mit Uhrzeit. Voreingestellt ist der nächste mögliche Samstag.
+  - Einzelne Schritte lassen sich verlängern, aber nicht unter ihre Mindestzeit kürzen.
+  - Schritte werden abgehakt. Der erste offene Schritt ist hervorgehoben, beim Öffnen scrollt die App direkt dorthin.
+  - Links führen zu Einkaufsliste, Rezept und Mise en place.
+- **Rezept und Mise en place** als Checklisten zum Abhaken.
+- **Druckansicht** auf 4 Seiten: Überblick mit Zeitplan, Einkaufsliste, Teigrezept, Pizzen mit Mise en place.
+- **Automatisches Speichern:** Jede Eingabe wird sofort auf dem Gerät gespeichert. Mit „Neu“ gelten wieder die Standardwerte.
+- **Als Datei speichern / Datei öffnen** (Menü „Datei“): Einstellungen samt Häkchen als `.json`-Datei sichern, auf ein anderes Gerät übertragen oder an andere weitergeben.
+- **QR-Code scannen:** Geteilte Pläne direkt in der App per Kamera einlesen oder Link einfügen.
+- **Jahreszeit:** Zeitplan und Hinweise passen sich automatisch an Winter, Sommer und Übergangszeit an.
+- **Video-Anleitungen:** Links zu den passenden Stellen im Video von *Tim – Brot mit Ei* (Dehnen und Falten, Rund schleifen, Ausziehen).
+- **Teilen:** Link oder QR-Code erzeugen. Wer ihn öffnet, bekommt dieselben Einstellungen samt Termin, auf Wunsch auch die Häkchen; sie ersetzen dort die gespeicherten Einstellungen. Die Daten stecken komprimiert im Link (hinter dem `#`) und werden an keinen Server geschickt.
+- **Offline nutzbar** und als App installierbar.
 
-**Bis wann?**
-- Bei fester Uhrzeit lässt sich auch der **Tag** wählen (7 Tage vorher … gleicher Tag … 7 Tage später) – für Pläne über mehrere Tage; im Ablauf steht dann z. B. „(Folgetag, Sa 28.11.)“. Im Link vorne an der Uhrzeit: `u11000` = nächster Tag 10:00, `u90800` = Vortag 08:00, sonst 6-stellig mit 50 + Tag, z. B. `u471000` = 3 Tage vorher 10:00
-- Bei Stationen und Punkten mit fester Uhrzeit lässt sich zusätzlich ein Ende als Uhrzeit eintragen („bis“, auch „ca.“ und mit eigenem Tag – z. B. Hotel bis übermorgen 10:00) – Aufenthalt bzw. Dauer ergeben sich daraus und das Auswahlfeld verschwindet
+## Als App installieren
 
-**Verspätungen an allen folgenden Stationen**
-- Jede nicht feste Station zeigt im Kästchen die gesamte Abweichung vom ursprünglichen Plan (+ rot / − grün); feste Termine nur, wenn man voraussichtlich zu spät kommt oder später bzw. früher wieder losgeht
+| Gerät | So geht's |
+|---|---|
+| Android (Chrome) | Seite öffnen → Menü ⋮ → **App installieren** bzw. **Zum Startbildschirm hinzufügen** |
+| iPhone / iPad (Safari) | Seite öffnen → Teilen → **Zum Home-Bildschirm** |
+| PC (Chrome / Edge) | Installations-Symbol rechts in der Adressleiste |
 
-**Plan aus Link öffnen**
-- In den Einstellungen ganz unten: einen geteilten Link (oder den ganzen Notiztext) einfügen und „Öffnen“ – der Plan öffnet sich in der App (mit „Rückgängig“). Praktisch, wenn ein Link sonst im Browser statt in der installierten App aufgeht
-
-**Übersichtsbalken** unter dem Ablauf
-- Abschnitte in zeitlicher Reihenfolge mit Dauer („30 Min.“, „1:30 Std.“) und Symbol, soweit der Platz reicht
-- Weg: Vorbereitung, **Fahrt** (Bus/Bahn/Flug, hellrot), Weg, **Puffer** (hell schraffiert, auch Luft vor einer festen Uhrzeit), **Vor Ort** (Zeit vor Ort und Aufenthalt zusammen)
-- **Verspätungen** dunkel schraffiert in der Farbe der Phase, in der sie entstanden sind (z. B. gelb, wenn die Vorbereitung länger gedauert hat); früher dran: grün
-- Zeitachse mit Beginn, festen Uhrzeiten (gelbe Striche) und Ende; ein Strich „Jetzt“ zeigt, wo man gerade steht, erledigte Abschnitte werden blasser
-
-**Anzeige**
-- Kopfzeile mit „Vorbereiten um“ und „Los um“, jeweils mit Countdown („noch 1 Std. 5 Min.“)
-- Oben rechts eine gemeinsame Taste mit **Einstellungen**, **Ortsmarke** (Unterwegs-Modus, siehe unten) und **Kleiderbügel** – der Bügel blendet alle Vorbereitungen aus bzw. ein (wird im Link gespeichert). Sind alle Vorbereitungen vorbei, blendet der Ablauf sie automatisch aus („Vorbereitung erledigt ✓“); ein Tipp auf den Bügel zeigt sie kurz wieder
-- Nach Stationen mit Aufenthalt oder Puffer fügt die App automatisch „Weiter“ bzw. „Weiter spätestens“ mit Uhrzeit ein – im Ablauf in derselben Zeile wie die Station („bis 17:20“), im Notiztext als eigene Zeile
-- Ablauf aller Schritte mit **senkrechtem Fortschrittsbalken**, der sich mit der Zeit füllt; ein Punkt zeigt, wo man gerade steht
-- Bei jedem Schritt steht, wie lange es noch dauert („in 25 Min.“) bzw. wie lange er her ist; der nächste Schritt ist hervorgehoben
-- **Aufteilungsbalken** ganz unten im Ablauf: farbig in zeitlicher Reihenfolge Vorbereitung, Weg, Zeit vor Ort (z. B. durch „zuvor ankommen“ oder Puffer) und Aufenthalt, darunter die Summen und die Gesamtzeit
-- Warnung, wenn man zu spät ankommen würde oder ein Zwischenstopp zu knapp ist
-
-**Teilen und Kalender**
-- **In den Kalender:** erstellt eine Kalenderdatei (.ics) mit Titel, Datum und dem Notiztext. Der Termin beginnt mit „Los“ und endet mit der letzten Station; Erinnerungen gibt es zur Vorbereitung, bei „Los“ und bei jedem „Weiter“. Auf dem Handy die Datei öffnen und „Hinzufügen“ wählen
-- **Teilen:** öffnet das Teilen-Menü des Handys (WhatsApp, Mail, Notizen …) mit einer Kurzinfo zum Termin und dem Link (siehe „Link teilen mit Kurzinfo“)
-- **Nur Link teilen:** teilt wirklich nur den Link zum Zeitplan, ohne Text
-- **QR-Code:** zeigt den Link zum Zeitplan als großen QR-Code – zum Scannen mit einem anderen Handy (wo kein Teilen-Menü da ist, wird er kopiert). Bei einer lokal geöffneten Datei gibt es keinen Link
-- **Text kopieren** für die Notizen eines vorhandenen Termins
-- **Drucken** (Drucker-Symbol beim Ablauf, neben Glocke und „Display anlassen“): druckt Kopf mit Zeiten, den Ablauf mit senkrechtem Balken und Symbolen sowie den Aufteilungsbalken – ohne Notiztext und Countdown
-
-**Einstellungen** (öffnen sich über das Symbol oben rechts als kompaktes Seitenpanel)
-- Oben im Panel stehen immer die voraussichtlichen Zeiten (Vorbereiten, Los, letzte Station), jede Station zeigt ihre berechnete Uhrzeit – so sieht man beim Planen sofort, was sich ändert
-- **Neu** legt einen frischen Zeitplan an – mit einer Vorbereitung (15 Min.) und einem Termin (mit „Rückgängig“)
-- **Vorlagen:** den aktuellen Plan unter einem Namen speichern (z. B. „Schule“) und später mit einem Tipp wieder laden – mit Stationen, Vorbereitung, Puffer, Route und Wiederholung, aber ohne Datum. Gleicher Name überschreibt die Vorlage, ✕ löscht sie. Vorlagen liegen nur im Browser des jeweiligen Geräts Das Disketten-Symbol neben einer Vorlage überschreibt sie mit den aktuellen Einstellungen (mit „Rückgängig“).
-- **Titel des Termins** (optional), z. B. „Zahnarzt“
-- **Datum** (optional) über einen Kalender. Ohne Datum gilt der Plan für heute – oder für morgen, wenn er heute schon vorbei ist
-- **Wiederholung** (optional): täglich, werktags (Mo–Fr), wöchentlich an ausgewählten Tagen, monatlich oder jährlich – ab dem gewählten Datum bzw. ab heute. Die App zeigt dann immer den nächsten Termin, im Kalender entsteht ein Serientermin
-- **Stationen** (bis zu 12), alle vom gleichen Typ. Für jede Station stellt man ein:
-  - **Bezeichnung** – jede Kategorie hat ihr eigenes Symbol im Fortschrittsbalken:
-
-    | Kategorie | Wofür | Symbol |
-    |---|---|---|
-    | Vorbereitung | zu Hause fertig werden, z. B. anziehen, Tasche packen – nur „benötigte Zeit“, mit Vorschlägen für die Beschreibung. Die Beschreibung ersetzt „Vorbereiten“; Uhrzeit klein und grau | kleiner Punkt |
-    | Los | Hier geht es los, z. B. „von zu Hause“, „vom Büro“ – optional mit fester Uhrzeit, ohne Aufenthalt | Pfeil |
-    | Zwischenstopp | kurz etwas erledigen | kleiner Punkt |
-    | Termin | Ziel mit Uhrzeit und Dauer | Zielflagge – steht davor eine Zeile „Ankommen“ (durch „zuvor ankommen“ oder nach Bus/Bahn), Kalender und die Flagge bei „Ankommen“ |
-    | Beginn | Beginn einer Veranstaltung | immer Play-Zeichen (die Flagge steht bei „Ankommen“) |
-    | Treffen | mit jemandem verabredet | zwei Personen |
-    | Abholen | jemanden abholen | Person |
-    | Bringen | jemanden irgendwo hinbringen | Person mit Pfeil |
-    | Haltestelle | Bus oder Bahn – die feste Uhrzeit ist die Abfahrt; optional „Ankunft um“. Dann zeigt die Station in den Einstellungen Fahrzeit, Ankunft, Weg zum nächsten Punkt und den Puffer bis zur nächsten festen Uhrzeit (Puffer = was über das eingestellte „vorher da sein“ hinaus übrig bleibt). Schnellwahl „Verspätung: Abfahrt“ direkt an der Station (auch zugeklappt) | Bus |
-    | Abflug | Flug – die feste Uhrzeit ist der Abflug, vorbelegt mit 2 Std. vorher da sein (Einchecken, Sicherheitskontrolle). Schnellwahl „Verspätung“ für den Abflug | Flugzeug |
-    | Ankunft | Ankunft von Bus, Bahn oder Flug zu fester Uhrzeit. Direkt nach „Haltestelle“ oder „Abflug“ ergibt sich die Fahr- bzw. Flugzeit automatisch aus beiden Uhrzeiten. Eine spätere Ankunft stellst du mit der Verspätung zwischen Abflug/Haltestelle und Ankunft ein | Pfeil nach unten |
-    | Pause | Rast auf langen Wegen (im Balken eigene Farbe) | Tasse |
-    | Rückweg | Heimweg als letzte Station – eine Beschreibung (z. B. „Oma“) ersetzt „Zu Hause“ | Haus |
-    | Individuell | alles andere, Name über die Beschreibung | Punkt |
-
-  - **Beschreibung** (optional), z. B. „Bäcker“ – bei „Individuell“ ist das der Name der Station
-  - **Details** (optional), z. B. Adresse, Raum oder Ansprechpartner – stehen im Ablauf, im Ausdruck und im Notiztext unter der Station
-  - **Fest um:** eine feste Uhrzeit (mindestens eine Station braucht eine)
-  - **Zeit bis hierhin:** Wegzeit (zu Fuß, mit Rad, Auto, Bus …) bzw. Abstand zur Station davor (bei der ersten: ab Los), beim Rückweg „Zeit für den Rückweg“
-  - **Puffer für den Weg** (außer bei Vorbereitungen): +5 bis +30 Min. oder +10 bis +50 % auf die Wegzeit zu dieser Station, z. B. für Stau, Parkplatzsuche oder Umsteigen. Prozent-Puffer werden auf volle 5 Min. aufgerundet
-  - **zuvor ankommen:** so viele Minuten vor der Uhrzeit der Station dort sein, z. B. 15 Min. vor Beginn. Im Ablauf erscheint dann automatisch eine Zeile „Ankommen“
-  - **Gründe fürs Früher-da-sein** (erscheinen, sobald „zuvor ankommen“ eingestellt ist, mehrere wählbar): z. B. Parkplatzsuche, Fußweg vom Parkplatz, Puffer, Treffpunkt, Anmeldung, Einlass, Einchecken, Sicherheitskontrolle, Ticket holen, Garderobe, Umziehen, Aufwärmen, Platz suchen oder Material aufbauen – dazu ein eigener Grund als Freitext. Sie stehen dann bei „Ankommen“ im Ablauf und im Notiztext
-  - **Aufenthalt**
-  - **ca.** bei „Zeit bis hierhin“ und „Aufenthalt“: die Dauer ist nur geschätzt. Alle Zeiten, die sich daraus ergeben, stehen dann mit „ca.“ da – bis zur nächsten Station mit fester Uhrzeit
-- Stationen stehen zugeklappt und kompakt untereinander (Uhrzeit, Name, Kurzinfo); ein Tipp klappt eine Station zum Bearbeiten auf. Zwischen den Stationen stehen Abfahrts-, Ankunfts- und Wegzeiten, die sich beim Ändern sofort anpassen
-- **Aufenthalt:** steht standardmäßig auf 0 – nur bei Zwischenstopp (10 Min.), Abholen (5 Min.) und Pause (20 Min.) gibt es einen Startwert. Beim Wechsel der Kategorie wird ein solcher Startwert nicht mitgenommen
-- **Aufenthalt „Ende fest“:** Danach geht es wirklich weiter – wie bei der Haltestelle rücken alle flexiblen Zeiten danach nach vorne (z. B. „Ankommen“ bei der nächsten Station), feste Uhrzeiten bleiben.
-- **Name statt „Los um“:** Ist die erste Station ohne Weg dorthin erreichbar (Zeit bis hierhin „–“), steht oben ihr Name (z. B. „Treffen Hbf“) statt „Los um“
-- **„Los“ übernimmt:** Liegt zwischen dem automatischen „Los“ und der ersten Station keine Zeit (Zeit bis hierhin „–“), entfällt die automatische Zeile „Los“ und diese Station ist der Startpunkt (Countdown, Kalender-Beginn). Eine Station der Kategorie „Los“ bekommt den Pfeil, andere behalten ihr Symbol
-- Mit **+** zwischen zwei Stationen lässt sich dort eine neue einfügen (ganz oben eine Vorbereitung)
-- **Verspätungen – drei Schnellwahlen:** (1) **zwischen zwei Stationen** (⏱ im Zwischenraum, in den Einstellungen): „so viele Minuten später unterwegs“ – Stau, später losgekommen, Bus/Bahn kommt später an. Ab da rücken flexible Zeiten nach hinten, feste Uhrzeiten bleiben (dort wird der Puffer kleiner, reicht er nicht, warnt die App). (2) **später losgekommen** – im Zwischenraum nach dem automatischen „Los“ gibt es zwei Knöpfe: ⏱ **Los** (später losgekommen) und ⏱ **an** (unterwegs aufgehalten, später angekommen); überall sonst genügt ein Knopf: Die Los-Zeit oben und im Ablauf wird ersetzt, alles danach rückt nach hinten. (3) **an Haltestelle/Abflug** („Verspätung: Abfahrt/Abflug“, auch zugeklappt): Bus, Bahn oder Flug fährt später ab. „Los“ und alles davor bleiben wie geplant. Im Ablauf werden die betroffenen Uhrzeiten durchgestrichen und durch die neuen in **Rot** ersetzt, dazu „+10 Min.“ neben dem Namen
-- **Drucken auf iPhone/iPad als Web-App:** Apple erlaubt in Home-Bildschirm-Web-Apps kein Drucken (der Druck-Dialog öffnet sich dort nicht). Die App zeigt stattdessen einen Hinweis: „Teilen“ schickt den Ablauf als Bild (A4) ins Teilen-Menü, dort „Drucken“ wählen; alternativ Link kopieren und in Safari öffnen
-- **Ohne feste Uhrzeit:** Hat keine Station eine feste Uhrzeit, rechnet die App von der letzten Station rückwärts. Statt Uhrzeiten steht dann überall, wie viel vorher (z. B. „0:45“ mit „vorher“ darunter = 45 Min. vor der letzten Station; im Notiztext „0:45 vorher“). Die letzte Station steht ohne Zeit direkt an der Linie. Countdown und Kalenderdatei gibt es dann nicht
-- **Symbol wählbar:** Bei „Individuell“ lässt sich das Symbol im Fortschrittsbalken aussuchen (Punkt, Zielflagge, Pfeil, Kalender, Bus, Tasse, Haus, Stern, Einkaufen, Sport, Buch, Herz, Ort …), bei „Ankunft“ zwischen Pfeil auf Strich und Zielflagge (Link-Kürzel `x`, ab 16: Nummer des Symbols)
-- **„ca.“ bei fester Uhrzeit:** Neben „Fest um“ lässt sich „ca.“ anhaken (z. B. Ende eines Spiels). Die Uhrzeit und die Zeiten, die davon abhängen, erscheinen dann mit „ca.“ (Link-Kürzel `x`, Bit 8)
-- **Erwartete Ankunft:** Passt eine feste Uhrzeit nicht mehr (Verspätung oder zu knapp geplant), steht unter der gelben Uhrzeit in Rot „erwartet 18:10“ und beim Namen ein rotes Kästchen „10 Min. zu spät“, ebenso im Hinweis oben. Ohne feste Uhrzeit verschiebt eine Verspätung die letzte Station; dort steht „Verspätung erwartet: voraussichtlich … später da“
-- **Verspätungen im Notiztext:** eine eigene Zeile „Verspätung: …“ nennt, wo sie entsteht (z. B. „20 Min. später los“, „unterwegs zu Bäcker +10 Min.“, „Abfahrt Bus +5 Min.“) und was daraus folgt („Termin 9 Min. zu spät (erwartete Ankunft 18:09 Uhr)“); verschobene Zeilen nennen zusätzlich die geplante Zeit
-- **Aufteilungsbalken:** Ist die Vorbereitung ausgeblendet (per Knopf oder automatisch, weil sie vorbei ist), fehlt sie auch im Balken und in der Gesamtzeit
-- **„Los“ nach einem Aufenthalt:** Im Zwischenraum nach einer Station mit Aufenthalt gibt es wie nach dem automatischen „Los“ zwei Knöpfe: ⏱ **Los** (dort später/früher losgekommen – „weiter um …“ wird ersetzt) und ⏱ **an** (unterwegs aufgehalten). „Bin los“ im Unterwegs-Modus trägt genau diesen Wert ein und nimmt ein „ca.“ beim Aufenthalt heraus („Bin da“ entsprechend beim Weg dorthin) (Link-Kürzel `a` bei der Station, ab 1000 = früher)
-- **Früher dran (Minuszeiten):** Die Verspätungs-Knöpfe zwischen den Stationen (und „Los“ nach den Vorbereitungen) bieten auch Minuszeiten (−1 bis −60 Min.). Flexible Zeiten rücken dann nach vorne und werden **grün** angezeigt (alte Zeit durchgestrichen, grünes Kästchen „−10 Min.“); vor festen Uhrzeiten wächst der Puffer. Im Notiztext steht „Früher dran: 10 Min. früher los …“. Auch „Bin da“ trägt Früher-da-sein so ein (Link: `v1010` = 10 Min. früher)
-- **Unterwegs-Modus** (Ortsmarke oben): Im Ablauf erscheinen Knöpfe „Bin los“ bzw. „Bin da“, bei der Haltestelle „Abgefahren“ und „Angekommen“, bei Stationen mit Aufenthalt „Bin da“ und „Bin los“ (in einem gemeinsamen Rahmen; auf schmalen Handys untereinander). Antippen vergleicht die aktuelle Uhrzeit mit der geplanten und trägt die Abweichung automatisch als Verspätung ein („später los“ bzw. Verspätung auf dem Weg zu dieser Station) – mit „Rückgängig“. Früher da verringert eine eingetragene Verspätung. Nur mit fester Uhrzeit und am Tag des Termins
-- **Erinnerungen** (Glocke beim Ablauf): Benachrichtigung zum Vorbereiten, 5 Min. vor „Los“ und zu „Los“. Funktioniert, solange die App geöffnet ist (am besten zusammen mit „Display anlassen“); auf iPhone/iPad nur als Web-App vom Home-Bildschirm (ab iOS 16.4). Zuverlässige Erinnerungen auch bei geschlossener App gibt es über „In den Kalender“
-- **Neuladen ohne Verlust:** Wurde der Plan über einen Link geöffnet, führt die App den Link in der Adresszeile automatisch mit. Ein versehentliches Neuladen behält so alle Änderungen, auch eingetragene Verspätungen
-- **Station gelöscht?** Unten erscheint kurz „Rückgängig“
-- **„Display anlassen“** (neben „Ablauf“): Das Display geht nicht aus, solange der Zeitplan offen ist; nochmal tippen schaltet es wieder ab. Der Knopf erscheint nur, wenn der Browser das kann (z. B. Chrome, Edge, Safari ab iOS 16.4)
-- **Link teilen mit Kurzinfo** (Knopf „Teilen“): kurzer Text über dem Link –
-  ```
-  📅 Name
-  🗓️ Donnerstag, 26.11.2026
-  🕒 Termin Arzt 18:00 (an 18:10) · Zu Hause 18:40
-
-  ⚠️ Verspätung: 20 Min. später los.
-  👉 Ganzer Plan zum Antippen:
-  ```
-  Zeile 3 nennt alle Stationen mit fester Uhrzeit (bei Verspätung mit neu berechneter Ankunft) und die letzte Station; die Verspätungszeile erscheint nur bei Bedarf (bei mehreren: „Mehrere Verspätungen (bis zu +15 Min.)“, früher dran: „✅ Früher dran …“)
-- **Farben der Uhrzeiten:** feste Uhrzeiten in einem gelben, abgerundeten Kasten, verschobene (verspätete) Uhrzeiten rot, berechnete schwarz; ungefähre Uhrzeiten („ca.“) stehen in einem gestrichelten Kasten ohne Füllung, feste ca.-Uhrzeiten in einem hellgelben Kasten mit gestricheltem gelben Rahmen
-- Stationen lassen sich mit ↑ und ↓ umsortieren und mit ✕ entfernen
-- **Link zur Route** (optional), z. B. aus Google Maps oder Apple Karten über „Teilen“ kopiert. In der App erscheint dann der Button „Route öffnen“
-- **Link für Infos** (optional) mit kurzer Beschreibung, wofür er ist (z. B. „Einladung“). In der App erscheint ein Button mit dieser Beschreibung, im Notiztext eine eigene Zeile
-- **QR-Codes beim Drucken:** Route und Info-Link stehen auf dem Ausdruck (auch im Bild für iPhone/iPad) zusätzlich als QR-Code. Die QR-Codes erzeugt die App selbst, ohne Internetdienst
-- Notiztext mit oder ohne Symbole, mit oder ohne Link
-
-Die App rechnet von den Stationen mit fester Uhrzeit aus rückwärts bzw. vorwärts. Liegen zwei feste Uhrzeiten hintereinander, zeigt sie den Puffer – oder warnt, wenn es zu knapp wird. Die letzten Einstellungen merkt sich der Browser.
-
-### Beispiel für den Notiztext
-
-```
-Termin: Elternabend 7b
-Datum: Donnerstag, 03.12.2026
-
-Vorbereiten: 14:15 Uhr (15 Min.)
-Los: 14:30 Uhr (Weg 15 Min.)
-Zwischenstopp Bäcker: 14:45 Uhr (Aufenthalt 10 Min.)
-Weiter: 14:55 Uhr (Weg 25 Min.)
-Termin: 15:20 Uhr
-Beginn: 15:30 Uhr
-
-Route: https://maps.app.goo.gl/AbC123xyz
-
-Zeitplan öffnen: https://<benutzername>.github.io/termin-planer/#ztb14y15b3n15y10b6n25b2u1530n10d20261203r1.Elternabend%207b.https%3A%2F%2Fmaps%2Eapp%2Egoo%2Egl%2FAbC123xyz..B%C3%A4cker
-```
-
-Tippt man im Kalender auf den Link, öffnet sich die App mit dem kompletten Zeitplan – inklusive Titel, Datum, Stationen und Route. Links aus älteren Versionen der App funktionieren weiterhin.
-
-## Auf GitHub Pages veröffentlichen
-
-1. Auf GitHub ein neues **öffentliches** Repository anlegen, z. B. `termin-planer`.
-2. ZIP-Datei entpacken und alle Dateien hochladen (*Add file → Upload files*, alle Dateien auf einmal auswählen, dann *Commit changes*). Es gibt keine Unterordner – alles liegt direkt im Hauptverzeichnis.
-3. Im Repository *Settings → Pages* öffnen.
-4. Unter *Build and deployment* bei *Source* „Deploy from a branch“ wählen, Branch `main` und Ordner `/ (root)` einstellen und speichern.
-5. Nach ein bis zwei Minuten ist die App erreichbar unter
-   `https://<benutzername>.github.io/termin-planer/`
-
-Der Link im Notiztext passt sich automatisch an diese Adresse an – es muss nichts eingetragen werden.
-
-### Update einspielen
-
-Neue Version einfach wieder über *Add file → Upload files* hochladen und die alten Dateien überschreiben. Wer die App auf dem Home-Bildschirm hat, bekommt die neue Version beim nächsten Öffnen mit Internetverbindung.
-
-### Eigene Adresse fest eintragen (optional)
-
-Soll der Link immer auf eine bestimmte Adresse zeigen (z. B. eine eigene Domain), trägt man sie oben im Skript von `index.html` ein:
-
-```js
-const LINK_URL = 'https://meine-domain.de/termin-planer/';
-```
-
-## Als App auf dem Home-Bildschirm
-
-- **iPhone / iPad (Safari):** Teilen-Symbol → *Zum Home-Bildschirm*
-- **Android (Chrome):** Menü ⋮ → *Zum Startbildschirm hinzufügen* bzw. *App installieren*
-
-Die App öffnet sich dann ohne Browserleiste und funktioniert nach dem ersten Aufruf auch ohne Internetverbindung.
-
-## Aufbau des Links
-
-Hinter dem `#` stehen alle Einstellungen. Zuerst ein Block aus Buchstaben und Zahlen, der mit `zt` beginnt, danach – durch Punkte getrennt – der Titel, ggf. der Route-Link und die Beschreibungen der Stationen.
-
-| Kürzel | Bedeutung | Beispiel |
-|---|---|---|
-| `m` | `m0` = Vorbereitungen ausgeblendet, `m2` = Ablauf (statt Weg), `m3` = Ablauf mit ausgeblendeter Orga | `m0` |
-| `p` / `c` | nur in älteren Links: Vorbereitungszeit – wird beim Öffnen zur Station „Vorbereitung“ | `p15` |
-| `b` | neue Station: 2 Beginn, 3 Zwischenstopp, 4 Individuell, 5 Rückweg, 6 Termin, 7 Abholen, 8 Haltestelle, 9 Pause, 10 Bringen, 11 Treffen, 12 Abflug, 13 Ankunft, 14 Vorbereitung, 15 Los; Ablauf: 16 Programmpunkt, 17 Fester Zeitpunkt, 18 Weg, 19 Ende, 20 Orga (0 und 1 aus älteren Links werden zu Termin) | `b6` |
-| `u` | feste Uhrzeit der Station (hhmm) | `u1400` |
-| `n` | Minuten nach der vorherigen Station (Wegzeit) | `n30` |
-| `y` | Aufenthalt in Minuten | `y10` |
-| `e` | zuvor ankommen (Minuten vor der Uhrzeit der Station) | `e15` |
-| `o` | Gründe fürs Früher-da-sein als Summe: 1 Parkplatzsuche · 2 Fußweg vom Parkplatz · 3 Puffer · 4 Treffpunkt · 5 Anmeldung · 6 Einlass · 7 Einchecken · 8 Sicherheitskontrolle · 9 Ticket holen · 10 Garderobe · 11 Umziehen · 12 Aufwärmen · 13 Platz suchen · 14 Material aufbauen – jeder Grund n zählt 2^(n−1), z. B. Parkplatzsuche + Fußweg = 1 + 2 = 3 | `o3` |
-| `z` | Haltestelle: Ankunft nach der Fahrt (hhmm) | `z0805` |
-| `a` | Haltestelle/Abflug: Verspätung der Abfahrt in Minuten | `a10` |
-| `v` | Verspätung auf dem Weg zu dieser Station in Minuten (nach Haltestelle/Abflug: spätere Ankunft); vor der ersten Station: so viele Minuten später losgekommen. Ab 1000: so viel früher (`v1005` = 5 Min. früher) | `v10` |
-| `x` | Bits (addiert): 1 = Zeit bis hierhin ca., 2 = Aufenthalt ca., 4 = Aufenthalt „Ende fest“, 8 = feste Uhrzeit ca.; dazu 16 × Nummer des gewählten Symbols; 1024 = gleichzeitig mit dem Punkt davor; 2048 = Abstand danach ca.; 4096 = Ende als Uhrzeit („bis“, Aufenthalt bzw. Dauer ergibt sich aus fester Uhrzeit und `y`) | `x4` |
-| `l` | Details vorhanden – sie stehen hinter den Beschreibungen (und ggf. den eigenen Gründen) | `l1` |
-| `t` | eigene Gründe vorhanden – sie stehen dann hinter den Beschreibungen der Stationen | `t1` |
-| `d` | Datum (jjjjmmtt) | `d20261203` |
-| `w` | Wiederholung: 1 täglich, 2 werktags, 3 wöchentlich, 4 monatlich, 5 jährlich | `w3` |
-| `k` | Wochentage bei wöchentlich (Mo = 1, Di = 2, Mi = 4 … So = 64, addiert) | `k6` |
-| `i` | Symbole im Notiztext an | `i1` |
-| `r` | Links vorhanden (Bits): 1 = Route, 2 = Info-Link; sie stehen hinter dem Titel, der Info-Link gefolgt von seiner Beschreibung | `r3` |
-| `f` / `s` | Puffer für den Weg zur Station in Minuten / in Prozent | `f10`, `s20` |
-| `g` / `h` | nur in älteren Links: Puffer für alle Wege – wird beim Öffnen auf die Stationen verteilt | `g10` |
+Nach dem ersten Öffnen mit Internet funktioniert die App auch ohne Netz.
 
 ## Dateien
 
 | Datei | Zweck |
 |---|---|
-| `index.html` | Die komplette App (HTML, CSS und JavaScript in einer Datei) |
-| `manifest.webmanifest` | Name, Farben und Symbole für „Zum Home-Bildschirm“ |
-| `sw.js` | Service Worker für die Offline-Nutzung |
-| `icon-192.png`, `icon-512.png`, `icon-maskable-512.png`, `apple-touch-icon.png` | App-Symbole |
-| `red-hat-*.woff2` | Schriften (lokal, ohne Google Fonts) |
-| `OFL-LICENSE.txt` | Lizenz der Schriften (SIL Open Font License) |
-| `README.md` | Diese Beschreibung |
+| `index.html` | Die komplette App (HTML, CSS und JavaScript in einer Datei, inkl. QR-Code-Bibliotheken *qrcode-generator* von Kazuhiko Arase, MIT-Lizenz, und *jsQR* von Cosmo Wolfe, Apache-2.0-Lizenz) |
+| `manifest.webmanifest` | App-Name, Farben und Icons für die Installation |
+| `sw.js` | Service Worker: speichert die App für die Offline-Nutzung |
+| `icon-192.png`, `icon-512.png`, `icon-180.png` | App-Icons (Android bzw. iOS) |
 
-`index.html` funktioniert auch allein, z. B. lokal geöffnet. Dann enthält der Notiztext keinen Link, die Offline-Funktion entfällt und ohne die `.woff2`-Dateien daneben wird eine Systemschrift verwendet.
+## Veröffentlichen mit GitHub Pages
+
+1. Alle Dateien in das Repository hochladen, direkt ins Hauptverzeichnis und nicht in einen Unterordner.
+2. **Settings → Pages**: als Branch `main` und als Ordner `/ (root)` wählen, dann **Save**.
+3. Nach 1–2 Minuten ist die App unter `https://DEINNAME.github.io/REPO-NAME/` erreichbar.
+
+## Aktualisieren
+
+Um die App zu aktualisieren, reicht es, die neue `index.html` hochzuladen und die alte zu überschreiben. Die App holt sich die neue Version beim nächsten Öffnen mit Internet von selbst. Sollte das einmal nicht klappen, die Versionsnummer in `sw.js` erhöhen (`pizzaabend-v1` → `pizzaabend-v2`).
 
 ## Datenschutz
 
-Die App sendet keine Daten an einen Server und lädt nichts von fremden Diensten – auch die Schriften (Red Hat Display und Red Hat Text, SIL Open Font License) liegen mit im Repository. Die letzten Einstellungen werden nur im Browser des jeweiligen Geräts gespeichert (`localStorage`). Was im Link steht (Titel, Zeiten, Route, Beschreibungen der Stationen), landet in der Termin-Notiz und – beim Öffnen – im Browserverlauf.
+Die App hat kein Konto und keinen Server und erfasst keine Daten. Einstellungen und Häkchen werden nur im Browser des jeweiligen Geräts gespeichert (`localStorage`). Jedes Gerät hat deshalb seinen eigenen Stand.
+
+## Grundrezept
+
+| Zutat | Menge pro 1 kg Mehl |
+|---|---|
+| Mehl Typ 00 (11–15 % Protein) | 1000 g |
+| Wasser | 630 g |
+| Salz | 30 g (oder 20 g) |
+| Trockenhefe / Frischhefe | 1 g / 3 g |
+
+Kneten → dehnen und falten → 15 min ruhen lassen → portionieren → 20 h im Kühlschrank → 3 h bei Raumtemperatur → bei 400–450 °C 60–90 s backen.
+
+Die Belagsmengen sind Richtwerte für eine Pizza aus einem 280-g-Teigling und werden an das gewählte Teiglinggewicht angepasst.
 
 ## Versionen
 
-Ganz unten in der App steht die Versionsnummer; antippen zeigt die Änderungen der letzten Versionen. Format **Hauptversion.Unterversion** (z. B. 3.9): Bei einer größeren Änderung (neue Funktion, neues Konzept) steigt die erste Zahl und die zweite beginnt bei 0 (3.9 → 4.0), bei einer kleinen Änderung (Korrektur, Feinschliff) steigt die zweite Zahl (3.9 → 3.10). Bei jeder neuen Version `APP_VERSION` und die Liste `CHANGES` in `index.html` sowie `CACHE` in `sw.js` (gleiche Nummer) anpassen.
+Die Änderungen lassen sich auch in der App nachlesen: unten auf die Versionsnummer tippen.
+
+| Version | Datum | Änderungen |
+|---|---|---|
+| 1.6 | 29.11.2026 | QR-Code-Scanner in der App (mit Kamera) und Feld „Link einfügen“ · Knöpfe Teilen, Scannen, Drucken, Neu und Datei jetzt oben; „Zum Zeitplan“ und die untere Leiste entfallen · „Als Datei speichern“ öffnet den Speichern-Dialog (PC) bzw. das Teilen-Menü (Handy) · Termin der ersten Pizza wird gespeichert · Jahreszeit wird automatisch berücksichtigt (Akklimatisieren, Vorheizen, Lagerung, Wasser) · Zeitplan: „Teig ansetzen“ und „Pizza backen“ als je ein Punkt, jeder Schritt mit „bis“-Zeit, Vorbereiten und Aufräumen eingeplant · Mehr Zeit fürs Backen (ca. 3,5 min pro Pizza) · Mise en place frei planbar (bis max. 8 h vorher) · Mehl pro Durchgang manuell einstellbar · Teigverlust realistischer (ca. 5 %, bei kleinen Mengen mehr) · Mehr Tomatensoße (100 g pro Pizza); wahlweise passierte Tomaten · Pizzen: erst Zutaten, darunter das Anrichten; Reserve-Pizzabrot mit aufgeführt; Crudo e Rucola vor Tonno; Dessert nur manuell · Mise en place: sinnvolle Reihenfolge, ungefähre Stückzahlen und für welche Pizzen · Video-Links (Tim – Brot mit Ei) zu Dehnen und Falten, Rund schleifen, Ausziehen · Reserve-Teiglinge sehen aus wie die anderen; „Einstellungen“ springt ganz nach oben · Ausdruck: größere Pizzentabelle; Häkchen immer aktuell, auch beim Teilen standardmäßig dabei |
+| 1.5 | 26.11.2026 | Navigationsleiste mit Markierung des aktuellen Bereichs · neue Reihenfolge der Bereiche · „Zurück zum Zeitplan“ entfällt · Datei-Menü nicht mehr abgeschnitten |
+| 1.4 | 25.11.2026 | Teilen per Link und QR-Code (auf Wunsch mit Häkchen) · Ausdruck zeigt abgehakte Einträge, Häkchen in der Datei mitgespeichert · automatisches Speichern · Symbole für Teilen, Drucken, Neu und Datei · Teigboxen: vorhandene zuerst voll belegen · anklickbare Versionsnummer mit Änderungsübersicht |
+| 1.3 | 22.11.2026 | „Zurück zum Zeitplan“ nach einem Sprung aus dem Zeitplan |
+| 1.2 | 22.11.2026 | Kneten von Hand mit eigener Knetzeit; erwartete Knetzeit bei Maschine |
+| 1.1 | 22.11.2026 | Button „Zum Zeitplan“ |
+| 1.0 | 22.11.2026 | Erste Version |
