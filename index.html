@@ -74,7 +74,7 @@ h1{font:800 clamp(28px,4.6vw,44px)/1.05 "Red Hat Display",sans-serif;margin:0;te
 .dep b{display:block;font:800 clamp(56px,11vw,100px)/1 "Red Hat Display",sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap}
 .dep b span{color:var(--sun)}
 .dep .cd{display:inline-block;margin-top:8px;padding:3px 12px;border-radius:999px;background:rgba(0,0,0,.18);font-weight:700;font-size:15px;white-space:nowrap}
-.ready b{font-size:clamp(38px,6.5vw,62px);color:rgba(255,255,255,.9)}
+.dep.ready b{font-size:clamp(38px,6.5vw,62px);color:rgba(255,255,255,.9)}
 @media(max-width:760px){.dep{text-align:left}}
 /* mit „Vorbereiten um“ brauchen die beiden Uhrzeiten mehr Platz → früher unter den Titel */
 @media(max-width:1060px){.top .in:has(#readyBox:not(.hide)){grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"info btn" "times times"}.top .in:has(#readyBox:not(.hide)) .dep{text-align:left}}
@@ -167,6 +167,8 @@ h2{font:600 22px/1.2 "Red Hat Display",sans-serif;margin:0}
 .was{display:block;font:700 14px/1.1 "Red Hat Display",sans-serif;color:var(--muted);text-align:right;text-decoration-thickness:2px}
 .plan li time.moved,.plan li.fixed time.moved,.plan .t2 b.moved{color:var(--red)}
 .plan li time.moved.earlier,.plan li.fixed time.moved.earlier,.plan .t2 b.moved.earlier{color:var(--green)}
+/* verschobene feste Uhrzeit im gelben Kasten: dunkleres Rot/Grün, damit es lesbar bleibt (hell und dunkel) */
+.plan li.fixed time.moved .tv{color:#b0241a}.plan li.fixed time.moved.earlier .tv{color:#11622f}
 .lateb.earlyb{background:var(--green);color:light-dark(#fff,#0e2716)}
 .t2 s{margin-right:4px;font-weight:500;color:var(--muted);text-decoration-thickness:2px}
 .lateb{display:inline-block;max-width:calc(100% - 6px);margin:2px 0 0 6px;padding:1px 7px;border-radius:9px;line-height:1.3;background:var(--red);color:#fff;font-size:12px;font-weight:700;vertical-align:2px}
@@ -188,16 +190,19 @@ h2{font:600 22px/1.2 "Red Hat Display",sans-serif;margin:0}
 .sbar i svg{flex:none;width:13px;height:13px}
 .sbar i b{flex:none;font-size:11.5px;font-weight:700;white-space:nowrap;line-height:1}
 .sbar i.noic svg,.sbar i.nolab b{display:none}
-.sbar .c-prep{color:#1d1f26}.sbar .c-stay{color:light-dark(#fff,#1d1f26)}.sbar .c-pause{color:light-dark(#1d1f26,#fff)}.sbar .c-prog{color:light-dark(#fff,#14203a)}
+.sbar .c-prep{color:light-dark(#fff,#14203a)}.sbar .c-stay{color:#1d1f26}.sbar .c-pause{color:#1d1f26;box-shadow:inset 0 0 0 1.5px light-dark(#cfd1d6,transparent)}.sbar .c-buf{color:#fff}
 .sbw{position:relative}
 .sbar i.done{opacity:.35}
-.sbar .c-buf,.sleg .c-buf::before{background:repeating-linear-gradient(135deg,var(--c) 0 3px,light-dark(#fbe2df,#3b1d1a) 3px 6px)!important}
+/* Puffer: einfach grau · früher dran: grüner Rahmen über dem Balken */
+.sfr i{position:absolute;top:-3px;bottom:-3px;border:2.5px solid #2f9e55;border-radius:8px;box-sizing:border-box;pointer-events:none}
+.sleg .c-early::before{background:transparent!important;box-shadow:inset 0 0 0 2px #2f9e55}
+.sleg .c-pause::before{box-shadow:inset 0 0 0 1px light-dark(#b9bbc2,transparent)}
 .sbar .c-late{background:repeating-linear-gradient(135deg,var(--p,#e5483b) 0 4px,color-mix(in srgb,var(--p,#e5483b) 50%,#000) 4px 7px)!important}
 /* Legende: neutral (weiß/dunkel schraffiert) – passt zu Verspätungen in jeder Phasenfarbe */
 .sleg .c-late::before{background:repeating-linear-gradient(135deg,#fff 0 2.5px,#3a3d47 2.5px 4.5px)!important;box-shadow:inset 0 0 0 1px rgba(0,0,0,.3)}
 /* Verspätung in der Farbe der Phase, in der sie entstanden ist */
-.ph-c-prep{--p:var(--sun)}.ph-c-drive{--p:var(--red)}.ph-c-ride{--p:light-dark(#f08a80,#b9463c)}.ph-c-stay{--p:light-dark(#3a3d47,#d9d6cf)}.ph-c-wait{--p:light-dark(#6b6e79,#aeaba4)}.ph-c-pause{--p:light-dark(#f0a49b,#8f3b33)}.ph-c-prog{--p:light-dark(#3d6fd6,#7aa2f2)}
-.sbar .c-late.ph-c-prep{color:#1d1f26}.sbar .c-late.ph-c-stay{color:light-dark(#fff,#1d1f26)}
+.ph-c-prep{--p:light-dark(#3d6fd6,#7aa2f2)}.ph-c-drive{--p:var(--red)}.ph-c-ride{--p:light-dark(#f08a80,#b9463c)}.ph-c-stay{--p:var(--sun)}.ph-c-buf{--p:light-dark(#9a9ca4,#6b6e79)}.ph-c-pause{--p:#fff}
+.sbar .c-late.ph-c-stay,.sbar .c-late.ph-c-pause{color:#1d1f26}.sbar .c-late.ph-c-prep{color:light-dark(#fff,#14203a)}
 .sbar .c-late b{padding:2px 5px;border-radius:7px;background:var(--p,#e5483b)}   /* Dauer gut lesbar auf der Schraffur */
 .sticks i{position:absolute;top:-3px;bottom:-3px;width:3px;margin-left:-1.5px;border-radius:2px;background:var(--fixMark);box-shadow:0 0 0 1.5px var(--card)}
 .snow{position:absolute;top:-6px;bottom:-6px;width:3px;margin-left:-1.5px;border-radius:2px;background:var(--ink);box-shadow:0 0 0 1.5px var(--card)}
@@ -209,9 +214,11 @@ h2{font:600 22px/1.2 "Red Hat Display",sans-serif;margin:0}
 .sleg span{white-space:nowrap}
 .stotal{margin:6px 0 0;font-size:14px;color:var(--muted)}
 .sleg span::before{content:"";display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px;vertical-align:-1px;background:var(--c)}
-.c-prep{--c:var(--sun)}.c-drive{--c:var(--red)}.c-ride{--c:light-dark(#f08a80,#b9463c)}.c-buf{--c:light-dark(#f0a49b,#8f3b33)}.c-late{--c:#e5483b}.c-prog{--c:light-dark(#3d6fd6,#7aa2f2)}.c-early{--c:#2f9e55}.c-stay{--c:light-dark(#3a3d47,#d9d6cf)}.c-wait{--c:light-dark(#6b6e79,#aeaba4)}.c-pause{--c:light-dark(#f0a49b,#8f3b33)}
+.c-prep{--c:light-dark(#3d6fd6,#7aa2f2)}.c-drive{--c:var(--red)}.c-ride{--c:light-dark(#f08a80,#b9463c)}.c-buf{--c:light-dark(#9a9ca4,#6b6e79)}.c-late{--c:#e5483b}.c-early{--c:#2f9e55}.c-stay{--c:var(--sun)}.c-pause{--c:#fff}
 @media(prefers-reduced-motion:reduce){.sbar i{transition:none}}
-.plan li.ready time{font-size:24px;color:light-dark(#55585f,#b3b5bc)}
+.plan li.ready time{font-size:21px;color:light-dark(#7a7d86,#9a9da6)}
+.plan li.ready .t2,.plan li.ready .t2 b{color:light-dark(#7a7d86,#9a9da6)}   /* Vorbereitung/Orga: kleiner und grau */
+.plan li.ready.fixed time:not(.moved){color:var(--fix)}   /* feste Orga-Uhrzeit: dunkel auf Gelb, gut lesbar */
 .plan .cd{font-size:14px;line-height:1.3;font-weight:700;max-width:15em;justify-self:end;text-align:center;padding:4px 10px;border-radius:12px;background:var(--soft);color:var(--ink);overflow-wrap:break-word}
 .plan li.next .cd{background:var(--red);color:#fff}
 .plan li.done .cd{background:none;color:var(--muted);font-weight:500;padding-inline:0}
@@ -314,6 +321,27 @@ dialog.sheet[open]{animation:slide .25s ease}
 .gap .gright{flex:none;display:flex;align-items:center;gap:6px;margin-left:auto;max-width:100%;flex-wrap:wrap;justify-content:flex-end}
 .gap .wds{flex-wrap:wrap;justify-content:flex-end}
 .gap[hidden]{display:none}
+/* Ablauf: weitere Optionen einklappbar */
+.st:not(.advon) .adv{display:none!important}
+.st:not(.advon) .advv{visibility:hidden}
+.advbtn{grid-column:1/-1;justify-self:start;margin-top:4px;padding:8px 2px;border:0;background:none;color:var(--muted);font:700 14px "Red Hat Text",sans-serif;cursor:pointer}
+.advbtn:hover{color:var(--ink)}
+/* freie Zeit / zu knapp in der Zeile zwischen zwei Punkten */
+.gfree{display:inline-block;padding:1px 8px;border-radius:9px;background:var(--soft);color:var(--ink);font-weight:700}
+.gtight{display:inline-block;padding:1px 8px;border-radius:9px;background:var(--red);color:#fff;font-weight:700}
+.fixb{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.fixb button{min-height:32px;padding:2px 10px;border:1.5px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);font:700 13px "Red Hat Text",sans-serif;cursor:pointer}
+.fixb button:hover{border-color:var(--ink)}
+.gap .fixb{flex-basis:100%;margin-top:2px}
+/* Verschieben per Ziehen */
+.st{position:relative}
+.drag{position:absolute;top:8px;right:6px;width:30px;height:40px;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:18px;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;border-radius:8px}
+.drag:hover{background:var(--soft);color:var(--ink)}
+.stsum{padding-right:32px}
+.drag svg{width:14px;height:20px;fill:currentColor}
+.st.dragging{z-index:5;opacity:.92;box-shadow:0 10px 30px rgba(0,0,0,.35);cursor:grabbing}
+.stations{position:relative}
+.dropline{position:absolute;left:0;right:0;height:3px;border-radius:2px;background:var(--red);pointer-events:none;z-index:6}
 /* Verspätung: schon in der zugeklappten Haltestelle */
 .delay{display:flex;align-items:flex-start;gap:8px;margin:2px 0 2px 4px;font-size:13px;font-weight:700;color:var(--muted)}
 .delay .dlt{display:flex;align-items:center;gap:5px;min-height:34px;flex:none}
@@ -330,6 +358,7 @@ dialog.sheet[open]{animation:slide .25s ease}
 .wd{padding-right:6px}
 .wd.on{border-color:var(--red);color:var(--red)}
 .wd.on.early{border-color:var(--green);color:var(--green)}
+.dctl{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}   /* Verspätung auf der Startseite (Unterwegs-Modus) */
 .st2 .exact{grid-column:1/-1;flex-direction:row;align-items:center;gap:8px;min-height:36px;font-size:13px;font-weight:500;color:var(--muted);cursor:pointer}
 .st2 .exact b{color:var(--ink)}
 .st2 .exact input{width:20px;min-height:20px;height:20px;padding:0;margin:0;flex:none;accent-color:var(--red)}
@@ -429,13 +458,14 @@ details.more summary{cursor:pointer;font-weight:700;min-height:44px;display:flex
   .top{background:none;color:#1d1f26;border-bottom:2px solid #e5483b;margin-bottom:6mm}
   .top .in{grid-template-areas:"info times";grid-template-columns:minmax(0,1fr) auto}
   .hbtns,.notecard,.routebtn,.warn+.flow .nowdot,#nowdot,.fill,.plan .cd,.dep .cd,dialog{display:none!important}
-  .dep b{font-size:34pt}.ready b{font-size:24pt;color:#55585f}
+  .dep b{font-size:34pt}.dep.ready b{font-size:24pt;color:#55585f}
   .dep b span{color:#e5483b}
   .grid{max-width:none;display:block}
   .card{border:0;padding:0}
   .plan li{break-inside:avoid;padding:8px 0}
   .plan li.done time,.plan li.done .k,.plan li.done .d,.plan li.done .t2{color:inherit}
   .plan li.ready time{color:#55585f}
+  .plan li.ready.fixed time:not(.moved){color:var(--fix)}
   /* senkrechter Balken und Punkte beim Drucken direkt an den Zeilen (unabhängig vom Seitenlayout) */
   #track,#dots,.snow{display:none!important}
   .sbar i.done{opacity:1}
@@ -446,7 +476,7 @@ details.more summary{cursor:pointer;font-weight:700;min-height:44px;display:flex
   .plan li:only-child::before{display:none}
   .pdot,.pdot.done{background:#fff;border-color:#dcd8d0}.pdot.ico,.pdot.ico.done{color:#1d1f26}
   .split{break-inside:avoid}
-  .plan li::before,.pdot,.sbar i,.sticks i,.sleg span::before,.dot,.plan li.fixed time,.plan li.fixed time .tv,.plan time.moved,.lateb{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .plan li::before,.pdot,.sbar i,.sticks i,.sfr i,.sleg span::before,.dot,.plan li.fixed time,.plan li.fixed time .tv,.plan time.moved,.lateb{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 }
 </style>
 </head>
@@ -493,7 +523,7 @@ details.more summary{cursor:pointer;font-weight:700;min-height:44px;display:flex
     <ol class="plan" id="plan"></ol>
    </div>
    <div class="split" id="split" aria-label="Aufteilung der Zeit">
-    <div class="sbw"><div class="sbar" id="sbar"></div><div class="sticks" id="sticks" aria-hidden="true"></div><span class="snow hide" id="snow" title="Jetzt"></span></div>
+    <div class="sbw"><div class="sbar" id="sbar"></div><div class="sfr" id="sfr" aria-hidden="true"></div><div class="sticks" id="sticks" aria-hidden="true"></div><span class="snow hide" id="snow" title="Jetzt"></span></div>
     <div class="saxis" id="saxis" aria-hidden="true"></div>
     <div class="sleg" id="sleg"></div>
     <p class="stotal" id="stotal"></p>
@@ -625,7 +655,8 @@ details.more summary{cursor:pointer;font-weight:700;min-height:44px;display:flex
    <span class="lt" id="stLt">Stationen</span>
    <div class="stations" id="stations"></div>
    <button type="button" class="addst" id="addSt">+ Station hinzufügen</button>
-   <p class="hint hide" id="stHintA">Mindestens ein Punkt braucht eine feste Uhrzeit, z. B. „Gäste kommen“ um 18:00 – alles andere rechnet die App davon aus: was davor liegt rückwärts, was danach kommt vorwärts. „Gleichzeitig“ stellt einen Punkt neben den davor (z. B. Kuchen backen, während aufgeräumt wird), ohne die Zeiten danach zu verschieben. „Orga“ ist alles, was man selbst davor und danach erledigt – das Klemmbrett oben blendet es aus.</p>
+   <p class="hint hide" id="stHintA">Mindestens ein Punkt braucht eine feste Uhrzeit, z. B. „Gäste kommen“ um 18:00 – alles andere rechnet die App davon aus. Mit „Schließt an“ (unter „Weitere Optionen“) legst du fest, ob ein Punkt direkt nach einem anderen beginnt oder passend vor einem anderen endet – z. B. „Teiglinge reinholen“ 3 Std. vor dem Essen. Orga endet standardmäßig vor dem Punkt danach, alles andere beginnt nach dem Punkt davor. Ist Zeit frei, steht sie zwischen den Punkten; das + daneben füllt die Lücke. „Orga“ ist alles, was man selbst davor und danach erledigt – das Klemmbrett oben blendet es aus. Punkte lassen sich am Griff ⠿ rechts verschieben.</p>
+   <p class="hint">Verspätungen und „früher dran“ trägst du auf der Startseite ein: oben auf die Ortsmarke („Bin da“) tippen.</p>
    <p class="hint" id="stHint">Mindestens eine Station braucht eine feste Uhrzeit – alles andere rechnet die App davon aus. „Zeit bis hierhin“ ist die Wegzeit (zu Fuß, mit Rad, Auto, Bus …) bzw. der Abstand zur Station davor (bei der ersten Station ab „Los“). Für den Heimweg als letzte Station „Rückweg“ wählen. Bei „Haltestelle“ ist die feste Uhrzeit die Abfahrt von Bus oder Bahn.</p>
   </div>
 
@@ -680,6 +711,45 @@ const AT = t => t === 'task' || t === 'mark' || t === 'way' || t === 'end' || t 
 const am = () => state.mode === 'a';   // Ablauf-Modus
 /* Ablauf: „Orga“-Punkte (Einkaufen, Aufbau, Abbau …) lassen sich wie die Vorbereitung beim Weg ausblenden */
 const isOrga = (S, k) => !!S[k] && S[k].type === 'aprep';
+/* Ablauf: „Weitere Optionen“ (ca., Tag, bis, Schließt an) – offen, wenn dort etwas eingestellt ist oder selbst aufgeklappt */
+const advMap = new WeakMap();
+const advSet = s => !!(s.untilCa || +s.day || s.until || s.snap || (!am() && (s.buf || (s.exact && EXACTOK(s.type)) || (s.early && (s.why || s.whyx)))));
+const advOn = s => advMap.has(s) ? advMap.get(s) : advSet(s);
+const advBtn = s => `<button type="button" class="advbtn" data-act="adv" aria-expanded="${advOn(s)}">${advOn(s) ? 'Weniger Optionen ▴' : 'Weitere Optionen ▾'}</button>`;
+/* Ablauf: „Schließt an“ – an den Punkt davor ('p') oder an den Punkt danach ('n'); Voreinstellung: Orga → danach, sonst davor */
+const snapDef = s => s.type === 'aprep' ? 'n' : 'p';
+const snapNext = s => (s.snap === 'n' || s.snap === 'p' ? s.snap : snapDef(s)) === 'n';
+// Index des festen Zeitpunkts, an den sich Punkt i anschließen kann (davor und danach muss es einen geben), sonst -1
+function snapTo(S, i){
+  if(state.mode !== 'a' || !S[i] || S[i].fixed || S[i].par || S[i].type === 'end') return -1;
+  const fx = s => s.fixed && toMin(s.time) !== null;
+  let a = i - 1; while(a >= 0 && !fx(S[a])) a--;
+  let b = i + 1; while(b < S.length && !fx(S[b])) b++;
+  return a >= 0 && b < S.length ? b : -1;
+}
+/* Ablauf: „Abstand danach … bis Punkt X“ – die Punkte dazwischen laufen ganz normal der Reihe nach;
+   X beginnt frühestens so viel nach dem Ende des Punkts (verschiebt sich ggf. nach hinten). Parallele Punkte gibt es nicht mehr. */
+function sideOf(S){ return Array(S.length).fill(-1); }
+// Ablauf: Mindestabstand bis zu einem späteren Punkt – Punkt a → Ziel x und Abstand G
+function gapLinks(S){
+  const out = [];
+  if(state.mode !== 'a') return out;
+  S.forEach((s, a) => { const m = Math.min(+s.gapTo || 1, S.length - 1 - a); if(m > 1 && +s.before > 0 && !(s.par && a)) out.push({a, x: a + m, g: +s.before, ca: !!s.beforeCa}); });
+  return out;
+}
+// Beginn eines parallelen Punkts: Ende des Bezugspunkts, dann die parallelen Punkte nacheinander
+function sideStart(c, S, side, k, plan, depth = 0){
+  const st = state.stations[k], ab = +st.alignBack || 0;
+  if(ab > 0 && k - ab >= 0 && depth < 20){   // richtet sich nach einem frei gewählten Punkt davor (Beginn bzw. Ende) + Abstand
+    const j = k - ab, sj = state.stations[j];
+    const b = side[j] >= 0 ? sideStart(c, S, side, j, plan, depth + 1) : (plan ? c.plan.arr[j] : c.arr[j]);
+    const e = b + (+sj.stay || 0) + (side[j] < 0 && !plan ? c.ld[j] || 0 : 0);
+    return (st.alignBegin ? b : e) + (+st.before || 0);
+  }
+  const a = side[k]; let t = (plan ? c.plan.arr[a] : c.arr[a]) + (+S[a].stay || 0) + (plan ? 0 : c.ld[a] || 0);
+  for(let j = a + 1; j < k; j++) if(side[j] === a) t += +S[j].stay || 0;
+  return t;
+}
 const hasOrga = () => am() && state.stations.some((s, k) => isOrga(state.stations, k));
 let orgaDone = 0, orgaNext = 0;   // erledigte (automatisch ausgeblendete) Orga-Punkte · Ende des nächsten
 // Kategorien mit fester Abfahrt (Bus/Bahn, Flugzeug): die Uhrzeit ist die Abfahrt, danach geht es sofort weiter
@@ -776,7 +846,7 @@ function cleanRoute(x){
   if(/^[\w-]+(\.[\w-]+)+(\/\S*)?$/.test(x)) return ('https://' + x).slice(0, 1500);
   return '';
 }
-const station = (o = {}) => ({par:false, beforeCa:false, until:'', untilCa:false, untilDay:0, day:0, type:'stop', desc:'', fixed:false, time:'', after:0, before:0, stay:0, early:0, why:0, whyx:'', info:'', afterCa:false, stayCa:false, buf:'', arr2:'', delay:0, wdelay:0, exact:false, timeCa:false, icon:'', ...o});
+const station = (o = {}) => ({gapTo:1, snap:'', par:false, beforeCa:false, until:'', untilCa:false, untilDay:0, day:0, type:'stop', desc:'', fixed:false, time:'', after:0, before:0, stay:0, early:0, why:0, whyx:'', info:'', afterCa:false, stayCa:false, buf:'', arr2:'', delay:0, wdelay:0, exact:false, timeCa:false, icon:'', ...o});
 /* Puffer für den Weg zu einer Station: '' | m5 (Minuten) | p10 (Prozent) */
 const BUFS = [['','kein'],['m5','+5 Min.'],['m10','+10 Min.'],['m15','+15 Min.'],['m20','+20 Min.'],['m30','+30 Min.'],['p10','+10 %'],['p20','+20 %'],['p30','+30 %'],['p50','+50 %']];
 const bufText = b => (BUFS.find(x => x[0] === b) || ['',''])[1];
@@ -839,7 +909,14 @@ function syncUntil(s){ if(useUntil(s)){ const d = () => toMin(s.until) + (+s.unt
   s.stay = Math.max(0, d()); s.stayCa = !!s.untilCa; } }   // Ende mit Tag (z. B. Hotel bis übermorgen)
 function normalize(){
   const S = state.stations;
-  S.forEach(s => { s.day = DAYS.includes(+s.day) ? +s.day : 0; s.untilDay = DAYS.includes(+s.untilDay) ? +s.untilDay : s.day; });
+  S.forEach(s => { if(s.snapFlip !== undefined){ s.snap = s.snapFlip ? (snapDef(s) === 'n' ? 'p' : 'n') : ''; delete s.snapFlip; } s.gapTo = clamp(+s.gapTo || 1, 1, 8); s.day = DAYS.includes(+s.day) ? +s.day : 0; s.untilDay = DAYS.includes(+s.untilDay) ? +s.untilDay : s.day; });
+  // „Abstand gilt bis“ gibt es nicht mehr: der Mindestabstand wird zum „Abstand danach“ an passender Stelle (je nach „Schließt an“)
+  if(state.mode === 'a'){ const fx = j => S[j].fixed && toMin(S[j].time) !== null, F0 = S.findIndex((x, j) => fx(j));
+    S.forEach((s, a) => { const m = Math.min(+s.gapTo || 1, S.length - 1 - a); if(m > 1 && +s.before > 0){ const x = a + m, g = +s.before; s.before = 0;
+      let sum = 0; for(let j = a + 1; j < x; j++) sum += (+S[j].stay || 0) + (+S[j].before || 0);
+      if(g > sum){ let t; if(F0 >= 0 && x <= F0){ t = a + 1; while(t < x && !fx(t) && !snapNext(S[t])) t++; } else { t = x; while(t - 1 > a && !fx(t - 1) && snapNext(S[t - 1])) t--; }
+        S[t-1].before = (t - 1 === a ? 0 : +S[t-1].before || 0) + g - sum; if(s.beforeCa) S[t-1].beforeCa = true; } }
+      s.gapTo = 1; }); }
   S.forEach(s => { if(s.untilB){ const e = toMin(s.time) !== null ? toMin(s.time) + (+s.day || 0) * 1440 + (+s.stay || 0) : null; s.until = e !== null ? hhmm(e) : ''; s.untilDay = e !== null ? clamp(Math.floor(e / 1440), -7, 7) : 0; s.untilCa = !!s.stayCa; } delete s.untilB; syncUntil(s); });   // aus dem Link
   S.forEach((s, k) => { if(s.before && state.mode !== 'a'){ if(S[k+1]) S[k+1].after = Math.max(S[k+1].after || 0, s.before); s.before = 0; } });
   S.forEach(s => { if(s.type === 'dest' || s.type === 'arrive') s.type = 'termin'; });   // Ziel/Ankommen → Termin
@@ -887,8 +964,9 @@ function encode(){
     const ex = s.exact && EXACTOK(s.type);
     const tc = s.fixed && s.timeCa;
     const ic = ownIcon(s) !== null ? ICON_KEYS.indexOf(ownIcon(s)) : 0;
-    const bc = !!s.beforeCa && s.before > 0, ub = useUntil(s);
-    if(s.afterCa || s.stayCa || ex || tc || ic || s.par || bc || ub) t.push('x' + ((s.afterCa ? 1 : 0) | (s.stayCa ? 2 : 0) | (ex ? 4 : 0) | (tc ? 8 : 0) | ic * 16 | (s.par ? 1024 : 0) | (bc ? 2048 : 0) | (ub ? 4096 : 0)));   // Bits: 1 Weg ca., 2 Aufenthalt ca., 4 Ende fest, 8 feste Uhrzeit ca.; 16 × Nummer des Symbols; 1024 gleichzeitig mit dem Punkt davor; 2048 Abstand danach ca.; 4096 Ende als Uhrzeit („bis“)
+    const bc = !!s.beforeCa && s.before > 0, ub = useUntil(s), gt = Math.max(1, Math.min(8, +s.gapTo || 1));
+    const sf = state.mode === 'a' && snapNext(s) !== (snapDef(s) === 'n');
+    if(s.afterCa || s.stayCa || ex || tc || ic || s.par || bc || ub || gt > 1 || sf) t.push('x' + ((s.afterCa ? 1 : 0) + (s.stayCa ? 2 : 0) + (ex ? 4 : 0) + (tc ? 8 : 0) + ic * 16 + (s.par ? 1024 : 0) + (bc ? 2048 : 0) + (ub ? 4096 : 0) + (gt - 1) * 8192 + (sf ? 65536 : 0)));   // 65536 Schließt an: anders als voreingestellt   // 8192 × (Abstand gilt bis: Punkte weiter − 1)   // Bits: 1 Weg ca., 2 Aufenthalt ca., 4 Ende fest, 8 feste Uhrzeit ca.; 16 × Nummer des Symbols; 1024 gleichzeitig mit dem Punkt davor; 2048 Abstand danach ca.; 4096 Ende als Uhrzeit („bis“)
     if(s.buf) t.push((s.buf[0] === 'm' ? 'f' : 's') + s.buf.slice(1));   // Puffer: f = Minuten, s = Prozent
     if(s.type === 'transit' && toMin(s.arr2) !== null) t.push('z' + hm(s.arr2));   // Ankunft nach der Fahrt
     if(DEP(s.type) && s.delay) t.push('a' + s.delay);    // Verspätung Abfahrt/Abflug (Min.)
@@ -950,7 +1028,7 @@ function decode(text){
       else if(k === 'e' && num <= 1440) last.early = num;
       else if(k === 'j' && num >= 1 && num <= WHY.length) last.why = 1 << (num - 1);   // ältere Links: ein einzelner Grund
       else if(k === 'o' && num > 0 && num < (1 << WHY.length)) last.why = num;
-      else if(k === 'x' && num >= 1 && num <= 8191){ last.afterCa = !!(num & 1); last.stayCa = !!(num & 2); last.exact = !!(num & 4); last.timeCa = !!(num & 8); last.icon = ICON_KEYS[(num & 1023) >> 4] || ''; last.par = !!(num & 1024); last.beforeCa = !!(num & 2048); last.untilB = !!(num & 4096); }
+      else if(k === 'x' && num >= 1 && num <= 131071){ last.afterCa = !!(num & 1); last.stayCa = !!(num & 2); last.exact = !!(num & 4); last.timeCa = !!(num & 8); last.icon = ICON_KEYS[(num & 1023) >> 4] || ''; last.par = !!(num & 1024); last.beforeCa = !!(num & 2048); last.untilB = !!(num & 4096); last.gapTo = 1 + Math.floor((num % 65536) / 8192); last.snapFlip = num >= 65536; }
       else if(k === 'f' && num > 0 && num <= 120) last.buf = 'm' + num;
       else if(k === 's' && num > 0 && num <= 200) last.buf = 'p' + num;
       else if(k === 'z' && HHMM.test(v)) last.arr2 = unhm(v);
@@ -995,7 +1073,13 @@ const goal = s => s.early ? (DEP(s.type) ? (s.type === 'flight' ? 'Flughafen' : 
 const label = s => AT(s.type) ? (s.desc.trim() || TLABEL[s.type]) : s.type === 'custom' ? (s.desc.trim() || 'Station') : s.type === 'back' ? (s.desc.trim() || 'Zu Hause') : s.type === 'prep' ? (s.desc.trim() || 'Vorbereiten') : TLABEL[s.type] + (s.desc.trim() ? ' ' + s.desc.trim() : '');
 function compute(){
   // „gleichzeitig mit dem Punkt davor“: zählt für die Rechnung nicht (keine Dauer, keine feste Zeit)
-  const S = state.stations.map((s, k) => k && state.stations[k-1].beforeCa && state.stations[k-1].before > 0 && !s.afterCa ? {...s, afterCa: true} : s).map((s, k) => s.par && k ? {...s, stay:0, after:0, fixed:false, early:0, buf:'', exact:false, wdelay:0, delay:0, afterCa:false, stayCa:false} : s), n = S.length;
+  const side = sideOf(state.stations);
+  const links = gapLinks(state.stations), linkA = new Set(links.map(l => l.a));
+  const S = state.stations.map((s, k) => k && state.stations[k-1].beforeCa && state.stations[k-1].before > 0 && !linkA.has(k-1) && !s.afterCa ? {...s, afterCa: true} : s).map((s, k) => linkA.has(k) ? {...s, before: 0} : s).map((s, k) => (s.par && k) || side[k] >= 0 ? {...s, stay:0, after:0, fixed:false, early:0, buf:'', exact:false, wdelay:0, delay:0, afterCa:false, stayCa:false, before:0} : s), n = S.length;
+  // „Abstand bis Punkt X“: der Abstand gilt erst vor X (die Punkte dazwischen dauern für die Rechnung 0)
+  S.forEach((s, k) => { if(side[k] >= 0 && (k === n - 1 || side[k+1] !== side[k])){ const a = state.stations[side[k]]; S[k] = {...S[k], before: +a.before || 0}; if(k + 1 < n && a.beforeCa && a.before > 0) S[k+1] = {...S[k+1], afterCa: true}; } });
+  S.forEach((s, k) => { if(side[k] >= 0 && k + 1 < n && side[k+1] === side[k]) S[k] = {...S[k], before: 0}; });   // paralleler Punkt: sein Abstand ist der Abstand zu seinem Bezugspunkt
+  side.forEach((a, k) => { if(a >= 0 && k === a + 1){ S[a] = {...S[a], before: 0}; if(S[k].afterCa) S[k] = {...S[k], afterCa: false}; } });
   const base = S.map((s, k) => Math.max(s.after || 0, k ? (S[k-1].before || 0) : 0));
   // „Ankunft“ direkt nach Abflug/Haltestelle, beide mit Uhrzeit und ohne eigene Zeit bis hierhin:
   // die Fahr-/Flugzeit ergibt sich aus den beiden Uhrzeiten
@@ -1019,6 +1103,13 @@ function compute(){
   });
   for(let k = 1; k < n; k++) base[k] += rideT[k-1];
   const gap = base.map((g, k) => g + buf[k]);
+  // „Abstand gilt bis X“: X beginnt frühestens G nach dem Ende von a – reichen die Punkte dazwischen nicht, wartet X entsprechend
+  // Vor dem ersten festen Zeitpunkt (rückwärts gerechnet) liegen die Punkte dazwischen direkt vor X – die Wartezeit kommt dann direkt nach a, sonst direkt vor X
+  const F0 = S.findIndex(s => s.fixed && toMin(s.time) !== null);
+  links.forEach(({a, x, g, ca: lc}) => { let sum = 0; for(let j = a + 1; j <= x; j++) sum += gap[j] + (j < x ? (+S[j].stay || 0) + (S[j].early || 0) : 0); if(g > sum){ let t; const fx = j => S[j].fixed && toMin(S[j].time) !== null;   // die freie Zeit liegt dort, wo „Schließt an“ es verlangt
+      if(F0 >= 0 && x <= F0){ t = a + 1; while(t < x && !fx(t) && !snapNext(S[t])) t++; }   // rückwärts gerechnet: Punkte mit „beginnt nach …“ rücken an a heran
+      else { t = x; while(t - 1 > a && !fx(t - 1) && snapNext(S[t - 1])) t--; }   // vorwärts: Punkte mit „endet vor …“ rücken an x heran
+      gap[t] += g - sum; if(lc) S[t] = {...S[t], afterCa: true}; } });
   const fixed = S.map(s => s.fixed && toMin(s.time) !== null ? toMin(s.time) + (+s.day || 0) * 1440 : null);   // „Tag“: Vortag bzw. spätere Tage
   let L = -1; fixed.forEach((f, k) => { if(f !== null) L = k; });
   // Ablauf: nur vor dem ersten festen Zeitpunkt rückwärts rechnen – danach schließt jeder Punkt direkt an den vorherigen an
@@ -1042,13 +1133,30 @@ function compute(){
     else { arr[k] = latest - S[k].stay; arrA[k] = latestA || !!S[k].stayCa; }
     leave[k] = latest; leaveA[k] = latestA;
   }
-  for(let k = L + 1; k < n; k++){
-    leave[k-1] = arr[k-1] + S[k-1].stay;
-    leaveA[k-1] = arrA[k-1] || !!S[k-1].stayCa;
-    arr[k] = leave[k-1] + gap[k] + early[k];
-    arrA[k] = leaveA[k-1] || !!S[k].afterCa;
-    if(fixed[k] !== null){ slack[k-1] = fixed[k] - arr[k]; slackA[k-1] = arrA[k] || !!S[k].timeCa; arr[k] = fixed[k]; arrA[k] = !!S[k].timeCa; }
+  // Ablauf: Punkte mit „Schließt an: endet vor …“ (nach dem ersten festen Zeitpunkt) hängen am Punkt danach – sie zählen für die Kette nicht,
+  // der Punkt danach schließt an den Punkt vor ihnen an. Sie liegen dann rückwärts gerechnet vor ihrem Bezugspunkt (auch früher als Punkte davor).
+  const held = Array(n).fill(false), heldTo = Array(n).fill(-1), gapE = gap.slice();
+  if(state.mode === 'a'){
+    const fl = k => fixed[k] === null && !(S[k].par && k) && S[k].type !== 'end' && snapNext(S[k]);
+    for(let k = L + 1; k < n; k++){ if(!fl(k)) continue; let j = k; while(j < n && fl(j)) j++;
+      if(j < n){ for(let m = k; m < j; m++){ held[m] = true; heldTo[m] = j; } gapE[j] = Math.max(S[j].after || 0, S[k-1].before || 0) + buf[j]; }
+      k = j; }
   }
+  const prevChain = j => { let p = j - 1; while(p > 0 && held[p]) p--; return p; };
+  const placeBack = j => { for(let m = j - 1; m >= 0 && held[m]; m--){ const t = arr[m+1] - early[m+1] - gap[m+1]; arr[m] = t - S[m].stay; leave[m] = t; arrA[m] = arrA[m+1] || !!S[m+1].afterCa || !!S[m].stayCa; leaveA[m] = arrA[m+1] || !!S[m+1].afterCa; } };
+  for(let k = L + 1; k < n; k++){
+    if(held[k]) continue;
+    const pv = prevChain(k);
+    leave[pv] = arr[pv] + S[pv].stay;
+    leaveA[pv] = arrA[pv] || !!S[pv].stayCa;
+    arr[k] = leave[pv] + gapE[k] + early[k];
+    arrA[k] = leaveA[pv] || !!S[k].afterCa;
+    if(fixed[k] !== null){ slack[pv] = fixed[k] - arr[k]; slackA[pv] = arrA[k] || !!S[k].timeCa; arr[k] = fixed[k]; arrA[k] = !!S[k].timeCa; }
+    placeBack(k);
+  }
+  // freie Zeit nur bis zum ersten hängenden Punkt, der in diese Lücke fällt
+  if(held.some(Boolean)) slack.forEach((sl, pv) => { if(!(sl > 0) || held[pv]) return; const a = arr[pv] + S[pv].stay;
+    held.forEach((h, m) => { if(h && arr[m] >= a && arr[m] < a + slack[pv]) slack[pv] = arr[m] - a; }); });
   leave[n-1] = arr[n-1] + S[n-1].stay + rideT[n-1];
   leaveA[n-1] = arrA[n-1] || !!S[n-1].stayCa;
   // Haltestelle mit Ankunft: alle folgenden flexiblen Stationen schließen direkt an die Ankunft an
@@ -1062,13 +1170,13 @@ function compute(){
   const losLate = L0 < n && autoLos(S[L0]) ? Math.max(-240, Math.min(240, +state.losLate || 0)) : 0;   // später (negativ: früher) losgekommen – nur beim automatischen „Los“
   if(losLate) gd[L0] += losLate;
   const ld = S.map((s, k) => LVOK(s, k, S) ? Math.max(-240, Math.min(240, +s.delay || 0)) : 0);   // nach dem Aufenthalt später/früher los
-  ld.forEach((v, k) => { if(v) gd[k+1] += v; });
+  ld.forEach((v, k) => { if(v){ let t = k + 1; while(t < n && held[t]) t++; if(t < n) gd[t] += v; } });   // später fertig: der nächste Punkt der Kette verschiebt sich
   const adel = S.map((s, k) => {                 // Ankunft verschiebt sich um …
     if(s.type === 'transit') return dDep[k] + (rideT[k] && k + 1 < n ? gd[k+1] : 0);
     if(s.type === 'arrival' && fixed[k] !== null) return (ride[k] ? dDep[k-1] : 0) + gd[k];
     return 0;
   });
-  const exact = S.map((s, k) => !!s.exact && EXACTOK(s.type) && s.stay > 0 && state.mode !== 'a');   // im Ablauf: „bis“ ist immer das Ende der Dauer, dafür gibt es „Abstand danach“   // nach dem Aufenthalt geht es wirklich weiter
+  const exact = S.map((s, k) => !!s.exact && EXACTOK(s.type) && state.mode !== 'a');   // auch ohne Aufenthalt: ab der festen Uhrzeit geht es direkt weiter   // im Ablauf: „bis“ ist immer das Ende der Dauer, dafür gibt es „Abstand danach“   // nach dem Aufenthalt geht es wirklich weiter
   const delay = S.map((s, k) => s.type === 'arrival' ? adel[k] : dDep[k]);   // Verschiebung der Uhrzeit der Station selbst
   // ab der Station geht es so viel später weiter (Abflug: die folgende „Ankunft“ verschiebt sich selbst)
   const sh = S.map((s, k) => s.type === 'flight' ? (ride[k+1] ? 0 : dDep[k]) : s.type === 'transit' ? dDep[k] : s.type === 'arrival' ? adel[k] : 0);
@@ -1080,18 +1188,25 @@ function compute(){
     late0 = 0;        // schon von einer Kette durchlaufen (Weg-Verspätung dort schon drin)
     const walk = (k, prevLeave, prevA) => {
       for(let j = k + 1; j < n; j++){
+        if(held[j]) continue;   // hängt am Punkt danach – wird mit ihm verschoben
+        const pj = prevChain(j);
         const w = useDelay && S[j].type !== 'arrival' ? gd[j] : 0;   // Verspätung auf dem Weg nach j
-        const loc = prevLeave + gap[j] + w, locA = prevA || !!S[j].afterCa;
-        if(fixed[j] !== null && !(useDelay && rel && j === n - 1)){
+        const loc = prevLeave + gapE[j] + w, locA = prevA || !!S[j].afterCa;
+        // Ablauf: ein fester Zeitpunkt beginnt tatsächlich früher/später (eigener „Start“) oder später, weil es davor länger dauert –
+        // dann rücken alle folgenden Punkte mit (anders als beim Weg, wo die feste Uhrzeit bleibt)
+        const aShift = fixed[j] !== null && useDelay && state.mode === 'a' && j > 0 && (w || loc > arr[j]);
+        if(fixed[j] !== null && !(useDelay && rel && j === n - 1) && !aShift){
           early[j] = arr[j] - loc;               // tatsächlich so viel früher da (negativ = zu spät)
-          if(j > 0){ if(early[j] < 0){ slack[j-1] = early[j]; early[j] = 0; } else if(j - 1 !== k) slack[j-1] = null; }
+          if(j > 0){ if(early[j] < 0){ slack[pj] = early[j]; early[j] = 0; } else if(pj !== k) slack[pj] = null; }
           else if(early[j] < 0){ late0 = -early[j]; early[j] = 0; }   // schon zur ersten Station zu spät
           if(k >= 0) goneOn[j] = true;
           break;
         }
+        if(aShift){ early[j] = 0; if(pj !== k) slack[pj] = null; }
         arr[j] = loc + early[j]; arrA[j] = locA;
         leave[j] = arr[j] + S[j].stay + rideT[j]; leaveA[j] = arrA[j] || !!S[j].stayCa;
-        if(j > 0 && j - 1 !== k) slack[j-1] = null;
+        if(j > 0 && pj !== k) slack[pj] = null;
+        placeBack(j);
         if(k >= 0) goneOn[j] = true;
         prevLeave = arr[j] + S[j].stay; prevA = leaveA[j];
         if(rideT[j] || exact[j] || (useDelay && sh[j])) break;   // diese Station rechnet selbst weiter
@@ -1099,7 +1214,7 @@ function compute(){
       }
     };
     // Verspätung schon auf dem Weg zur ersten Station
-    const plannedDep = j => arr[j] - early[j] - gap[j];   // geplante Abfahrt Richtung Station j
+    const plannedDep = j => arr[j] - early[j] - gapE[j];   // geplante Abfahrt Richtung Station j
     if(useDelay && gd[0] && S[0].type !== 'arrival') walk(-1, plannedDep(0), arrA[0]);
     for(let k = 0; k < n; k++){
       const d = useDelay ? sh[k] : 0;
@@ -1108,7 +1223,8 @@ function compute(){
         leave[k] = exact[k] ? arr[k] + S[k].stay + rideT[k] + d : leave[k] + d;   // davor bleibt alles wie geplant
         slack[k] = null;
         walk(k, arr[k] + d + S[k].stay, arrA[k]);
-      } else if(g) walk(k, plannedDep(k + 1), leaveA[k]);  // Verspätung erst unterwegs: ab der geplanten Abfahrt
+      } else if(g && held[k+1]){ arr[k+1] += gd[k+1]; leave[k+1] += gd[k+1]; }   // hängender Punkt später/früher begonnen: nur er selbst
+      else if(g) walk(k, plannedDep(k + 1), leaveA[k]);  // Verspätung erst unterwegs: ab der geplanten Abfahrt
     }
   }
   const base0 = keep();
@@ -1126,7 +1242,7 @@ function compute(){
   if(late0) lateAt[0] = late0;
   slack.forEach((sl, k) => { if(sl !== null && sl < 0){ let j = k + 1; while(j < n && fixed[j] === null) j++; if(j < n) lateAt[j] = Math.max(lateAt[j], -sl); } });
   const relLate = rel ? arr[n-1] - plan.arr[n-1] : 0;   // ohne feste Uhrzeit: so viel später an der letzten Station
-  return {S, rel, relLate, lateAt, prep, lead, gap, buf, ride, rideT, goneOn, delay, adel, gd, ld, losLate, exact, late0, plan, arr, leave, slack, early, depart, ready: lead ? plan.arr[0] : depart, readyA: lead ? arrA[0] : departA, arrA, leaveA, slackA, departA};
+  return {S, heldTo, held, gapE, rel, relLate, lateAt, prep, lead, gap, buf, ride, rideT, goneOn, delay, adel, gd, ld, losLate, exact, late0, plan, arr, leave, slack, early, depart, ready: lead ? plan.arr[0] : depart, readyA: lead ? arrA[0] : departA, arrA, leaveA, slackA, departA};
 }
 
 /* Tag, auf den sich der Plan bezieht */
@@ -1178,16 +1294,17 @@ function dayWord(base){
 }
 
 /* ---------- Einstellungen: Anzeige ---------- */
-// Auswahl: bis 6 Std. in 5-Min.-Schritten, bis 12 Std. in 15-Min.-Schritten, bis 24 Std. in 30-Min.-Schritten
+// Auswahl: bis 5 Min. in 1-Min.-Schritten, bis 6 Std. in 5-Min.-Schritten, bis 12 Std. in 15-Min.-Schritten, bis 24 Std. in 30-Min.-Schritten
 const MINS = [];
-for(let m = 0; m <= 1440; m += m < 360 ? 5 : m < 720 ? 15 : 30) MINS.push(m);
+for(let m = 0; m <= 1440; m += m < 5 ? 1 : m < 360 ? 5 : m < 720 ? 15 : 30) MINS.push(m);
 const minOpts = v => (MINS.includes(v) ? MINS : [...MINS, v].sort((a,b) => a-b)).map(x => `<option value="${x}"${x === v ? ' selected' : ''}>${x ? dur(x) : '–'}</option>`).join('');
 /* Ablauf: Uhrzeit (fest oder berechnet), Dauer, „Ende fest“, „gleichzeitig“ */
 function aBody(s, i){
-  const par = !!s.par && i > 0, out = [];
+  const S0 = state.stations, side = sideOf(S0), sd = side[i] >= 0;
+  const par = (!!s.par && i > 0) || sd, out = [];
   if(!par) out.push(`<div class="fxrow"><label class="fx"><input type="checkbox" data-f="fixed"${s.fixed ? ' checked' : ''}> Fest um</label><label class="ca fca"><input type="checkbox" data-f="timeCa"${s.timeCa ? ' checked' : ''}${s.fixed ? '' : ' disabled'}>ca.</label><span class="tbox"><input type="time" data-f="time" step="300" value="${esc(s.time)}"${s.fixed ? '' : ' disabled'} aria-label="Feste Uhrzeit von Punkt ${i+1}"></span>`);
-  if(!par && s.fixed) out.push(`<span class="fx bis">Tag</span><span></span><span class="tbox"><select data-f="day" aria-label="Tag der festen Uhrzeit">${dayOpts(s.day)}</select></span>`);
-  if(!par && s.fixed && UNTILOK(s.type)) out.push(`<span class="fx bis">bis</span><label class="ca fca"><input type="checkbox" data-f="untilCa"${s.untilCa ? ' checked' : ''}${s.until ? '' : ' disabled'}>ca.</label><span class="tbox"><input type="time" data-f="until" step="300" value="${esc(s.until || '')}" aria-label="Ende als Uhrzeit (optional)" title="optional: bis wann – statt einer Dauer"></span><span class="fx bis">Tag</span><span></span><span class="tbox"><select data-f="untilDay" aria-label="Tag des Endes">${dayOpts(s.until ? s.untilDay : (+s.untilDay || +s.day || 0))}</select></span>`);
+  if(!par && s.fixed) out.push(`<span class="fx bis adv">Tag</span><span class="adv"></span><span class="tbox adv"><select data-f="day" aria-label="Tag der festen Uhrzeit">${dayOpts(s.day)}</select></span>`);
+  if(!par && s.fixed && UNTILOK(s.type)) out.push(`<span class="fx bis adv">bis</span><label class="ca fca adv"><input type="checkbox" data-f="untilCa"${s.untilCa ? ' checked' : ''}${s.until ? '' : ' disabled'}>ca.</label><span class="tbox adv"><input type="time" data-f="until" step="300" value="${esc(s.until || '')}" aria-label="Ende als Uhrzeit (optional)" title="optional: bis wann – statt einer Dauer"></span><span class="fx bis adv">Tag</span><span class="adv"></span><span class="tbox adv"><select data-f="untilDay" aria-label="Tag des Endes">${dayOpts(s.until ? s.untilDay : (+s.untilDay || +s.day || 0))}</select></span>`);
   if(!par) out.push('</div>');   // Ende der Zeile „Fest um“ / „bis“
   if(s.type !== 'end' && !(useUntil(s) && !par)){
     const w = s.type === 'pause' ? 'Pause' : 'Dauer';
@@ -1195,44 +1312,52 @@ function aBody(s, i){
   }
   const lastP = i === state.stations.length - 1;   // beim letzten Punkt folgt nichts – Feld sichtbar, aber erst danach nutzbar
   if(!par) out.push(`<div class="sel" title="${lastP ? 'Wirkt erst, wenn danach noch ein Punkt kommt' : 'Zeit zwischen dem Ende dieses Punkts und dem nächsten Punkt'}"><div class="lab2"><span>Abstand danach</span><label class="ca"><input type="checkbox" data-f="beforeCa"${s.beforeCa ? ' checked' : ''}${lastP ? ' disabled' : ''}>ca.</label></div><select data-f="before" aria-label="Abstand danach"${lastP ? ' disabled' : ''}>${lastP ? '<option>– kein Punkt danach</option>' : minOpts(s.before || 0)}</select></div>`);
-  if(i > 0 && s.type !== 'mark' && s.type !== 'end') out.push(`<label class="exact"><input type="checkbox" data-f="par"${par ? ' checked' : ''}><span><b>Gleichzeitig</b> mit dem Punkt davor – verschiebt die Zeiten danach nicht</span></label>`);
+  // „Schließt an“: an den Punkt davor/danach – oder an einen beliebigen anderen Punkt (der Punkt wird dann dorthin verschoben)
+  if(!par && am() && !s.fixed && s.type !== 'end' && S0.length > 1){ const nx = snapNext(s); let pv = i - 1; while(pv > 0 && S0[pv].par) pv--;
+    const cur = nx ? (i + 1 < S0.length ? `n:${i + 1}` : '') : (i > 0 ? `p:${pv}` : '');
+    const og = (w, lab, f) => { const o = S0.map((x, j) => j !== i && f(x, j) ? `<option value="${w}:${j}"${cur === `${w}:${j}` ? ' selected' : ''}>${w === 'p' ? 'nach' : 'vor'} „${esc(label(x))}“${(w === 'p' && j === pv && j < i) || (w === 'n' && j === i + 1) ? (w === 'p' ? ' (Punkt davor)' : ' (Punkt danach)') : ''}</option>` : '').join(''); return o ? `<optgroup label="${lab}">${o}</optgroup>` : ''; };
+    out.push(`<div class="sel adv" style="grid-column:1/-1" title="Beginnt direkt nach einem Punkt – oder endet direkt vor einem Punkt (passend zu ihm, die freie Zeit liegt dann davor). Bei einem anderen Punkt wird dieser Punkt dorthin verschoben."><div class="lab2"><span>Schließt an</span></div><select data-f="snap" aria-label="Schließt an">${cur ? '' : '<option value="" selected>–</option>'}${og('p', 'Beginnt direkt …', x => x.type !== 'end' && !x.par)}${og('n', 'Endet direkt …', () => true)}</select></div>`); }
+  if(!par) out.push(advBtn(s));
+  if(s.par && i > 0) out.push(`<label class="exact"><input type="checkbox" data-f="par" checked><span><b>Gleichzeitig</b> mit dem Punkt davor – verschiebt die Zeiten danach nicht</span></label>`);   // nur noch für ältere Pläne
   return out.join('');
 }
 function renderStations(){
   const S = state.stations;
   $('stations').innerHTML = S.map((s, i) => `
-   ${i ? '' : `<div class="gap" id="gap0"><span class="gtxt"></span><span class="gright">${wayDelay(0)}<button type="button" class="ins" data-ins="0" aria-label="Station am Anfang einfügen" title="Station hier einfügen">+</button></span></div>`}
-   <div class="st${s.fixed ? ' fixed' : ''}${i === openIdx ? ' open' : ''}" data-i="${i}">
+   ${i ? '' : `<div class="gap" id="gap0"><span class="gtxt"></span><span class="gright"><button type="button" class="ins" data-ins="0" aria-label="Station am Anfang einfügen" title="Station hier einfügen">+</button></span></div>`}
+   <div class="st${s.fixed ? ' fixed' : ''}${i === openIdx ? ' open' : ''}${advOn(s) ? ' advon' : ''}" data-i="${i}">
+    <span class="drag" title="Ziehen zum Verschieben" aria-hidden="true"><svg viewBox="0 0 14 20"><circle cx="4" cy="4" r="1.8"/><circle cx="10" cy="4" r="1.8"/><circle cx="4" cy="10" r="1.8"/><circle cx="10" cy="10" r="1.8"/><circle cx="4" cy="16" r="1.8"/><circle cx="10" cy="16" r="1.8"/></svg></span>
     <button type="button" class="stsum" data-act="toggle" aria-expanded="${i === openIdx}">
      <span class="sttime" title="Voraussichtliche Uhrzeit">--:--</span>
      <span class="stmain"><b class="stname"></b><span class="stsub"></span></span>
      <span class="chev" aria-hidden="true">›</span>
     </button>
-    ${delayRow(s, i)}
     <div class="stbody"${i === openIdx ? '' : ' hidden'}>
     <div class="st1">
      <select data-f="type" aria-label="Art von ${am() ? 'Punkt' : 'Station'} ${i+1}">${(am() ? (AMENU.includes(s.type) ? AMENU : [...AMENU, s.type]) : MENU.includes(s.type) ? MENU : [...MENU, s.type]).map(t => `<option value="${t}"${t === s.type ? ' selected' : ''}>${TLABEL[t]}</option>`).join('')}</select>
      <button type="button" class="ib" data-act="up" aria-label="Station nach oben" ${i ? '' : 'disabled'}>↑</button>
      <button type="button" class="ib" data-act="down" aria-label="Station nach unten" ${i < S.length - 1 ? '' : 'disabled'}>↓</button>
+     <button type="button" class="ib" data-act="dup" aria-label="${am() ? 'Punkt' : 'Station'} duplizieren" title="Duplizieren">⧉</button>
      <button type="button" class="ib" data-act="rm" aria-label="Station entfernen" ${S.length > 1 ? '' : 'disabled'}>✕</button>
     </div>
     <input type="text" class="field desc" data-f="desc" value="${esc(s.desc)}" placeholder="${TPH[s.type] || 'Beschreibung (optional)'}" maxlength="40" aria-label="Beschreibung von Station ${i+1}">
     <input type="text" class="field desc info" data-f="info" value="${esc(s.info || '')}" placeholder="Details (optional), z. B. Adresse, Raum, Ansprechpartner" maxlength="120" aria-label="Details zu Station ${i+1}">
     ${iconChoices(s.type) ? `<div class="icopick" role="radiogroup" aria-label="Symbol im Fortschrittsbalken"><span>Symbol</span>${iconChoices(s.type).map(k => { const on = (ownIcon(s) ?? defIcon(s.type)) === k; return `<button type="button" data-ico="${k}" role="radio" aria-checked="${on}" title="${ICON_NAME[k]}" aria-label="${ICON_NAME[k]}">${k && k !== 'dot' ? DOT_ICONS[k] : '<i class="sdot"></i>'}</button>`; }).join('')}</div>` : ''}
     <div class="st2">
-     ${AT(s.type) || (am() && s.type === 'pause') ? aBody(s, i) : `<div class="fxrow"><label class="fx"><input type="checkbox" data-f="fixed"${s.fixed ? ' checked' : ''}> ${DEP(s.type) ? depWord(s.type) : 'Fest um'}</label><label class="ca fca"><input type="checkbox" data-f="timeCa"${s.timeCa ? ' checked' : ''}${s.fixed ? '' : ' disabled'}>ca.</label><span class="tbox"><input type="time" data-f="time" step="300" value="${esc(s.time)}"${s.fixed ? '' : ' disabled'} aria-label="Feste Uhrzeit von Station ${i+1}"></span>${s.fixed ? `<span class="fx bis">Tag</span><span></span><span class="tbox"><select data-f="day" aria-label="Tag der festen Uhrzeit">${dayOpts(s.day)}</select></span>` : ''}${s.fixed && UNTILOK(s.type) ? `<span class="fx bis">bis</span><label class="ca fca"><input type="checkbox" data-f="untilCa"${s.untilCa ? ' checked' : ''}${s.until ? '' : ' disabled'}>ca.</label><span class="tbox"><input type="time" data-f="until" step="300" value="${esc(s.until || '')}" aria-label="Ende als Uhrzeit (optional)" title="optional: bis wann – statt einer Dauer"></span><span class="fx bis">Tag</span><span></span><span class="tbox"><select data-f="untilDay" aria-label="Tag des Endes">${dayOpts(s.until ? s.untilDay : (+s.untilDay || +s.day || 0))}</select></span>` : ''}</div>
+     ${AT(s.type) || (am() && s.type === 'pause') ? aBody(s, i) : `<div class="fxrow"><label class="fx"><input type="checkbox" data-f="fixed"${s.fixed ? ' checked' : ''}> ${DEP(s.type) ? depWord(s.type) : 'Fest um'}</label><label class="ca fca"><input type="checkbox" data-f="timeCa"${s.timeCa ? ' checked' : ''}${s.fixed ? '' : ' disabled'}>ca.</label><span class="tbox"><input type="time" data-f="time" step="300" value="${esc(s.time)}"${s.fixed ? '' : ' disabled'} aria-label="Feste Uhrzeit von Station ${i+1}"></span>${s.fixed ? `<span class="fx bis adv">Tag</span><span class="adv"></span><span class="tbox adv"><select data-f="day" aria-label="Tag der festen Uhrzeit">${dayOpts(s.day)}</select></span>` : ''}${s.fixed && UNTILOK(s.type) ? `<span class="fx bis adv">bis</span><label class="ca fca adv"><input type="checkbox" data-f="untilCa"${s.untilCa ? ' checked' : ''}${s.until ? '' : ' disabled'}>ca.</label><span class="tbox adv"><input type="time" data-f="until" step="300" value="${esc(s.until || '')}" aria-label="Ende als Uhrzeit (optional)" title="optional: bis wann – statt einer Dauer"></span><span class="fx bis adv">Tag</span><span class="adv"></span><span class="tbox adv"><select data-f="untilDay" aria-label="Tag des Endes">${dayOpts(s.until ? s.untilDay : (+s.untilDay || +s.day || 0))}</select></span>` : ''}</div>
      ${s.type === 'transit' ? `<div class="fxrow"><span class="fx" style="padding-left:28px">Ankunft um</span><input type="time" data-f="arr2" step="300" value="${esc(s.arr2 || '')}" aria-label="Ankunftszeit nach der Fahrt (optional)" title="optional: wann Bus oder Bahn am Ziel ankommt"></div><p class="tinfo" data-tinfo></p>` : ''}
      ${s.type === 'prep' ? `<div class="sel"><div class="lab2"><span>benötigte Zeit</span><label class="ca"><input type="checkbox" data-f="stayCa"${s.stayCa ? ' checked' : ''}>ca.</label></div><select data-f="stay" aria-label="benötigte Zeit">${minOpts(s.stay)}</select></div>
      <div class="whys"><span>Vorschläge <span class="opt">(mehrere möglich – oder selbst oben eintragen)</span></span><div class="whychips" role="group" aria-label="Vorschläge für die Beschreibung">${PREP_IDEAS.map(w => `<button type="button" data-idea="${esc(w)}" aria-pressed="${ideaList(s).includes(w)}">${w}</button>`).join('')}</div></div>` : `
      <div class="sel"><div class="lab2"><span>${s.type === 'back' ? 'Zeit für den Rückweg' : 'Zeit bis hierhin'}</span><label class="ca"><input type="checkbox" data-f="afterCa"${s.afterCa ? ' checked' : ''}>ca.</label></div><select data-f="after" aria-label="${s.type === 'back' ? 'Zeit für den Rückweg' : 'Zeit bis hierhin'}">${minOpts(s.after)}</select></div>
-     <label title="Für Stau, Parkplatzsuche oder Umsteigen">Puffer für den Weg<select data-f="buf">${BUFS.map(([v, t]) => `<option value="${v}"${(s.buf || '') === v ? ' selected' : ''}>${t}</option>`).join('')}</select></label>
+     <label class="adv" title="Für Stau, Parkplatzsuche oder Umsteigen">Puffer für den Weg<select data-f="buf">${BUFS.map(([v, t]) => `<option value="${v}"${(s.buf || '') === v ? ' selected' : ''}>${t}</option>`).join('')}</select></label>
      ${s.type === 'back' || s.type === 'go' ? '' : `${s.type === 'arrival' ? '' : `<label>${DEP(s.type) ? 'vorher da sein' : 'zuvor ankommen'}<select data-f="early">${minOpts(s.early)}</select></label>`}
-     ${DEP(s.type) || useUntil(s) ? '' : `<div class="sel"><div class="lab2"><span>${s.type === 'pause' ? 'Pause' : 'Aufenthalt'}</span><label class="ca"><input type="checkbox" data-f="stayCa"${s.stayCa ? ' checked' : ''}>ca.</label></div><select data-f="stay" aria-label="${s.type === 'pause' ? 'Pause' : 'Aufenthalt'}">${minOpts(s.stay)}</select></div>${EXACTOK(s.type) ? `<label class="exact" title="Danach geht es wirklich weiter – flexible Zeiten danach rücken nach vorne"><input type="checkbox" data-f="exact"${s.exact ? ' checked' : ''}><span><b>Ende fest</b> – ${s.type === 'pause' ? 'nach der Pause' : 'nach dem Aufenthalt'} geht es direkt weiter</span></label>` : ''}`}
-     ${s.early ? `<div class="whys"><span>Gründe fürs Früher-da-sein <span class="opt">(mehrere möglich)</span></span><div class="whychips" role="group" aria-label="Gründe fürs Früher-da-sein">${WHY.map((w, j) => `<button type="button" data-why="${j}" aria-pressed="${!!(s.why & (1 << j))}">${w}</button>`).join('')}</div><input type="text" class="field whyx" data-f="whyx" value="${esc(s.whyx || '')}" placeholder="Eigener Grund, z. B. Schlüssel abholen" maxlength="40" aria-label="Eigener Grund"></div>` : ''}`}`}`}
+     ${DEP(s.type) || useUntil(s) ? '' : `<div class="sel"><div class="lab2"><span>${s.type === 'pause' ? 'Pause' : 'Aufenthalt'}</span><label class="ca"><input type="checkbox" data-f="stayCa"${s.stayCa ? ' checked' : ''}>ca.</label></div><select data-f="stay" aria-label="${s.type === 'pause' ? 'Pause' : 'Aufenthalt'}">${minOpts(s.stay)}</select></div>${EXACTOK(s.type) ? `<label class="exact adv" title="Danach geht es wirklich weiter – flexible Zeiten danach rücken nach vorne"><input type="checkbox" data-f="exact"${s.exact ? ' checked' : ''}><span><b>Ende fest</b> – ${!s.stay ? 'danach' : s.type === 'pause' ? 'nach der Pause' : 'nach dem Aufenthalt'} geht es direkt weiter</span></label>` : ''}`}
+     ${s.early ? `<div class="whys adv"><span>Gründe fürs Früher-da-sein <span class="opt">(mehrere möglich)</span></span><div class="whychips" role="group" aria-label="Gründe fürs Früher-da-sein">${WHY.map((w, j) => `<button type="button" data-why="${j}" aria-pressed="${!!(s.why & (1 << j))}">${w}</button>`).join('')}</div><input type="text" class="field whyx" data-f="whyx" value="${esc(s.whyx || '')}" placeholder="Eigener Grund, z. B. Schlüssel abholen" maxlength="40" aria-label="Eigener Grund"></div>` : ''}`}`}`}
+     ${AT(s.type) || (am() && s.type === 'pause') ? '' : advBtn(s)}
     </div>
     </div>
    </div>
-   <div class="gap" data-g="${i+1}"${i === S.length - 1 ? ' hidden' : ''}><span class="gtxt"></span><span class="gright">${wayDelay(i+1)}<button type="button" class="ins" data-ins="${i+1}" aria-label="Station nach Station ${i+1} einfügen" title="Station hier einfügen">+</button></span></div>`).join('');
+   <div class="gap" data-g="${i+1}"${i === S.length - 1 ? ' hidden' : ''}><span class="gtxt"></span><span class="gright"><button type="button" class="ins" data-ins="${i+1}" aria-label="Station nach Station ${i+1} einfügen" title="Station hier einfügen">+</button></span></div>`).join('');
   $('addSt').classList.toggle('hide', S.length >= 20);
 }
 /* Haltestelle: Fahrtdauer, Ankunft und wie viel Luft bis zur nächsten festen Uhrzeit bleibt */
@@ -1268,7 +1393,7 @@ function delayRow(s, i){
 }
 const EARLY = [-60,-45,-30,-25,-20,-15,-10,-7,-5,-3,-2,-1];
 const earlyOpts = (cur, zero) => EARLY.concat(cur < 0 && !EARLY.includes(cur) ? [cur] : []).sort((a, b) => a - b).map(m => `<option value="${m}"${cur === m ? ' selected' : ''}>−${-m} Min.</option>`).join('') + lateOpts(cur, zero);
-const lateOpts = (cur, zero) => `<option value="0"${cur ? '' : ' selected'}>${zero}</option>` + DELAYS.concat(cur && !DELAYS.includes(cur) ? [cur] : []).sort((a, b) => a - b).map(m => `<option value="${m}"${cur === m ? ' selected' : ''}>+${m} Min.</option>`).join('');
+const lateOpts = (cur, zero) => `<option value="0"${cur ? '' : ' selected'}>${zero}</option>` + DELAYS.concat(cur > 0 && !DELAYS.includes(cur) ? [cur] : []).sort((a, b) => a - b).map(m => `<option value="${m}"${cur === m ? ' selected' : ''}>+${m} Min.</option>`).join('');
 /* Verspätung auf dem Weg zu Station j: kleine Schnellwahl zwischen den Stationen */
 /* gibt es ein automatisches „Los“ vor dieser (ersten) Station? Nicht bei „Los“, Ankunft oder ohne Weg dorthin */
 const autoLos = s => !!s && s.type !== 'go' && s.type !== 'arrival' && (+s.after > 0 || !!s.buf);
@@ -1293,13 +1418,99 @@ function wayDelay(j){
   return `<label class="wd${cur ? ' on' : ''}${cur < 0 ? ' early' : ''}" title="${what} (Minus: früher)">${ICO_LATE}<select data-gd="${j}" aria-label="${what} zu Station ${j+1}">${earlyOpts(cur, '–')}</select></label>`;
 }
 
+/* Startseite (Unterwegs-Modus): Verspätung bzw. früher dran direkt an der Station einstellen */
+function delayCtl(st, first){
+  const S = state.stations, A = am(), out = [];
+  const pill = (attr, cur, lab, title) => `<label class="wd${cur ? ' on' : ''}${cur < 0 ? ' early' : ''}" title="${title}">${ICO_LATE}${lab ? `<span class="wdl">${lab}</span>` : ''}<select ${attr} aria-label="${title}">${earlyOpts(cur, '–')}</select></label>`;
+  if(st.bin === 'los') return `<div class="dctl">${pill('data-los', +state.losLate || 0, 'Los', 'Später oder früher losgekommen')}</div>`;
+  const k = st.si;
+  if(k === undefined || !first || !S[k] || S[k].type === 'prep' || (S[k].par && k) || sideOf(S)[k] >= 0) return '';
+  const s = S[k];
+  let L0 = 0; while(L0 < S.length && S[L0].type === 'prep') L0++;
+  const prevDep = k && DEP(S[k-1].type);
+  if(k > 0 || (k === L0 && autoLos(s))) out.push(pill(`data-gd="${k}"`, +s.wdelay || 0, A ? 'Start' : prevDep || s.type === 'arrival' ? 'Ankunft' : 'an', A ? 'Später oder früher begonnen' : 'Später oder früher angekommen'));
+  if(DEP(s.type) && s.fixed) out.push(`<label class="wd${+s.delay ? ' on' : ''}" title="${depWord(s.type)}: Verspätung">${ICO_LATE}<span class="wdl">${depWord(s.type)}</span><select data-dd="${k}" aria-label="${depWord(s.type)}: Verspätung">${lateOpts(+s.delay || 0, 'pünktlich')}</select></label>`);
+  else if(LVOK(s, k, S)) out.push(pill(`data-ld="${k}"`, +s.delay || 0, A ? 'fertig' : 'Los', A ? 'Später oder früher fertig' : 'Später oder früher wieder los'));
+  return out.length ? `<div class="dctl">${out.join('')}</div>` : '';
+}
+$('plan').addEventListener('change', e => {
+  const t = e.target, d = t.dataset, S = state.stations, v = +t.value || 0;
+  if(d.los !== undefined) state.losLate = v;
+  else if(d.gd !== undefined && S[+d.gd]) S[+d.gd].wdelay = v;
+  else if(d.ld !== undefined && S[+d.ld]) S[+d.ld].delay = v;
+  else if(d.dd !== undefined && S[+d.dd]) S[+d.dd].delay = Math.max(0, v);
+  else return;
+  update();
+});
+
+/* Ablauf: zu knapp vor einem festen Zeitpunkt – Lösungsvorschläge */
+function fixOpts(c, j){
+  const S = state.stations, sl = c.plan.slack[j-1], fx = k => S[k].fixed && toMin(S[k].time) !== null;
+  if(!am() || !(sl < 0) || !S[j] || !fx(j)) return [];
+  const d = Math.ceil(-sl / 5) * 5, out = [];
+  let a = j - 1; while(a >= 0 && !fx(a)) a--;
+  let best = -1; for(let k = a + 1; k < j; k++) if(!S[k].par && !fx(k) && S[k].type !== 'end' && S[k].stay - d >= 5 && (best < 0 || S[k].stay > S[best].stay)) best = k;
+  if(best >= 0) out.push({t: `${label(S[best])} ${dur(d)} kürzer`, v: `stay:${best}:${-d}`});
+  let gb = -1; for(let k = Math.max(a, 0); k < j; k++) if(+S[k].before >= d && (gb < 0 || S[k].before > S[gb].before)) gb = k;
+  if(gb >= 0) out.push({t: `Abstand nach ${label(S[gb])} ${dur(d)} kürzer`, v: `before:${gb}:${-d}`});
+  if(a >= 0) out.push({t: `${label(S[a])} ${dur(d)} früher`, v: `time:${a}:${-d}`});
+  out.push({t: `${label(S[j])} ${dur(d)} später`, v: `time:${j}:${d}`});
+  return out;
+}
+const fixHtml = (c, j) => { const o = fixOpts(c, j); return o.length ? `<span class="fixb" role="group" aria-label="Lösungsvorschläge">${o.map(x => `<button type="button" data-fix="${x.v}">${esc(x.t)}</button>`).join('')}</span>` : ''; };
+document.addEventListener('click', e => {
+  const b = e.target.closest('button[data-fix]'); if(!b) return;
+  e.preventDefault(); e.stopPropagation();
+  const [w, ks, ds] = b.dataset.fix.split(':'), s = state.stations[+ks], dv = +ds; if(!s) return;
+  const before = JSON.stringify(state.stations);
+  if(w === 'stay') s.stay = Math.max(5, (+s.stay || 0) + dv);
+  else if(w === 'before') s.before = Math.max(0, (+s.before || 0) + dv);
+  else if(w === 'time'){
+    const sh = (t, day) => { const m = toMin(t) + (+day || 0) * 1440 + dv; return [hhmm(m), clamp(Math.floor(m / 1440), -7, 7)]; };
+    [s.time, s.day] = sh(s.time, s.day); if(!DAYS.includes(s.day)) s.day = 0;
+    if(s.until && toMin(s.until) !== null){ [s.until, s.untilDay] = sh(s.until, s.untilDay); if(!DAYS.includes(s.untilDay)) s.untilDay = s.day; }
+    syncUntil(s);
+  } else return;
+  renderStations(); update();
+  toast(`${b.textContent} – angepasst.`, 'Rückgängig', () => { state.stations = JSON.parse(before).map(x => station(x)); renderStations(); update(); });
+}, true);
+/* Punkte per Ziehen verschieben (Griff ⠿ rechts oben) */
+$('stations').addEventListener('pointerdown', e => {
+  const h = e.target.closest('.drag'); if(!h || e.button > 0) return;
+  e.preventDefault();
+  const box = $('stations'), st = h.closest('.st'), from = +st.dataset.i;
+  const others = [...box.querySelectorAll('.st')].filter(x => x !== st);
+  const y0 = e.clientY, line = document.createElement('div'); line.className = 'dropline'; box.appendChild(line);
+  let to = from, moved = false;
+  st.classList.add('dragging'); h.setPointerCapture(e.pointerId);
+  const place = y => {
+    const br = box.getBoundingClientRect();
+    to = others.filter(x => { const r = x.getBoundingClientRect(); return r.top + r.height / 2 < y; }).length;
+    const ref = to < others.length ? others[to].getBoundingClientRect().top - 6 : others[others.length - 1].getBoundingClientRect().bottom + 3;
+    line.style.top = (ref - br.top) + 'px';
+  };
+  const mv = ev => { moved = moved || Math.abs(ev.clientY - y0) > 4; st.style.transform = `translateY(${ev.clientY - y0}px)`; place(ev.clientY);
+    if(ev.clientY < 60) window.scrollBy(0, -12); else if(ev.clientY > innerHeight - 60) window.scrollBy(0, 12); };
+  const up = () => {
+    h.removeEventListener('pointermove', mv); h.removeEventListener('pointerup', up); h.removeEventListener('pointercancel', up);
+    line.remove(); st.classList.remove('dragging'); st.style.transform = '';
+    if(!moved || to === from || !others.length) return;
+    const S = state.stations, op = S[openIdx], [x] = S.splice(from, 1); S.splice(to, 0, x);
+    openIdx = op ? S.indexOf(op) : -1;
+    renderStations(); update(); toast(`„${label(x)}“ verschoben.`);
+  };
+  h.addEventListener('pointermove', mv); h.addEventListener('pointerup', up); h.addEventListener('pointercancel', up);
+});
+
 /* Kurzinfo für zugeklappte Stationen */
-function stSub(s){
+function stSub(s, i){
   if(AT(s.type) || (am() && s.type === 'pause')){
     const p = [];
     if(s.par) p.push('gleichzeitig');
     else if(s.fixed && toMin(s.time) !== null) p.push(`fest ${s.timeCa ? 'ca. ' : ''}${s.time}`);
     if(s.stay) p.push(s.type === 'pause' ? `${ca(s.stayCa, dur(s.stay))} Pause` : `dauert ${ca(s.stayCa, dur(s.stay))}`);
+    const S = state.stations;   // woran der Punkt hängt
+    if(am() && i !== undefined && !s.par && !(s.fixed && toMin(s.time) !== null) && s.type !== 'end'){ if(snapNext(s) && S[i+1]) p.push(`→ vor ${label(S[i+1])}`); else if(!snapNext(s) && i > 0) p.push(`→ nach ${label(S[i-1])}`); }
     return p.join(' · ') || TLABEL[s.type];
   }
   if(s.type === 'prep') return `${ca(s.stayCa, dur(s.stay))} Vorbereitung`;
@@ -1315,18 +1526,18 @@ function updatePreview(c){
   const cards = [...document.querySelectorAll('#stations .st')];
   if(c.err){
     $('preview').innerHTML = `<span>${esc(c.err)}</span>`;
-    cards.forEach((el, i) => { el.querySelector('.sttime').textContent = '--:--'; el.querySelector('.stname').textContent = label(state.stations[i]); el.querySelector('.stsub').textContent = stSub(state.stations[i]); });
+    cards.forEach((el, i) => { el.querySelector('.sttime').textContent = '--:--'; el.querySelector('.stname').textContent = label(state.stations[i]); el.querySelector('.stsub').textContent = stSub(state.stations[i], i); });
     return;
   }
   const ln = c.arr.length - 1;
   $('preview').innerHTML = `${c.prep ? `<span>Vorbereiten <b>${ca(c.readyA, fmt(c.ready))}</b></span>` : ''}<span>${am() ? 'Start' : 'Los'} <b>${ca(c.departA, fmt(c.depart))}</b></span><span${state.stations[ln].fixed ? ' class="fx"' : ''}>${esc(label(state.stations[ln]))} <b>${ca(c.arrA[ln], fmt(c.arr[ln]))}</b></span>`;
   const mainOf = i => { while(i > 0 && state.stations[i].par) i--; return i; };   // gleichzeitig: beginnt mit dem Punkt davor
   cards.forEach((el, i) => {
-    const iq = state.stations[i].par ? mainOf(i) : i;
-    el.querySelector('.sttime').textContent = relMode && c.arr[iq] === REL_ANCHOR ? 'Ziel' : (c.arrA[iq] ? '≈' : '') + fmtD(c.arr[iq]);
+    const iq = state.stations[i].par ? mainOf(i) : i, sdv = sideOf(state.stations);
+    el.querySelector('.sttime').textContent = sdv[i] >= 0 ? (c.arrA[sdv[i]] ? '≈' : '') + fmtD(sideStart(c, state.stations, sdv, i)) : relMode && c.arr[iq] === REL_ANCHOR ? 'Ziel' : (c.arrA[iq] ? '≈' : '') + fmtD(c.arr[iq]);
     el.querySelector('.sttime').title = relMode && c.arr[i] < REL_ANCHOR ? `${fmtD(c.arr[i])} vor ${label(state.stations[state.stations.length-1])}` : '';
     el.querySelector('.stname').textContent = label(state.stations[i]);
-    el.querySelector('.stsub').textContent = stSub(state.stations[i]);
+    el.querySelector('.stsub').textContent = stSub(state.stations[i], i);
     const ti = el.querySelector('[data-tinfo]'); if(ti) ti.innerHTML = transitInfo(c, i);
     el.classList.toggle('fixed', !!state.stations[i].fixed);
   });
@@ -1336,7 +1547,10 @@ function updatePreview(c){
     const s = c.slack[k-1];
     g = g.querySelector('.gtxt');
     if(state.stations[k].par){ g.textContent = 'gleichzeitig mit dem Punkt davor'; return; }
-    if(am() && !c.rideT[k-1]){ const pv = state.stations[k-1], end = c.arr[k-1] + (pv.par && k > 1 ? 0 : pv.stay); g.textContent = `danach ${ca(c.arrA[k-1] || pv.stayCa, fmt(end))}${c.gap[k] ? ` · ${ca(pv.beforeCa, dur(c.gap[k]))} Abstand` : ''}${s > 0 ? ` · ${dur(s)} frei` : s < 0 ? ` · ${dur(-s)} zu knapp!` : ''}`; return; }
+    if(am() && !c.rideT[k-1]){ const pv = state.stations[k-1], end = c.arr[k-1] + (pv.par && k > 1 ? 0 : pv.stay), ps = c.plan.slack[k-1];
+      g.innerHTML = `${esc(`danach ${ca(c.arrA[k-1] || pv.stayCa, fmt(end))}${c.gap[k] ? ` · ${ca(pv.beforeCa, dur(c.gap[k]))} Abstand` : ''}`)}${s > 0 ? ` · <span class="gfree">${dur(s)} frei</span>` : s < 0 ? ` · <span class="gtight">${dur(-s)} zu knapp</span>` : ''}${ps < 0 ? fixHtml(c, k) : ''}`;
+      const ib = g.parentNode.querySelector('.ins'); if(ib){ if(s > 0){ ib.dataset.free = s; ib.title = `Punkt in die freie Zeit einfügen (${dur(s)})`; } else { delete ib.dataset.free; ib.title = 'Station hier einfügen'; } }
+      return; }
     if(c.lead && k === c.lead){ g.textContent = `Los ${ca(c.departA, fmt(c.depart + c.losLate))} · ${c.gap[k] ? ca(state.stations[k].afterCa, dur(c.gap[k])) + ' Weg' + (c.buf[k] ? ` (inkl. ${dur(c.buf[k])} Puffer)` : '') : 'kein Weg'}`; return; }
     if(c.rideT[k-1]){ const w = c.gap[k] - c.rideT[k-1]; const d = c.delay[k-1], da = c.adel[k-1]; g.textContent = `Abfahrt ${fmt(c.arr[k-1] + d)}${d ? ` (+${d} Min.)` : ''} · ${dur(c.rideT[k-1])} Fahrt · Ankunft ${fmt(c.arr[k-1] + da + c.rideT[k-1])}${da ? ` (+${da} Min.)` : ''}${w ? ` · ${ca(state.stations[k].afterCa, dur(w))} Weg` : ''}`; return; }
     g.textContent = `${state.stations[k-1].type === 'prep' ? 'danach' : 'weiter'} ${ca(c.leaveA[k-1], fmt(c.leave[k-1] + (state.stations[k-1].type === 'flight' && c.ride[k] ? c.delay[k-1] : 0)))} · ${c.ride[k] ? dur(c.gap[k]) + ' unterwegs (aus Abfahrt und Ankunft)' : c.gap[k] ? ca(state.stations[k].afterCa, dur(c.gap[k])) + (c.buf[k] ? ` (inkl. ${dur(c.buf[k])} Puffer)` : '') : 'kein Abstand'}${s > 0 ? ` · ${dur(s)} Puffer` : s < 0 ? ` · ${dur(-s)} zu knapp!` : ''}`;
@@ -1501,8 +1715,17 @@ function render(){
   steps = [];
   if(!L0 && !losHere) steps.push(losStep());
   let firstPrep = true;
-  const A = am();
+  const A = am(), side = sideOf(S);
   S.forEach((s, k) => {
+    if(side[k] >= 0){   // läuft parallel (Abstand des Bezugspunkts gilt erst für einen späteren Punkt)
+      const a = side[k], m0 = sideStart(c, S, side, k), w0 = sideStart(c, S, side, k, true), ca0 = c.arrA[a] || !!S[a].stayCa;
+      let z = k; while(z < S.length && side[z] === a) z++;
+      const nxt = S[z] ? label(S[z]) : '';
+      const ab = +s.alignBack || 0, aj = k - ab, alT = ab > 0 && aj >= 0 ? ` · ${s.before ? dur(+s.before) + ' ' : ''}${s.alignBegin ? (s.before ? 'nach Beginn von' : 'mit Beginn von') : 'nach'} ${label(S[aj])}` : '';
+      steps.push({si: k, k: label(s), m: m0, was: w0, ca: ca0, d: `läuft parallel${nxt ? ` (${nxt} richtet sich nach ${label(S[a])})` : ''}${alT}${s.stay ? ` · ${s.type === 'pause' ? 'Pause' : 'dauert'} ${ca(s.stayCa, dur(s.stay))}` : ''}`, ic: TICON[s.type] || '🔹', stop: true, par: true, info: (s.info || '').trim(), dotIcon: dotFor(s), note: ` (läuft parallel${s.stay ? `, ${ca(s.stayCa, dur(s.stay))}` : ''})`});
+      if(s.stay) steps.push({k: 'Ende', m: m0 + s.stay, was: w0 + s.stay, ca: ca0 || s.stayCa, merge: true, endRow: true, noNote: true});
+      return;
+    }
     if(s.par && k){   // gleichzeitig mit dem Punkt davor: gleiche Startzeit, eigene Dauer, verschiebt nichts
       let j = k - 1; while(j > 0 && S[j].par) j--;
       const m0 = c.arr[j] + c.delay[j], w0 = c.plan.arr[j];
@@ -1534,8 +1757,9 @@ function render(){
       parts.unshift(t); noteParts.push(`${dd === da ? t : 'Verspätung: ' + t}, geplant ${fmt(c.arr[k])} Uhr`);
     }
     if(rideK){ parts.push(`Fahrt ${dur(rideK)}`); noteParts.push(`Ankunft ${fmt(c.arr[k] + c.adel[k] + rideK)} Uhr`); }
-    if(s.stay && AT(s.type)){ parts.push(`dauert ${ca(s.stayCa, dur(s.stay))}${c.exact[k] ? ', Ende fest' : ''}`); noteParts.push(`dauert ${ca(s.stayCa, dur(s.stay))}${c.exact[k] ? ', Ende fest' : ''}`); }
+    if(s.stay && AT(s.type)){ parts.push(`dauert ${ca(s.stayCa, dur(s.stay))}${c.exact[k] ? ', Ende fest' : ''}`); noteParts.push(`${ca(s.stayCa, dur(s.stay))}${c.exact[k] ? ', Ende fest' : ''}`); }   // Notizen: nur die Dauer, ohne „dauert“
     else if(s.stay){ parts.push(`${ca(s.stayCa, dur(s.stay))} ${s.type === 'pause' ? 'Pause' : 'Aufenthalt'}${c.exact[k] ? ', Ende fest' : ''}`); noteParts.push(`${s.type === 'pause' ? 'Pause' : 'Aufenthalt'} ${ca(s.stayCa, dur(s.stay))}${c.exact[k] ? ', Ende fest' : ''}`); }
+    else if(c.exact[k] && !A){ parts.push('Ende fest – direkt weiter'); }
     const wd = s.type === 'arrival' || (k && c.rideT[k-1]) ? 0 : c.gd[k] - (k === L0 ? c.losLate : 0) - (k ? c.ld[k-1] : 0);
     if(c.ld[k]){ const t = c.ld[k] > 0 ? `${dur(c.ld[k])} später ${A ? 'fertig' : 'los'}` : `${dur(-c.ld[k])} früher ${A ? 'fertig' : 'los'}`; parts.push(t); noteParts.push(t); }   // (nach Bus/Bahn: steht schon bei der Ankunft)
     const eff0 = c.early[k], arrRow0 = !A && eff0 > 0 && (s.early || c.goneOn[k]);   // eigene Zeile „Ankommen“: Weg-Verspätung steht dort
@@ -1546,6 +1770,7 @@ function render(){
     const nextCa = k < last && S[k+1].afterCa;
     const toNext = k < last ? (A ? `danach ${ca(s.beforeCa, dur(gapNext))} Abstand` : S[k+1].type === 'back' ? `${ca(nextCa, dur(gapNext))} Weg nach Hause` : `${ca(nextCa, dur(gapNext))} bis ${goal(S[k+1])}`) : '';
     if(k < last && !depStep && gapNext && !rideK) parts.push(toNext);
+    if(A && c.heldTo[k] >= 0) parts.push(`passend zu ${label(S[c.heldTo[k]])}`);
     if(A && c.slack[k] > 0) parts.push(`${ca(c.slackA[k], dur(c.slack[k]))} frei`);
     const eff = c.early[k];   // tatsächlich früher da (nach Bus/Bahn ergibt es sich aus der Ankunft)
     const arrRow = !A && eff > 0 && (s.early || c.goneOn[k]);   // im Ablauf keine eigene Zeile „Ankommen“
@@ -1561,7 +1786,10 @@ function render(){
     const expA = lb > 0 && !anc ? c.arr[k] - c.early[k] + lb : undefined;
     steps.push({bin: s.type === 'transit' && s.fixed ? (arrRow ? 'tr' : 'tr+') : s.type === 'prep' || arrRow ? '' : 'arr', canLeave: s.stay > 0 && !DEP(s.type) && s.type !== 'prep' && k < S.length - 1 && S[k+1].type !== 'prep', ride: rideK, si: k, binM: c.arr[k] - c.early[k] + (lb > 0 ? lb : 0), anchor: anc, al, expA, tooLate, k: label(s), m: c.arr[k] + c.delay[k], was: c.delay[k] ? c.arr[k] : c.plan.arr[k], late: (anc && c.relLate) || c.ld[k] || c.delay[k] || (rideK ? c.adel[k] : 0) || (arrRow || (s.fixed && toMin(s.time) !== null) ? 0 : wd), ca: c.arrA[k], depLab: DEP(s.type) && s.fixed ? depWord(s.type) : '', info: (s.info || '').trim(), d: parts.join(' · '), ic: s.type === 'termin' && arrRow ? '📅' : TICON[s.type], stop: s.type === 'stop' || s.type === 'custom' || s.type === 'task', fixed: s.fixed && toMin(s.time) !== null, dotIcon: dotFor(s, arrRow), note: noteParts.length ? ` (${noteParts.join(', ')})` : '', ...(losHere && k === L0 ? {go:true, dotIcon: A ? dotFor(s) || 'go' : s.type === 'go' || !TDOT[s.type] ? 'go' : TDOT[s.type], ic: s.type === 'go' ? '➡️' : TICON[s.type]} : {})});
     // Ablauf: Ende des Punkts als zweite Uhrzeit („bis …“)
-    if(A && s.stay > 0 && !rideK && !depStep) steps.push({k: 'Ende', m: c.arr[k] + s.stay + (c.ld[k] || 0), was: c.plan.arr[k] + s.stay, ca: c.arrA[k] || !!s.stayCa, merge: true, endRow: true, noNote: true});   // Ende der Dauer (nicht „spätestens weiter“)
+    // Ablauf: beginnt der nächste Punkt früher (z. B. fester Zeitpunkt „Start −10“), endet dieser entsprechend früher
+    let aEnd = c.arr[k] + s.stay + (c.ld[k] || 0);
+    if(A){ let nk = k + 1; while(nk < S.length && (S[nk].par || (c.held && c.held[nk]))) nk++; if(nk < S.length && c.arr[nk] - c.gap[nk] < aEnd && c.arr[nk] - c.gap[nk] >= c.arr[k]) aEnd = c.arr[nk] - c.gap[nk]; }
+    if(A && s.stay > 0 && !rideK && !depStep) steps.push({k: 'Ende', m: aEnd, was: c.plan.arr[k] + s.stay, ca: c.arrA[k] || !!s.stayCa, merge: true, endRow: true, noNote: true});   // Ende der Dauer (nicht „spätestens weiter“)
     if(rideK){
       // Ankunft von Bus/Bahn: zweite Uhrzeit in der Zeile der Haltestelle („an …“)
       steps.push({k:'Ankunft', m: c.arr[k] + c.adel[k] + rideK, was: c.arr[k] + rideK, ca: c.arrA[k], d: k < last && gapNext ? toNext : '', ic:'🛬', merge:true, rideArr:true, noNote:true});
@@ -1572,11 +1800,16 @@ function render(){
       steps.push({k: (home ? 'Rückweg' : 'Weiter') + (latest ? ' spätestens' : ''), m: c.leave[k], was: c.plan.leave[k], ca: c.leaveA[k], d: toNext, ic:'➡️', dotIcon:'go', merge:true, latest, note: ` (Weg ${ca(nextCa, dur(gapNext))})`});
     }
   });
+  // Ablauf: Punkte, die am Punkt danach hängen, können früher liegen als Punkte davor – auf der Startseite zeitlich einsortieren
+  if(A && c.held && c.held.some(Boolean)){
+    const gr = []; steps.forEach(x => { if((x.si !== undefined && !x.merge) || !gr.length) gr.push([x]); else gr[gr.length - 1].push(x); });
+    gr.forEach((g, i) => { g.i = i; }); gr.sort((a, b) => (a[0].m - b[0].m) || (a.i - b.i)); steps = gr.flat();
+  }
   if(A) steps.forEach(s => { if(s.si !== undefined && isOrga(S, s.si)) s.orga = true; });
   steps.forEach(s => s.at = at(base, s.m));
   // Im Ablauf: „Weiter“ in die Zeile der Station davor legen (ein Punkt, zwei Uhrzeiten)
   // an jeder nicht festen Station: gesamte Abweichung vom ursprünglichen Plan (feste Termine: nur „zu spät“ bzw. später/früher los)
-  if(!c.rel) steps.forEach(st => { if(!st.fixed && !st.merge && !st.anchor && st.was !== undefined && st.m !== undefined) st.late = Math.round(st.m - st.was); });
+  if(!c.rel) steps.forEach(st => { if((!st.fixed || A) && !st.merge && !st.anchor && st.was !== undefined && st.m !== undefined) st.late = Math.round(st.m - st.was); });
   const all = steps, view = [];
   for(const s of all){
     if(s.merge && view.length){
@@ -1621,7 +1854,10 @@ function render(){
     if(aHide && steps.length){ steps.forEach(x => { x.go = false; }); steps[0].go = true; }   // Kopfzeile: erster sichtbarer Punkt
   }
   syncPrepBtn();
-  renderSplit(c, c.S);
+  // ausgeblendete Vorbereitung (Weg) bzw. Orga (Ablauf) fehlt auch im Balken
+  const shownSi = new Set(steps.filter(x => x.si !== undefined).map(x => x.si)), hid = new Set();
+  S.forEach((s, k) => { if(A ? s.type === 'aprep' && !shownSi.has(k) : s.type === 'prep' && (state.showPrep === false || prepHidden)) hid.add(k); });
+  renderSplit(c, c.S, hid);
   lastPlan = {all, base, c, ttl};
   if(typeof scheduleReminders === 'function') setTimeout(scheduleReminders, 0);
 
@@ -1643,7 +1879,7 @@ function render(){
   // beim Drucken immer das volle Datum zeigen (aus „Heute“ wird „Heute, Montag, 23.11.2026“)
   $('printDate').textContent = !c.rel && !state.rep && !state.date && word ? `, ${dLong(base)}` : '';
 
-  $('plan').innerHTML = steps.map((s, i) => { const nt = !!s.anchor; return `<li class="${s.fixed ? 'fixed' : ''}${s.fixed && s.ca ? ' approx' : ''}${s.prepStep ? ' ready' : ''}${nt ? ' notime' : ''}" data-i="${i}"><span class="tc">${s.depLab ? `<span class="tlab">${s.depLab}</span>` : ''}${!nt && s.was !== undefined && s.was !== s.m ? `<s class="was">${fmtD(s.was)}</s>` : ''}<time${!nt && s.was !== undefined && s.was !== s.m ? ` class="moved${s.m < s.was ? ' earlier' : ''}"` : ''}>${s.dotIcon ? `<span class="pdot ico" data-ic="${s.dotIcon}">${DOT_ICONS[s.dotIcon]}</span>` : `<span class="pdot${s.stop ? ' small' : ''}"></span>`}${nt ? '' : `<span class="tv${s.ca && !s.fixed ? ' approx' : ''}">${s.ca ? '<span class="ca-s">ca.</span>' : ''}${fmtD(s.m)}</span>`}</time>${relWord(s.m) && !nt ? `<span class="rv">${relWord(s.m)}</span>` : ''}${s.expA !== undefined ? `<span class="exp">erwartet<b>${fmtD(s.expA)}</b></span>` : ''}${s.m2 !== undefined ? `<span class="t2">${s.rideArr ? 'Ankunft' : 'bis'}${s.latest ? ' max' : ''}${s.ca2 ? ' ca.' : ''} ${s.was2 !== undefined && s.was2 !== s.m2 ? `<s>${fmtD(s.was2)}</s> <b class="moved${s.m2 < s.was2 ? ' earlier' : ''}">` : '<b>'}${fmtD(s.m2)}</b></span>` : ''}</span><div><span class="k">${esc(s.k)}${dayNote(s.m)}${s.late ? `<span class="lateb${s.late < 0 ? ' earlyb' : ''}">${s.late > 0 ? '+' : '−'}${Math.abs(s.late)} Min.</span>` : ''}${s.tooLate ? `<span class="lateb">${esc(s.tooLate)}</span>` : ''}</span>${s.al ? `<span class="al">${esc(s.al)}</span>` : ''}${s.d ? `<span class="d">${esc(relText(s.d))}</span>` : ''}${s.info ? `<span class="in">${esc(s.info)}</span>` : ''}${binMode && !relMode && (s.bin || s.canLeave) ? binButtons(s, i) : ''}</div><span class="cd"></span></li>`; }).join('');
+  $('plan').innerHTML = steps.map((s, i) => { const nt = !!s.anchor; return `<li class="${s.fixed ? 'fixed' : ''}${s.fixed && s.ca ? ' approx' : ''}${s.prepStep || s.orga ? ' ready' : ''}${nt ? ' notime' : ''}" data-i="${i}"><span class="tc">${s.depLab ? `<span class="tlab">${s.depLab}</span>` : ''}${!nt && s.was !== undefined && s.was !== s.m ? `<s class="was">${fmtD(s.was)}</s>` : ''}<time${!nt && s.was !== undefined && s.was !== s.m ? ` class="moved${s.m < s.was ? ' earlier' : ''}"` : ''}>${s.dotIcon ? `<span class="pdot ico" data-ic="${s.dotIcon}">${DOT_ICONS[s.dotIcon]}</span>` : `<span class="pdot${s.stop ? ' small' : ''}"></span>`}${nt ? '' : `<span class="tv${s.ca && !s.fixed ? ' approx' : ''}">${s.ca ? '<span class="ca-s">ca.</span>' : ''}${fmtD(s.m)}</span>`}</time>${relWord(s.m) && !nt ? `<span class="rv">${relWord(s.m)}</span>` : ''}${s.expA !== undefined ? `<span class="exp">erwartet<b>${fmtD(s.expA)}</b></span>` : ''}${s.m2 !== undefined ? `<span class="t2">${s.rideArr ? 'Ankunft' : 'bis'}${s.latest ? ' max' : ''}${s.ca2 ? ' ca.' : ''} ${s.was2 !== undefined && s.was2 !== s.m2 ? `<s>${fmtD(s.was2)}</s> <b class="moved${s.m2 < s.was2 ? ' earlier' : ''}">` : '<b>'}${fmtD(s.m2)}</b></span>` : ''}</span><div><span class="k">${esc(s.k)}${dayNote(s.m)}${s.late ? `<span class="lateb${s.late < 0 ? ' earlyb' : ''}">${s.late > 0 ? '+' : '−'}${Math.abs(s.late)} Min.</span>` : ''}${s.tooLate ? `<span class="lateb">${esc(s.tooLate)}</span>` : ''}</span>${s.al ? `<span class="al">${esc(s.al)}</span>` : ''}${s.d ? `<span class="d">${esc(relText(s.d))}</span>` : ''}${s.info ? `<span class="in">${esc(s.info)}</span>` : ''}${binMode && !relMode && (s.bin || s.canLeave) ? binButtons(s, i) : ''}${binMode ? delayCtl(s, s.si !== undefined && s.bin !== 'los' && steps.findIndex(x => x.si === s.si && x.bin !== 'los') === i) : ''}</div><span class="cd"></span></li>`; }).join('');
 
   if(!edited){
     const lines = [];
@@ -1705,107 +1941,125 @@ function fitSplit(){
   }
   bar.classList.toggle('ico', any);
 }
-if('ResizeObserver' in window) new ResizeObserver(() => { if(splitMeta) fitSplit(); }).observe(document.getElementById('sbar'));
-function renderSplit(c, S){
-  const A = am(), seg = [];
-  let cur = 0, fake = 0;   // fake: so viele Minuten „früher los“ (grün) sind eingeschoben, aber noch nicht wieder eingeholt
-  const add = (cls, min, what, ic, ph) => { if(min > 0){ seg.push({cls, min, what, ic, ph, t: cur}); cur += min; } };   // ph: Phase, zu der eine Verspätung gehört (Farbe der Schraffur)
-  const showP = state.showPrep !== false && !prepHidden;   // manuell oder automatisch (vorbei) ausgeblendet
-  // Ablauf: ausgeblendete Orga-Punkte am Anfang und am Ende weglassen (in der Mitte bleiben sie stehen)
-  const hideO = A && state.showPrep === false, skipO = k => S[k].type === 'aprep' || (k && S[k].par) || S[k].type === 'end';
-  let La = 0; if(hideO){ while(La < S.length && skipO(La) && S[La].type !== 'end') La++; if(La >= S.length) La = 0; }
-  let Lz = S.length; if(hideO){ while(Lz > La + 1 && skipO(Lz - 1)) Lz--; }
-  const lead = c.lead;
-  cur = La ? c.arr[La] - (c.early[La] || 0) - c.gap[La] : showP && lead ? c.arr[0] : lead ? c.depart : c.arr[0] - (c.early[0] || 0) - c.gap[0];
+if('ResizeObserver' in window) new ResizeObserver(() => { if(splitMeta){ fitSplit(); placeSplit(); } }).observe(document.getElementById('sbar'));
+/* Übersichtsbalken – echte Zeitabschnitte zwischen den Uhrzeiten des Ablaufs.
+   Blau: Vorbereitung/Orga · Rot: Weg (hellrot: Fahrt) · Gelb: vor Ort/Programm · Grau: Puffer · Weiß: Pause
+   Verspätung: schraffiert in der Farbe der Phase, in der sie entstand · früher dran: grüner Rahmen */
+function renderSplit(c, S, hidden){
+  const A = am(), seg = [], frames = [];
+  hidden = hidden || new Set();
+  let cur = 0;
+  const add = (cls, min, what, ic, ph, hide) => { if(min > 0){ seg.push({cls, min, what, ic, ph, hide: !!hide, t: cur}); cur += min; } };   // ph: Phase einer Verspätung (Farbe der Schraffur)
+  const lead = c.lead, stayCls = s => s.type === 'pause' ? 'c-pause' : s.type === 'aprep' || s.type === 'prep' ? 'c-prep' : s.type === 'way' ? 'c-drive' : 'c-stay';
+  cur = lead ? c.arr[0] : c.arr[0] - (c.early[0] || 0) - c.gap[0];
   const t0 = cur;
-  // Weg zu Station k: Fahrt (Bus/Bahn/Flug), Fußweg, Puffer, Verspätung bzw. früher da
-  const way = (k, label0) => {
-    const s = S[k], g = c.gap[k];
+  let ord = S.map((x, k) => k);   // hängende Punkte (früher als Punkte davor) zeitlich einsortieren
+  if(A && c.held && c.held.some(Boolean)){ ord = ord.filter(k => !c.held[k]);
+    S.forEach((x, k) => { if(!c.held[k]) return; let p = ord.findIndex(j => !c.held[j] && (j > k ? c.arr[j] >= c.arr[k] : c.arr[j] > c.arr[k])); if(p < 0) p = ord.length; while(p > 0 && c.held[ord[p-1]] && ord[p-1] > k && c.arr[ord[p-1]] >= c.arr[k]) p--; ord.splice(p, 0, k); }); }
+  ord.forEach(k => { const s = S[k];
+    const own = hidden.has(k);
+    if(c.held && c.held[k]){   // hängt am Punkt danach: nur zeichnen, wenn er in die Reihenfolge passt
+      const a0 = c.arr[k]; if(a0 >= cur){ add('c-buf', a0 - cur, `frei vor ${label(s)}`, '', '', own); add(stayCls(s), s.stay, label(s), dotFor(s), '', own); }
+      return; }
+    if(s.type === 'prep' && k < lead){ add('c-prep', s.stay, label(s), dotFor(s), '', own); return; }   // Vorbereitung zu Hause
+    let pk = k - 1; while(pk > 0 && c.held && c.held[pk]) pk--;
+    const prevEnd = k === lead ? (lead ? c.arr[lead-1] + S[lead-1].stay : t0) : c.arr[pk] + S[pk].stay;   // geplantes Los = Ende der Vorbereitung
+    if(cur < prevEnd) cur = prevEnd;
+    const prevPh = seg.length ? seg[seg.length - 1].cls : 'c-drive';
     const w = s.type === 'arrival' ? 0 : c.gd[k] || 0;
-    const wd = s.type === 'arrival' ? 0 : Math.max(-240, Math.min(240, +s.wdelay || 0)), dep = w - wd;   // dep: später/früher los (Los, nach dem Aufenthalt), wd: unterwegs
+    const wd = s.type === 'arrival' || A ? 0 : Math.max(-240, Math.min(240, +s.wdelay || 0)), dep = w - wd;   // dep: später/früher los, wd: unterwegs (im Ablauf verschiebt alles den Beginn)
+    const g = c.gapE ? c.gapE[k] : c.gap[k], arrive = c.arr[k] - (c.early[k] || 0) + (s.fixed && toMin(s.time) !== null ? Math.max(0, c.lateAt[k] || 0) : 0);
+    const afterTransit = k && DEP(S[k-1].type);
     let j = k; while(j < S.length - 1 && state.stations[j].par) j++;   // gleichzeitige Punkte zählen nicht
-    const prevPh = seg.length ? (seg[seg.length - 1].ph || seg[seg.length - 1].cls) : lead && k === lead ? 'c-prep' : 'c-drive';
-    if(dep > 0) add('c-late', dep, A ? `${k ? label(S[k-1]) + ' später fertig' : 'Später begonnen'}` : k === lead ? 'Später losgekommen' : `Später los bei ${label(S[k-1])}`, '', prevPh);
-    if(dep < 0){   // früher los: das Ende des Abschnitts davor wird grün
-      const last = seg[seg.length - 1], d = -dep;
-      // grün nur, soweit man wirklich früher als geplant losgeht (eine Verspätung davor hebt es auf)
-      const pk = k - 1, actLeave = pk >= 0 ? c.arr[pk] + (S[pk].stay || 0) + (c.ld[pk] || 0) : c.depart + (c.losLate || 0), planLeave = pk >= 0 ? c.plan.arr[pk] + (S[pk].stay || 0) : c.depart;
-      const g = k === lead ? d : Math.min(d, Math.max(0, planLeave - actLeave));
-      if(last && last.min > d){ last.min -= d; cur -= d; } else if(!seg.length) cur -= d;
-      if(g) add('c-early', g, A ? (k ? `${label(S[k-1])} früher fertig` : 'Früher begonnen') : k === lead ? 'Früher losgekommen' : `Früher los bei ${label(S[k-1])}`, '', prevPh);
-      fake += g;
+    // 1) zwischen Ende davor und Aufbruch: später los (schraffiert), sonst Luft (Puffer)
+    if(dep < 0){ const last = seg[seg.length - 1]; if(last && last.min > -dep){ last.min += dep; cur += dep; } else if(!seg.length) cur += dep; }   // früher los: Abschnitt davor endet früher
+    let travel = g + Math.min(0, wd);
+    const travelStart = arrive - travel - Math.max(0, wd);
+    const before = travelStart - cur;
+    if(afterTransit){ const dd = Math.min(Math.max(0, c.delay[k-1] || 0), Math.max(0, before)); add('c-late', dd, `Verspätung ${depWord(S[k-1].type)} ${label(S[k-1])}`, '', 'c-stay'); add('c-buf', before - dd, 'Puffer'); }
+    else {
+      const late = Math.min(Math.max(0, dep), Math.max(0, before));
+      add('c-buf', before - late, A ? `frei vor ${label(S[j])}` : k ? `Puffer bei ${label(S[k-1])}` : 'Puffer');
+      add('c-late', late, A ? (k ? `${label(S[k-1])} später fertig` : 'Später begonnen') : k === lead ? 'Später losgekommen' : `Später los bei ${label(S[k-1])}`, '', prevPh);
     }
+    // 2) unterwegs: Fahrt, Weg, Puffer für den Weg, Verspätung unterwegs
     let ride = k && c.rideT[k-1] ? c.rideT[k-1] : c.ride[k] ? g : 0, bf = c.buf[k] || 0, walk = g - ride - bf;
     if(wd < 0){ let r = -wd; const cut = x => { const d = Math.min(x, r); r -= d; return x - d; }; bf = cut(bf); walk = cut(walk); ride = cut(ride); }
     const ic = k && DEP(S[k-1].type) ? (S[k-1].type === 'flight' ? 'plane' : 'bus') : '';
     add('c-ride', ride, `${k && S[k-1].type === 'flight' ? 'Flug' : 'Fahrt'} bis ${goal(s)}`, ic);
-    add(A ? 'c-wait' : 'c-drive', walk, A ? `Abstand vor ${label(S[j])}` : label0);
+    add(A ? 'c-buf' : 'c-drive', walk, A ? `Abstand vor ${label(S[j])}` : s.type === 'back' ? 'Rückweg' : `Weg bis ${goal(s)}`);
     add('c-buf', bf, `Puffer für den Weg bis ${goal(s)}`);
     add('c-late', Math.max(0, wd), `Verspätung ${A ? 'vor' : 'auf dem Weg zu'} ${label(S[j])}`, '', A ? prevPh : ride && !walk ? 'c-ride' : 'c-drive');
-    return Math.max(0, -(Math.max(0, dep) + wd));   // so viel früher da (netto: später los und schneller unterwegs heben sich auf; früher los ist schon grün)
-  };
-  S.forEach((s, k) => {
-    if(k < La || k >= Lz) return;
-    if(s.type === 'prep' && k < lead){ if(showP) add('c-prep', s.stay, label(s), dotFor(s)); return; }   // Vorbereitung zu Hause
-    const prevEnd = La && k === La ? t0 : k === lead ? (lead ? c.depart : t0) : c.arr[k-1] + S[k-1].stay;
-    if(cur < prevEnd) cur = prevEnd;
-    if(s.type === 'prep'){ add('c-wait', c.arr[k] - c.gap[k] - prevEnd, `Zeit vor Ort (${label(S[k-1])})`); way(k, `Weg bis ${label(s)}`); if(showP) add('c-prep', s.stay, label(s)); return; }
-    const w = s.type === 'arrival' ? 0 : c.gd[k] || 0;
-    const arrive = c.arr[k] - (c.early[k] || 0), travelStart = arrive - c.gap[k] - w;
-    // nach einer Haltestelle fährt man sofort los – Wartezeit wegen Verspätung des Busses vorher, die übrige Zeit liegt am Ziel
-    const afterTransit = k && DEP(S[k-1].type);
-    let earlyGain = 0;
-    if(!afterTransit) add('c-wait', travelStart - prevEnd, k ? `Zeit vor Ort (${label(S[k-1])})` : A ? 'Freie Zeit' : 'Zeit vor Ort');
-    else { const dd = Math.min(Math.max(0, c.delay[k-1] || 0), Math.max(0, travelStart - prevEnd)); add('c-late', dd, `Verspätung ${depWord(S[k-1].type)} ${label(S[k-1])}`, '', 'c-stay'); }
-    earlyGain = way(k, s.type === 'back' ? 'Rückweg' : `Weg bis ${goal(s)}`);
-    if(afterTransit){ const dd = Math.min(Math.max(0, c.delay[k-1] || 0), Math.max(0, travelStart - prevEnd)); add('c-wait', travelStart - prevEnd - dd, `Zeit vor Ort (${label(s)})`); }
-    let e = c.early[k] || 0;
-    const ge = Math.min(earlyGain, e); add('c-early', ge, `früher da bei ${label(s)}`); e -= ge;
-    const ab = Math.min(fake, e); e -= ab; fake -= ab;   // früher los: an einem festen Termin wartet man entsprechend länger – schon grün gezeigt
-    const want = A ? e : Math.min(e, Math.max(s.early || 0, 0)), spare = e - want;
-    add('c-wait', want, `Zeit vor Ort (${whyText(s) ? whyText(s) + ' – ' : ''}vor ${label(s)})`);
-    add(A ? 'c-wait' : 'c-buf', spare, A ? `Freie Zeit vor ${label(s)}` : `Puffer vor ${label(s)}`);
-    // zu spät zu einem festen Termin: der Aufenthalt wird kürzer (das Ende bleibt)
-    let stv = s.stay; if(s.fixed && toMin(s.time) !== null && cur - fake > c.arr[k]){ const cut = Math.min(stv, cur - fake - c.arr[k]); stv -= cut; }
-    add(s.type === 'pause' ? 'c-pause' : s.type === 'aprep' ? 'c-prep' : s.type === 'way' ? 'c-drive' : A ? 'c-prog' : 'c-stay', stv, AT(s.type) || s.type === 'pause' ? label(s) : `Aufenthalt ${label(s)}`, dotFor(s));
+    // früher dran: grüner Rahmen ab der Ankunft, so lange wie man früher ist
+    const gain = Math.max(0, -dep) + Math.max(0, -wd);
+    if(gain) frames.push({t: cur, min: gain, what: `${dur(gain)} früher ${A ? 'dran' : 'da'} bei ${label(S[j])}`});
+    // 3) vor Ort bis zur festen Uhrzeit: Puffer, dann die gewünschte Zeit vor Ort
+    if(cur < arrive) cur = arrive;
+    const e = Math.max(0, c.arr[k] - cur), want = A ? 0 : Math.min(e, Math.max(s.early || 0, 0));
+    add('c-buf', e - want, A ? `frei vor ${label(s)}` : `Puffer vor ${label(s)}`);
+    add('c-stay', want, `Zeit vor Ort (${whyText(s) ? whyText(s) + ' – ' : ''}vor ${label(s)})`);
+    // 4) Aufenthalt / Programmpunkt (bei Verspätung zu einem festen Termin kürzer – das Ende bleibt)
+    let stv = s.stay; if(cur > c.arr[k]){ stv = Math.max(0, stv - (cur - c.arr[k])); }
+    add(stayCls(s), stv, AT(s.type) || s.type === 'pause' || s.type === 'prep' ? label(s) : `Aufenthalt ${label(s)}`, dotFor(s), '', own);
   });
-  // Weg: „Zeit vor Ort“ und „Aufenthalt“ sind beides Zeit am Ort → ein Abschnitt „Vor Ort“
-  if(!A){
-    seg.forEach(x => { if(x.cls === 'c-wait') x.cls = 'c-stay'; if(x.ph === 'c-wait') x.ph = 'c-stay'; });
-    for(let i = seg.length - 1; i > 0; i--){ const a = seg[i-1], b = seg[i];
-      if(a.cls === b.cls && a.ph === b.ph && (a.cls === 'c-stay' || a.cls === 'c-buf' || a.cls === 'c-late')){ a.min += b.min; a.what = a.what + ' + ' + b.what; a.ic = b.ic || a.ic; seg.splice(i, 1); } }
+  const vis = seg.filter(x => !x.hide);   // ausgeblendete Vorbereitung/Orga verschwinden ganz
+  // freie Zeit/Puffer, die nur zu ausgeblendeter Vorbereitung/Orga am Anfang bzw. Ende gehört, fällt mit weg
+  if(seg.some(x => x.hide)){
+    while(vis.length > 1 && vis[0].cls === 'c-buf' && seg.slice(0, seg.indexOf(vis[0])).some(x => x.hide)) vis.shift();
+    while(vis.length > 1 && vis[vis.length - 1].cls === 'c-buf' && seg.slice(seg.indexOf(vis[vis.length - 1]) + 1).some(x => x.hide)) vis.pop();
   }
-  const total = seg.reduce((a, x) => a + x.min, 0);
+  const total = vis.reduce((a, x) => a + x.min, 0);
   $('split').classList.toggle('hide', !total);
-  splitMeta = total ? {t0: seg[0].t, total, seg} : null;
-  if(!total) return;
-  const T0 = seg[0].t, pc = m => Math.max(0, Math.min(100, (m - T0) / total * 100));
-  $('sbar').innerHTML = seg.map(x => `<i class="${x.cls}${x.cls === 'c-late' && x.ph ? ' ph-' + x.ph : ''}" style="flex-grow:${x.min};background:var(--c)" title="${esc(x.what)}: ${dur(x.min)}">${x.ic && DOT_ICONS[x.ic] ? DOT_ICONS[x.ic] : ''}<b>${durS(x.min)}</b></i>`).join('');
-  fitSplit();
-  // Zeitachse: Beginn, feste Uhrzeiten, Ende
+  splitMeta = null;
+  if(!total){ $('sbar').innerHTML = $('sticks').innerHTML = $('sfr').innerHTML = ''; return; }
+  const T0 = vis[0].t, T1 = vis[vis.length - 1].t + vis[vis.length - 1].min;
+  // Lage einer Uhrzeit im Balken – an den echten Abschnitten gemessen (Lücken zwischen den Abschnitten, Mindestbreiten)
+  const pc = (m, end) => {
+    const bar = $('sbar'), items = bar.children, W = bar.clientWidth;
+    if(!W || items.length !== vis.length){ let acc = 0; for(const x of vis){ if(m <= x.t) break; acc += Math.min(x.min, m - x.t); } return Math.max(0, Math.min(100, acc / total * 100)); }
+    for(let i = 0; i < vis.length; i++){ const x = vis[i], el = items[i];
+      const gapMid = j => (items[j].offsetLeft + items[j].offsetWidth + items[j+1].offsetLeft) / 2 / W * 100;   // genau auf einer Grenze: Mitte der Lücke
+      if(m === x.t && i > 0 && !end) return gapMid(i - 1);
+      if(m === x.t + x.min && i < vis.length - 1 && end) return gapMid(i);
+      if(end ? m > x.t && m <= x.t + x.min : m >= x.t && m < x.t + x.min) return (el.offsetLeft + (m - x.t) / x.min * el.offsetWidth) / W * 100;
+      if(m < x.t) return el.offsetLeft / W * 100;   // in einer ausgeblendeten Lücke: Beginn des nächsten Abschnitts
+    }
+    return 100;
+  };
   const marks = [];
-  S.forEach((st, k) => { if(st.fixed && toMin(st.time) !== null && !(st.par && k)){ const m = c.arr[k] + (c.delay[k] || 0); if(m > T0 && m < T0 + total) marks.push(m); } });
+  S.forEach((st, k) => { if(st.fixed && toMin(st.time) !== null && !(st.par && k) && !hidden.has(k)){ const m = A ? c.plan.arr[k] : c.arr[k] + (c.delay[k] || 0); if(m > T0 && m < T1) marks.push(m); } });   // Ablauf: Strich an der festen Uhrzeit, auch wenn früher/später begonnen
+  splitMeta = {vis, pc, T0, T1, frames, marks};
+  $('sbar').innerHTML = vis.map(x => `<i class="${x.cls}${x.cls === 'c-late' && x.ph ? ' ph-' + x.ph : ''}" style="flex-grow:${x.min};background:var(--c)" title="${esc(x.what)}: ${dur(x.min)}">${x.ic && DOT_ICONS[x.ic] ? DOT_ICONS[x.ic] : ''}<b>${durS(x.min)}</b></i>`).join('');
+  fitSplit();
+  placeSplit();
+  const sum = cls => vis.filter(x => x.cls === cls).reduce((a, x) => a + x.min, 0), fsum = frames.reduce((a, f) => a + f.min, 0);
+  $('sleg').innerHTML = [['c-prep', A ? 'Orga' : 'Vorbereitung'],['c-drive','Weg'],['c-ride', S.some(x => x.type === 'flight') && !S.some(x => x.type === 'transit') ? 'Flug' : 'Fahrt'],['c-stay', A ? 'Programm' : 'Vor Ort'],['c-buf','Puffer'],['c-pause','Pause'],['c-late','Verspätung']]
+    .filter(([cls]) => sum(cls)).map(([cls, name]) => `<span class="${cls}">${name} ${dur(sum(cls))}</span>`).join('') + (fsum ? `<span class="c-early">früher dran ${dur(fsum)}</span>` : '');
+  $('stotal').textContent = `Gesamtzeit ${dur(total)}`;
+  splitNow();
+}
+/* Rahmen (früher dran), feste Uhrzeiten und Zeitachse an die Abschnitte legen */
+function placeSplit(){
+  if(!splitMeta) return;
+  const {pc, T0, T1, frames, marks} = splitMeta;
+  $('sfr').innerHTML = frames.filter(f => f.t < T1 && f.t + f.min > T0).map(f => { const l = pc(Math.max(T0, f.t)), r = pc(Math.min(T1, f.t + f.min), true); return r - l > 0.3 ? `<i style="left:${l}%;width:${r - l}%" title="${esc(f.what)}"></i>` : ''; }).join('');
   $('sticks').innerHTML = marks.map(m => `<i style="left:${pc(m)}%"></i>`).join('');
-  const lab = [{m: T0, cls: 'l'}, ...marks.map(m => ({m, cls: 'f'})), {m: T0 + total - fake, cls: 'r'}];
-  const keep = []; lab.forEach(x => { const p = pc(x.m); if(x.cls === 'r'){ while(keep.length > 1 && 100 - keep[keep.length-1].p < 16) keep.pop(); keep.push({...x, p}); } else if(!keep.length || p - keep[keep.length-1].p >= 16) keep.push({...x, p}); });
+  const lab = [{m: T0, cls: 'l'}, ...marks.map(m => ({m, cls: 'f'})), {m: T1, cls: 'r'}];
+  const keep = []; lab.forEach(x => { const p = x.cls === 'r' ? 100 : x.cls === 'l' ? 0 : pc(x.m); if(x.cls === 'r'){ while(keep.length > 1 && 100 - keep[keep.length-1].p < 16) keep.pop(); keep.push({...x, p}); } else if(!keep.length || p - keep[keep.length-1].p >= 16) keep.push({...x, p}); });
   $('saxis').innerHTML = relMode ? '' : keep.map(x => `<span class="${x.cls}" style="${x.cls === 'r' ? 'right:0' : x.cls === 'l' ? 'left:0' : `left:${x.p}%`}">${fmt(x.m)}</span>`).join('');
   $('saxis').classList.toggle('hide', relMode);
-  const sum = cls => seg.filter(x => x.cls === cls).reduce((a, x) => a + x.min, 0);
-  $('sleg').innerHTML = [['c-prep', A ? 'Orga' : 'Vorbereitung'],['c-ride', S.some(x => x.type === 'flight') && !S.some(x => x.type === 'transit') ? 'Flug' : 'Fahrt'],['c-drive','Weg'],['c-buf','Puffer'],['c-wait', A ? 'Freie Zeit' : 'Zeit vor Ort'],['c-prog','Programm'],['c-stay','Vor Ort'],['c-pause','Pause'],['c-late','Verspätung'],['c-early','früher dran']]
-    .filter(([cls]) => sum(cls)).map(([cls, name]) => `<span class="${cls}">${name} ${dur(sum(cls))}</span>`).join('');
-  $('stotal').textContent = `Gesamtzeit ${dur(total - fake)}`;
   splitNow();
 }
 /* „Jetzt“ im Übersichtsbalken, erledigte Abschnitte blasser */
 function splitNow(){
   const nw = $('snow'); if(!nw) return;
   if(!splitMeta || relMode || !lastPlan){ nw.classList.add('hide'); document.querySelectorAll('#sbar i.done').forEach(x => x.classList.remove('done')); return; }
-  const base = lastPlan.base, now = Date.now(), {t0, total, seg} = splitMeta;
-  const p = (now - +at(base, t0)) / 60000 / total * 100;
-  nw.classList.toggle('hide', !(p > 0 && p < 100));
-  if(p > 0 && p < 100) nw.style.left = p + '%';
+  const base = lastPlan.base, nowM = (Date.now() - +at(base, 0)) / 60000, {vis, pc, T0, T1} = splitMeta;
+  const on = nowM > T0 && nowM < T1;
+  nw.classList.toggle('hide', !on);
+  if(on) nw.style.left = pc(nowM) + '%';
   const items = $('sbar').children;
-  seg.forEach((x, i) => { if(items[i]) items[i].classList.toggle('done', +at(base, x.t + x.min) <= now); });
+  vis.forEach((x, i) => { if(items[i]) items[i].classList.toggle('done', x.t + x.min <= nowM); });
 }
 
 /* Countdown und Fortschrittsbalken – läuft jede halbe Minute */
@@ -1922,6 +2176,7 @@ $('stations').addEventListener('click', e => {
     const at = +ins.dataset.ins, nw = station({type: am() ? (at === 0 ? 'aprep' : 'task') : at === 0 ? 'prep' : 'stop'});
     if(at > 0 && !am()) nw.after = 15;
     typeDefaults(nw);
+    if(am() && +ins.dataset.free > 0){ nw.snap = 'p'; nw.stay = Math.min(nw.stay || 30, +ins.dataset.free); if(snapDef(nw) === 'p') nw.snap = ''; }   // in die freie Zeit: beginnt direkt nach dem Punkt davor
     state.stations.splice(at, 0, nw);
     openIdx = at; renderStations(); update();
     const card = $('stations').querySelector(`.st[data-i="${at}"]`); if(card) card.scrollIntoView({block:'nearest'});
@@ -1954,6 +2209,13 @@ $('stations').addEventListener('click', e => {
   const b = e.target.closest('button[data-act]'); if(!b) return;
   const o = stOf(b); if(!o) return;
   const S = state.stations;
+  if(b.dataset.act === 'adv'){ advMap.set(o.s, !advOn(o.s)); renderStations(); update(); return; }
+  if(b.dataset.act === 'dup'){   // Punkt duplizieren: Kopie direkt dahinter (ohne feste Uhrzeit)
+    const cp = station(JSON.parse(JSON.stringify(o.s))); cp.fixed = false; cp.until = ''; cp.untilCa = false; cp.day = 0;
+    S.splice(o.i + 1, 0, cp); openIdx = o.i + 1; renderStations(); update(); toast(`„${label(o.s)}“ dupliziert.`);
+    const card = $('stations').querySelector(`.st[data-i="${o.i + 1}"]`); if(card) card.scrollIntoView({block:'nearest'});
+    return;
+  }
   if(b.dataset.act === 'toggle'){ openIdx = openIdx === o.i ? -1 : o.i; renderStations(); update(); return; }
   if(b.dataset.act === 'rm' && S.length > 1){
     const [gone] = S.splice(o.i, 1), at0 = o.i; openIdx = -1;
@@ -1984,6 +2246,16 @@ $('stations').addEventListener('change', e => {
   else if(f === 'afterCa' || f === 'stayCa' || f === 'timeCa' || f === 'beforeCa') o.s[f] = e.target.checked;
   else if(f === 'exact') o.s.exact = e.target.checked;
   else if(f === 'par'){ o.s.par = e.target.checked; renderStations(); }
+  else if(f === 'snap'){
+    const [w, js] = (e.target.value || '').split(':'), j = +js; if(!w) return;
+    o.s.snap = w === snapDef(o.s) ? '' : w;
+    const L = state.stations; let to = o.i;
+    if(!(w === 'p' && j === o.i - 1) && !(w === 'n' && j === o.i + 1) && j !== o.i && L[j]){   // anderer Punkt: dorthin verschieben
+      L.splice(o.i, 1); const t = j > o.i ? j - 1 : j; to = w === 'p' ? t + 1 : t; L.splice(to, 0, o.s);
+      toast(`„${label(o.s)}“ ${w === 'p' ? 'nach' : 'vor'} „${label(L[w === 'p' ? to - 1 : to + 1])}“ verschoben.`);
+    }
+    openIdx = to; renderStations();
+  }
   else if(f === 'buf') o.s.buf = e.target.value;
   else if(f === 'delay'){ o.s.delay = +e.target.value; e.target.closest('.dl').classList.toggle('on', !!o.s.delay); }
   else if(f === 'fixed'){
@@ -2190,14 +2462,14 @@ function shareIntro(){
   // 2. Datum mit Wochentag (bzw. Wiederholung)
   if(state.rep) lines.push(`🗓️ ${repText()[0].toUpperCase() + repText().slice(1)} · nächster Termin ${dLong(base)}`);
   else if(state.date || !c.rel) lines.push(`🗓️ ${dLong(base)}`);
-  // 3. feste Uhrzeiten (mit neu berechneten Zeiten) und die letzte Station
+  // 3. feste Uhrzeiten (mit neu berechneten Zeiten) und – bei Rückweg bzw. Ende – die letzte Station
   const t = [], caT = (a, m) => `${a ? 'ca. ' : ''}${fmt(m)}`;
   if(c.rel){
     t.push(`Los ${fmt(c.depart + (c.losLate || 0))}`, label(S[n-1]));   // wird zu „Los 0:55 vorher · Ziel“
   } else {
     S.forEach((s, k) => {
       if(s.type === 'prep') return;
-      const fixed = s.fixed && toMin(s.time) !== null, last = k === n - 1;
+      const fixed = s.fixed && toMin(s.time) !== null, last = k === n - 1 && (s.type === 'back' || s.type === 'end');   // letzte Station nur bei Rückweg bzw. Ende (Ablauf)
       if(!fixed && !last) return;
       const m = c.arr[k] + (c.delay[k] || 0), lb = c.lateAt[k] || 0;
       let txt = `${label(s)} ${caT(c.arrA[k] || (fixed && s.timeCa), m)}`;
@@ -2343,11 +2615,11 @@ function toast(msg, act, fn){
 let binMode = false;
 function syncBin(){
   const b = $('binBtn'); b.setAttribute('aria-pressed', binMode);
-  b.title = am() ? (binMode ? '„Gestartet“/„Fertig“ ausblenden' : 'Läuft: „Gestartet“ und „Fertig“ antippen') : binMode ? '„Bin da“-Knöpfe ausblenden' : 'Unterwegs: „Bin da“ antippen'; b.setAttribute('aria-label', b.title);
+  b.title = am() ? (binMode ? '„Gestartet“/„Fertig“ ausblenden' : 'Läuft: „Gestartet“ und „Fertig“ antippen') : binMode ? '„Bin da“ und Verspätungen ausblenden' : 'Unterwegs: „Bin da“ und Verspätungen'; b.setAttribute('aria-label', b.title);
 }
 $('binBtn').addEventListener('click', () => {
   binMode = !binMode; syncBin(); render();
-  if(binMode) toast(relMode ? `Ohne feste Uhrzeit gibt es kein „${am() ? 'Gestartet' : 'Bin da'}“.` : am() ? 'Tippe bei einem Punkt auf „Gestartet“ oder „Fertig“ – die Zeiten danach passen sich an.' : 'Tippe unterwegs bei der Station auf „Bin da“ – die Zeiten danach passen sich an.');
+  if(binMode) toast(relMode ? `Ohne feste Uhrzeit gibt es kein „${am() ? 'Gestartet' : 'Bin da'}“.` : am() ? 'Tippe bei einem Punkt auf „Gestartet“ oder „Fertig“ oder stelle Verspätung bzw. früher dran direkt ein – die Zeiten danach passen sich an.' : 'Tippe unterwegs bei der Station auf „Bin da“ oder stelle Verspätung bzw. früher dran direkt ein – die Zeiten danach passen sich an.');
 });
 const ICO_OK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
 function binButtons(s, i){
@@ -2458,8 +2730,9 @@ $('prepBtn').addEventListener('click', () => {
 });
 
 /* Version und Änderungen – bei jeder neuen Version hier UND in sw.js (CACHE) anpassen */
-const APP_VERSION = '8.8';   // größere Änderung: erste Zahl +1 (z. B. 3.9 → 4.0), kleine Änderung: zweite Zahl +1 (3.9 → 3.10)
+const APP_VERSION = '8.9';   // größere Änderung: erste Zahl +1 (z. B. 3.9 → 4.0), kleine Änderung: zweite Zahl +1 (3.9 → 3.10)
 const CHANGES = [
+  ['8.9', '30.11.2026', ['Ablauf: neue Einstellung „Schließt an“ – ein Punkt beginnt direkt nach einem anderen oder endet passend vor einem anderen (z. B. Teiglinge 3 Std. vor dem Essen); bei einem anderen Punkt wird er automatisch dorthin verschoben', 'Ablauf: Orga vor einem festen Zeitpunkt richtet sich nach diesem – die freie Zeit liegt davor', 'Zwischen den Punkten steht die freie Zeit; das + daneben füllt die Lücke', 'Zu knapp vor einem festen Zeitpunkt: Lösungsvorschläge in den Einstellungen (kürzer, früher, später) – mit Rückgängig', 'Punkte und Stationen per Ziehen verschieben (Griff rechts) und duplizieren (⧉)', 'Einstellungen übersichtlicher: Tag, bis, Puffer, „Ende fest“, Gründe und „Schließt an“ unter „Weitere Optionen“; die ca.-Häkchen bleiben immer sichtbar', 'In der zugeklappten Karte steht, woran ein Punkt hängt („→ nach …“ / „→ vor …“)', '„Abstand gilt bis“ entfällt – ältere Pläne werden automatisch umgerechnet', '„Ende fest“ geht auch ohne Aufenthalt; Zeiten unter 5 Min. in 1-Min.-Schritten', 'Übersichtsbalken überarbeitet: Blau Orga/Vorbereitung, Rot Weg, Gelb vor Ort/Programm, Grau Puffer, Weiß Pause, grüner Rahmen bei früher dran; ausgeblendete Orga verschwindet ganz', 'Verspätung und „früher dran“ direkt auf der Startseite über „Bin da“', 'Ablauf: Verspätung bzw. früher Beginn bei festen Zeitpunkten verschiebt die Punkte danach', 'Orga- und Vorbereitungszeiten kleiner und grau, feste Orga-Uhrzeit gut lesbar', 'Teilen: die letzte Uhrzeit nur bei Rückweg bzw. Ende; Notizen ohne „dauert“']],
   ['8.8', '29.11.2026', ['Neu: „Nach Update suchen“ hier bei „Was ist neu?“ – lädt eine neuere Version sofort, der Plan bleibt erhalten', 'Plan aus Link öffnen: Knopf „Aus Zwischenablage öffnen“ (praktisch auf iPhone und iPad, wo Links immer im Browser aufgehen)', 'Android und Computer: Links öffnen sich im schon offenen App-Fenster']],
   ['8.7', '26.11.2026', ['Neu: Bei fester Uhrzeit und bei „bis“ lässt sich der Tag wählen (7 Tage vorher bis 7 Tage später) – für Pläne über mehrere Tage', 'Wieder da: „Plan aus Link öffnen“ ganz unten in den Einstellungen – Link oder Notiztext einfügen, der Plan öffnet sich in der App']],
   ['8.6', '26.11.2026', ['Ablauf: „Abstand danach“ ist auch beim letzten Punkt zu sehen (ausgegraut, bis danach ein Punkt kommt)', 'Legende: „Verspätung“ weiß/dunkel schraffiert – passend zu allen Phasenfarben']],

@@ -12,7 +12,15 @@ Die App läuft komplett im Browser auf Handy, Tablet und Computer – ohne Serve
 - Oben in den Einstellungen: „Was planst du?“ – **🚗 Weg** (wie bisher) oder **📋 Ablauf**. Umschalten legt einen neuen Plan an (mit „Rückgängig“)
 - Im Ablauf gibt es statt Stationen **Punkte**: Orga, Programmpunkt, Fester Zeitpunkt, Pause, Weg und Ende – jeweils mit Dauer (auch „ca.“), „Fest um“ und frei wählbarem Symbol (Haken, Einkaufen, Werkzeug, Kochen, Essen, Mikrofon, Musik, Feier, Foto, Geschenk, Auto …)
 - **Abstand danach:** Zeit zwischen dem Ende eines Punkts und dem nächsten Punkt, auch „ca.“ (Link-Kürzel `q`). „bis …“ im Ablauf ist immer das Ende der Dauer; bleibt bis zum nächsten festen Zeitpunkt noch Zeit, steht „… frei“ dabei
-- **Gleichzeitig mit dem Punkt davor:** beginnt zur selben Zeit und verschiebt die Zeiten danach nicht (z. B. Dekorieren, während das Essen vorbereitet wird)
+- **Schließt an …:** jeder Punkt ohne feste Uhrzeit (auch Orga) beginnt direkt nach einem Punkt oder endet direkt vor einem Punkt (passend zu ihm – die freie Zeit liegt dann davor; mehrere solche Punkte hintereinander richten sich gemeinsam nach dem nächsten festen Zeitpunkt). Zur Auswahl stehen alle anderen Punkte; wird nicht der Punkt davor bzw. danach gewählt, wird der Punkt automatisch dorthin verschoben. Voreinstellung: Orga → endet vor dem Punkt danach, alles andere → beginnt nach dem Punkt davor. Auf der Startseite steht dann „passend zu …“. Im Link: 65536 im `x`-Wert = anders als voreingestellt
+- **Weitere Optionen:** im Ablauf zeigt ein Punkt zunächst nur Art, Name, Fest um, Dauer und Abstand danach – Tag, bis und „Schließt an“ stehen unter „Weitere Optionen ▾“. Beim Weg ebenso: sichtbar sind Fest um, Zeit bis hierhin, zuvor ankommen und Aufenthalt; Tag, bis, Puffer für den Weg, „Ende fest“ und die Gründe fürs Früher-da-sein liegen unter „Weitere Optionen ▾“. Die „ca.“-Häkchen sind immer sichtbar. Der Bereich ist automatisch offen, sobald dort etwas eingestellt ist.
+- **Ende fest** geht auch ohne Aufenthalt: ab der festen Uhrzeit geht es direkt weiter.
+- Zeiten unter 5 Min. lassen sich in 1-Min.-Schritten wählen (1–4 Min.).
+- **Freie Zeit:** in der Zeile zwischen zwei Punkten steht die freie Zeit hervorgehoben; das + daneben fügt einen Punkt ein, der direkt nach dem Punkt davor beginnt und höchstens so lange dauert wie die freie Zeit.
+- **Zu knapp:** reicht die Zeit vor einem festen Zeitpunkt nicht, gibt es in den Einstellungen (Zeile zwischen den Punkten) Lösungsvorschläge (z. B. „Essen 20 Min. kürzer“, „Abstand … kürzer“, „Start 20 Min. früher“, „Familie 20 Min. später“) – mit Rückgängig.
+- **Verschieben per Ziehen:** Punkte/Stationen lassen sich am Griff rechts in der Karte an eine andere Stelle ziehen. **Duplizieren** (⧉) legt eine Kopie direkt dahinter an (ohne feste Uhrzeit).
+- **Kurzzeile:** in der zugeklappten Karte steht, woran ein Punkt hängt („→ nach …“ bzw. „→ vor …“).
+- „Abstand gilt bis“ gibt es nicht mehr – alte Pläne werden beim Öffnen umgerechnet (der Mindestabstand wird zum „Abstand danach“ an passender Stelle).
 - **Orga** ist alles, was man selbst davor und danach erledigt (Einkaufen, Aufbau, Abbau …). Das Klemmbrett oben blendet alle Orga-Punkte aus bzw. wieder ein (im Link gespeichert); erledigte Orga-Punkte verschwinden automatisch einzeln
 - **Beispiele:** Leerer Ablauf, Feier / Fest, Veranstaltung. Eigene Vorlagen merken sich, ob sie Weg oder Ablauf sind
 - Jeder Punkt zeigt Beginn und „bis …“; die Zusammenfassung lautet z. B. „7 Std. 50 Min. gesamt · 10 Punkte“
@@ -24,6 +32,7 @@ Die App läuft komplett im Browser auf Handy, Tablet und Computer – ohne Serve
 - Bei Stationen und Punkten mit fester Uhrzeit lässt sich zusätzlich ein Ende als Uhrzeit eintragen („bis“, auch „ca.“ und mit eigenem Tag – z. B. Hotel bis übermorgen 10:00) – Aufenthalt bzw. Dauer ergeben sich daraus und das Auswahlfeld verschwindet
 
 **Verspätungen an allen folgenden Stationen**
+- **Eintragen auf der Startseite:** Knopf „Unterwegs“ (Ortsmarke) oben antippen – dann stehen an jeder Station neben „Bin da“/„Bin los“ die Auswahlen für Verspätung bzw. früher dran (Los, an/Ankunft, wieder los, Abfahrt von Bus/Bahn; im Ablauf Start und fertig). In den Einstellungen gibt es diese Auswahl nicht mehr
 - Jede nicht feste Station zeigt im Kästchen die gesamte Abweichung vom ursprünglichen Plan (+ rot / − grün); feste Termine nur, wenn man voraussichtlich zu spät kommt oder später bzw. früher wieder losgeht
 
 **Plan aus Link öffnen**
@@ -32,10 +41,13 @@ Die App läuft komplett im Browser auf Handy, Tablet und Computer – ohne Serve
 - Android (mit Chrome installiert) und Computer (Chrome/Edge ab Version 139): Links zur App-Adresse öffnen sich direkt in der installierten App; dank `launch_handler` im Manifest im schon offenen Fenster
 
 **Übersichtsbalken** unter dem Ablauf
-- Abschnitte in zeitlicher Reihenfolge mit Dauer („30 Min.“, „1:30 Std.“) und Symbol, soweit der Platz reicht
-- Weg: Vorbereitung, **Fahrt** (Bus/Bahn/Flug, hellrot), Weg, **Puffer** (hell schraffiert, auch Luft vor einer festen Uhrzeit), **Vor Ort** (Zeit vor Ort und Aufenthalt zusammen)
-- **Verspätungen** dunkel schraffiert in der Farbe der Phase, in der sie entstanden sind (z. B. gelb, wenn die Vorbereitung länger gedauert hat); früher dran: grün
+- Echte Zeitabschnitte: jede Uhrzeit im Ablauf trennt auch einen Abschnitt im Balken; Dauer und Symbol stehen im Abschnitt, soweit der Platz reicht
+- Farben: **Blau** Vorbereitung/Orga · **Rot** Weg (hellrot: Fahrt mit Bus/Bahn/Flug) · **Gelb** vor Ort bzw. Programm · **Grau** Puffer/freie Zeit · **Weiß** Pause
+- **Verspätungen** schraffiert in der Farbe der Phase, in der sie entstanden sind
+- **Früher dran** (auch wenn man insgesamt noch verspätet ist): grüner Rahmen ab der Ankunft, so lange wie man früher ist
+- Ausgeblendete Vorbereitung/Orga verschwindet auch ganz aus dem Balken
 - Zeitachse mit Beginn, festen Uhrzeiten (gelbe Striche) und Ende; ein Strich „Jetzt“ zeigt, wo man gerade steht, erledigte Abschnitte werden blasser
+- Zeiten von Vorbereitung und Orga stehen im Ablauf kleiner und in Grau
 
 **Anzeige**
 - Kopfzeile mit „Vorbereiten um“ und „Los um“, jeweils mit Countdown („noch 1 Std. 5 Min.“)
