@@ -32,12 +32,12 @@ Die App läuft komplett im Browser auf Handy, Tablet und Computer – ohne Serve
 - Bei Stationen und Punkten mit fester Uhrzeit lässt sich zusätzlich ein Ende als Uhrzeit eintragen („bis“, auch „ca.“ und mit eigenem Tag – z. B. Hotel bis übermorgen 10:00) – Aufenthalt bzw. Dauer ergeben sich daraus und das Auswahlfeld verschwindet
 
 **Verspätungen an allen folgenden Stationen**
-- **Eintragen auf der Startseite:** Knopf „Unterwegs“ (Ortsmarke) oben antippen – dann stehen an jeder Station neben „Bin da“/„Bin los“ die Auswahlen für Verspätung bzw. früher dran (Los, an/Ankunft, wieder los, Abfahrt von Bus/Bahn; im Ablauf Start und fertig). In den Einstellungen gibt es diese Auswahl nicht mehr
+- **Eintragen auf der Startseite:** Knopf „Unterwegs“ (Ortsmarke) oben antippen oder zweimal schnell auf den Bildschirm tippen (nicht auf Knöpfe) – dann stehen an jeder Station neben „Bin da“/„Bin los“ die Auswahlen für Verspätung bzw. früher dran (Los, an/Ankunft, wieder los, Abfahrt von Bus/Bahn; im Ablauf Start und fertig). In den Einstellungen gibt es diese Auswahl nicht mehr
 - Jede nicht feste Station zeigt im Kästchen die gesamte Abweichung vom ursprünglichen Plan (+ rot / − grün); feste Termine nur, wenn man voraussichtlich zu spät kommt oder später bzw. früher wieder losgeht
 
 **Plan aus Link öffnen**
 - In den Einstellungen ganz unten: einen geteilten Link (oder den ganzen Notiztext) einfügen und „Öffnen“ – der Plan öffnet sich in der App (mit „Rückgängig“). Praktisch, wenn ein Link sonst im Browser statt in der installierten App aufgeht
-- **📋 Aus Zwischenablage öffnen:** liest den kopierten Link direkt ein. Auf iPhone/iPad öffnen Links immer im Browser (Apple erlaubt kein Öffnen in Web-Apps) – dort Link lange drücken → „Kopieren“, App starten, Knopf antippen
+- **📋 Plan aus Zwischenablage öffnen** (ganz oben in den Einstellungen): liest den kopierten Link direkt ein und schließt danach die Einstellungen (Rückgängig über die Meldung). Auf iPhone/iPad öffnen Links immer im Browser (Apple erlaubt kein Öffnen in Web-Apps) – dort Link lange drücken → „Kopieren“, App starten, Knopf antippen
 - Android (mit Chrome installiert) und Computer (Chrome/Edge ab Version 139): Links zur App-Adresse öffnen sich direkt in der installierten App; dank `launch_handler` im Manifest im schon offenen Fenster
 
 **Übersichtsbalken** unter dem Ablauf
@@ -69,7 +69,7 @@ Die App läuft komplett im Browser auf Handy, Tablet und Computer – ohne Serve
 **Einstellungen** (öffnen sich über das Symbol oben rechts als kompaktes Seitenpanel)
 - Oben im Panel stehen immer die voraussichtlichen Zeiten (Vorbereiten, Los, letzte Station), jede Station zeigt ihre berechnete Uhrzeit – so sieht man beim Planen sofort, was sich ändert
 - **Neu** legt einen frischen Zeitplan an – mit einer Vorbereitung (15 Min.) und einem Termin (mit „Rückgängig“)
-- **Vorlagen:** den aktuellen Plan unter einem Namen speichern (z. B. „Schule“) und später mit einem Tipp wieder laden – mit Stationen, Vorbereitung, Puffer, Route und Wiederholung, aber ohne Datum. Gleicher Name überschreibt die Vorlage, ✕ löscht sie. Vorlagen liegen nur im Browser des jeweiligen Geräts Das Disketten-Symbol neben einer Vorlage überschreibt sie mit den aktuellen Einstellungen (mit „Rückgängig“).
+- **Vorlagen** (aufklappbar, mit Anzahl; offen/zu merkt sich der Browser): den aktuellen Plan unter einem Namen speichern (z. B. „Schule“) und später mit einem Tipp wieder laden – mit Stationen, Vorbereitung, Puffer, Route und Wiederholung, aber ohne Datum. Gleicher Name überschreibt die Vorlage, ✕ löscht sie. Vorlagen liegen nur im Browser des jeweiligen Geräts Das Disketten-Symbol neben einer Vorlage überschreibt sie mit den aktuellen Einstellungen (mit „Rückgängig“).
 - **Titel des Termins** (optional), z. B. „Zahnarzt“
 - **Datum** (optional) über einen Kalender. Ohne Datum gilt der Plan für heute – oder für morgen, wenn er heute schon vorbei ist
 - **Wiederholung** (optional): täglich, werktags (Mo–Fr), wöchentlich an ausgewählten Tagen, monatlich oder jährlich – ab dem gewählten Datum bzw. ab heute. Die App zeigt dann immer den nächsten Termin, im Kalender entsteht ein Serientermin
@@ -243,3 +243,8 @@ Die App sendet keine Daten an einen Server und lädt nichts von fremden Diensten
 Unter „Was ist neu?“ (Versionsnummer unten antippen) gibt es den Knopf **„Nach Update suchen“**: Er holt die neueste Version vom Server und lädt die App neu, wenn es eine gibt – der Plan bleibt erhalten.
 
 Ganz unten in der App steht die Versionsnummer; antippen zeigt die Änderungen der letzten Versionen. Format **Hauptversion.Unterversion** (z. B. 3.9): Bei einer größeren Änderung (neue Funktion, neues Konzept) steigt die erste Zahl und die zweite beginnt bei 0 (3.9 → 4.0), bei einer kleinen Änderung (Korrektur, Feinschliff) steigt die zweite Zahl (3.9 → 3.10). Bei jeder neuen Version `APP_VERSION` und die Liste `CHANGES` in `index.html` sowie `CACHE` in `sw.js` (gleiche Nummer) anpassen.
+
+## Live teilen
+- Knopf **„Live teilen“** (beim Notiztext): erzeugt einen Link mit `?live=<Kennung>` hinter dem Plan. Wer ihn öffnet, sieht deine Verspätungen bzw. „früher dran“ sofort mit („● Live – Verspätungen aktuell · 21:25“).
+- Übertragen werden **nur** die Verspätungszahlen (Los, an/Ankunft, wieder los) über den kostenlosen Dienst [ntfy.sh](https://ntfy.sh) im Kanal `zeitplaner-<Kennung>` – keine Namen, Orte oder Uhrzeiten; der Plan selbst steckt im Link. ntfy.sh hält Nachrichten nur einige Stunden – für Verspätungen genügt das.
+- Nur das Gerät, auf dem „Live teilen“ gedrückt wurde, sendet; die anderen folgen nur. „Beenden“ bzw. „Nicht mehr folgen“ in der Live-Zeile oben im Ablauf.

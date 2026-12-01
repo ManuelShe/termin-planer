@@ -115,6 +115,14 @@ h1{font:800 clamp(28px,4.6vw,44px)/1.05 "Red Hat Display",sans-serif;margin:0;te
 .cardhead{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;margin-bottom:6px}
 h2{font:600 22px/1.2 "Red Hat Display",sans-serif;margin:0}
 .summary{color:var(--muted);font-size:15px;margin:0 0 16px}
+.sheetbody .clipbtn{width:100%;margin:0 0 14px}
+.liveinfo{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:-8px 0 14px;font-size:14px;font-weight:700;color:var(--muted)}
+.liveinfo[hidden]{display:none}
+.liveinfo .dot{display:inline-block;flex:none;width:9px;height:9px;border-radius:50%;background:#2fae5a;box-shadow:0 0 0 0 rgba(47,174,90,.6);animation:livep 2s infinite}
+.liveinfo.err .dot{background:var(--red);animation:none}
+.liveinfo button{min-height:30px;padding:2px 10px;border:1.5px solid var(--line);border-radius:999px;background:none;color:var(--ink);font:700 13px "Red Hat Text",sans-serif;cursor:pointer}
+@keyframes livep{70%{box-shadow:0 0 0 7px rgba(47,174,90,0)}100%{box-shadow:0 0 0 0 rgba(47,174,90,0)}}
+@media print{.liveinfo{display:none!important}}
 .link{background:none;border:0;padding:0 4px;min-height:44px;color:var(--red);font-weight:700;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
 .routebtn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;margin:-4px 0 16px;border-radius:12px;background:var(--soft);color:var(--ink);font-weight:700;text-decoration:none}
 .routebtn:hover{background:var(--line)}
@@ -271,6 +279,11 @@ dialog.sheet[open]{animation:slide .25s ease}
 .undo button{margin-left:auto}
 .sheetbody{padding:16px}
 .sec{margin:0 0 18px;padding:0;border:0}
+.sec.tpldet>summary{list-style:none;display:flex;align-items:center;gap:6px;min-height:40px;cursor:pointer;margin-bottom:0}
+.tpldet>summary::-webkit-details-marker{display:none}
+.tpldet>summary::after{content:"";width:8px;height:8px;margin-left:auto;margin-right:6px;border-right:2.2px solid var(--muted);border-bottom:2.2px solid var(--muted);transform:rotate(45deg) translateY(-3px);transition:transform .15s}
+.tpldet[open]>summary::after{transform:rotate(225deg) translateY(-1px)}
+.sec.tpldet[open]>summary{margin-bottom:6px}
 .sec>legend,.sec>.lt{font-weight:700;margin-bottom:6px;padding:0;display:block;font-size:15px}
 .opt{font-weight:400;color:var(--muted)}
 .field{width:100%;font:500 16px "Red Hat Text",sans-serif;min-height:44px;padding:8px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
@@ -321,6 +334,7 @@ dialog.sheet[open]{animation:slide .25s ease}
 .gap .gright{flex:none;display:flex;align-items:center;gap:6px;margin-left:auto;max-width:100%;flex-wrap:wrap;justify-content:flex-end}
 .gap .wds{flex-wrap:wrap;justify-content:flex-end}
 .gap[hidden]{display:none}
+main.band{touch-action:manipulation}   /* Doppeltippen zoomt nicht */
 /* Ablauf: weitere Optionen einklappbar */
 .st:not(.advon) .adv{display:none!important}
 .st:not(.advon) .advv{visibility:hidden}
@@ -512,6 +526,7 @@ details.more summary{cursor:pointer;font-weight:700;min-height:44px;display:flex
     <button type="button" class="abtn" id="bellBtn" aria-pressed="false" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/><path class="bslash" d="M4 4l16 16"/></svg></button>
     <button type="button" class="startbtn" id="startBtn" aria-pressed="false"></button></div></div>
    <p class="summary" id="summary"></p>
+   <p class="liveinfo" id="liveInfo" hidden></p>
    <a class="routebtn hide" id="routeLink" href="#" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="19" r="2.5"/><circle cx="18" cy="5" r="2.5"/><path d="M8.5 19H16a3.5 3.5 0 0 0 0-7H8a3.5 3.5 0 0 1 0-7h7.5"/></svg>Route öffnen</a>
    <a class="routebtn hide" id="infoLink" href="#" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.5h.01"/></svg><span id="infoLinkTxt">Infos</span></a>
    <p class="warn hide" id="warn"></p>
@@ -538,6 +553,7 @@ details.more summary{cursor:pointer;font-weight:700;min-height:44px;display:flex
     <button type="button" class="btn" id="icsBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4M12 13.5v4M10 15.5h4"/></svg>In den Kalender</button>
     <button type="button" class="btn dark" id="shareBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3.5M7.5 8 12 3.5 16.5 8"/><path d="M5 12v6.5A2 2 0 0 0 7 20.5h10a2 2 0 0 0 2-2V12"/></svg>Teilen</button>
     <button type="button" class="btn dark" id="linkBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1 1"/><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1-1"/></svg>Nur Link teilen</button>
+    <button type="button" class="btn dark" id="liveBtn" title="Link, über den andere deine Verspätungen live mitverfolgen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="2.2"/><path d="M7.8 16.2a6 6 0 0 1 0-8.4M16.2 7.8a6 6 0 0 1 0 8.4M5 19a10 10 0 0 1 0-14M19 5a10 10 0 0 1 0 14"/></svg>Live teilen</button>
     <button type="button" class="btn dark" id="qrBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="6.5" height="6.5" rx="1"/><rect x="14" y="3.5" width="6.5" height="6.5" rx="1"/><rect x="3.5" y="14" width="6.5" height="6.5" rx="1"/><path d="M14 14h2.5v2.5H14zM18.5 18.5h2M20.5 14v2M14 20.5h2.5"/></svg>QR-Code</button>
     <button type="button" class="btn ghost" id="copyBtn">Text kopieren</button>
     <span class="ok" id="copyMsg" aria-live="polite"></span>
@@ -594,6 +610,7 @@ details.more summary{cursor:pointer;font-weight:700;min-height:44px;display:flex
   <div class="undo hide" id="undoBar"><span id="undoText">Neuer Zeitplan angelegt.</span><button type="button" class="btn ghost" id="undoBtn">Rückgängig</button></div>
  </div>
  <div class="sheetbody">
+  <button type="button" class="btn ghost clipbtn" id="clipBtn">📋 Plan aus Zwischenablage öffnen</button>
   <fieldset class="sec">
    <legend>Was planst du?</legend>
    <div class="seg">
@@ -604,8 +621,8 @@ details.more summary{cursor:pointer;font-weight:700;min-height:44px;display:flex
    <div class="tpls exl hide" id="exList"></div>
   </fieldset>
 
-  <div class="sec">
-   <span class="lt">Vorlagen</span>
+  <details class="sec tpldet" id="tplDet">
+   <summary class="lt">Vorlagen <span class="opt" id="tplCount"></span></summary>
    <div class="tpls" id="tplList"></div>
    <p class="hint" id="tplEmpty">Noch keine Vorlagen. Speichere den aktuellen Plan für Wege, die öfter vorkommen – z. B. „Schule“ oder „Training“.</p>
    <div class="row tplsave">
@@ -613,7 +630,7 @@ details.more summary{cursor:pointer;font-weight:700;min-height:44px;display:flex
     <button type="button" class="btn dark" id="tplSave">Speichern</button>
    </div>
    <p class="hint hide" id="tplMsg" aria-live="polite"></p>
-  </div>
+  </details>
 
   <div class="sec">
    <label class="lt" for="title">Titel <span class="opt">(optional)</span></label>
@@ -656,7 +673,7 @@ details.more summary{cursor:pointer;font-weight:700;min-height:44px;display:flex
    <div class="stations" id="stations"></div>
    <button type="button" class="addst" id="addSt">+ Station hinzufügen</button>
    <p class="hint hide" id="stHintA">Mindestens ein Punkt braucht eine feste Uhrzeit, z. B. „Gäste kommen“ um 18:00 – alles andere rechnet die App davon aus. Mit „Schließt an“ (unter „Weitere Optionen“) legst du fest, ob ein Punkt direkt nach einem anderen beginnt oder passend vor einem anderen endet – z. B. „Teiglinge reinholen“ 3 Std. vor dem Essen. Orga endet standardmäßig vor dem Punkt danach, alles andere beginnt nach dem Punkt davor. Ist Zeit frei, steht sie zwischen den Punkten; das + daneben füllt die Lücke. „Orga“ ist alles, was man selbst davor und danach erledigt – das Klemmbrett oben blendet es aus. Punkte lassen sich am Griff ⠿ rechts verschieben.</p>
-   <p class="hint">Verspätungen und „früher dran“ trägst du auf der Startseite ein: oben auf die Ortsmarke („Bin da“) tippen.</p>
+   <p class="hint">Verspätungen und „früher dran“ trägst du auf der Startseite ein: oben auf die Ortsmarke („Bin da“) tippen – oder zweimal schnell auf den Bildschirm.</p>
    <p class="hint" id="stHint">Mindestens eine Station braucht eine feste Uhrzeit – alles andere rechnet die App davon aus. „Zeit bis hierhin“ ist die Wegzeit (zu Fuß, mit Rad, Auto, Bus …) bzw. der Abstand zur Station davor (bei der ersten Station ab „Los“). Für den Heimweg als letzte Station „Rückweg“ wählen. Bei „Haltestelle“ ist die feste Uhrzeit die Abfahrt von Bus oder Bahn.</p>
   </div>
 
@@ -676,7 +693,6 @@ details.more summary{cursor:pointer;font-weight:700;min-height:44px;display:flex
     <input type="text" class="field" id="openLink" placeholder="Link oder Notiztext hier einfügen" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Link zum Zeitplan">
     <button type="button" class="btn dark" id="openLinkBtn">Öffnen</button>
    </div>
-   <button type="button" class="btn" id="clipBtn" style="margin-top:8px">📋 Aus Zwischenablage öffnen</button>
    <p class="hint" id="openLinkMsg" aria-live="polite">Einen geteilten Link (oder den ganzen Text aus den Termin-Notizen) einfügen – der Plan öffnet sich dann hier in der App. Auf iPhone und iPad öffnen Links immer im Browser: Link dort lange drücken → „Kopieren“, dann hier „Aus Zwischenablage öffnen“.</p>
   </div>
 
@@ -937,7 +953,8 @@ normalize();
 const save = () => {
   try { localStorage.setItem(KEY, JSON.stringify(state)); } catch(e) {}
   // wurde der Plan über einen Link geöffnet: Link in der Adresszeile mitführen, damit ein Neuladen nichts verliert (z. B. Verspätungen)
-  if(location.hash.length > 1){ try { const h = '#' + encode(); if(h !== location.hash) history.replaceState(null, '', location.pathname + location.search + h); } catch(e) {} }
+  if(typeof livePublish === 'function') livePublish();   // Live teilen: geänderte Verspätungen senden
+  if(location.hash.length > 1){ try { const h = '#' + encode() + (state.liveId ? '?live=' + state.liveId : ''); if(h !== location.hash) history.replaceState(null, '', location.pathname + location.search + h); } catch(e) {} }
 };
 let prepEndAt = 0, prepPeek = false, prepHidden = false;
 const prepOver = () => !!prepEndAt && Date.now() >= prepEndAt;
@@ -1066,7 +1083,7 @@ function decode(text){
   Object.assign(state, n);
   return true;
 }
-if(decode(location.hash.slice(1))) normalize();
+if(decode(location.hash.slice(1))){ normalize(); const lm = location.hash.match(/[?&]live=([a-z0-9]{8,32})/i); state.liveId = lm ? lm[1].toLowerCase() : ''; }
 
 /* ---------- Berechnung ---------- */
 const goal = s => s.early ? (DEP(s.type) ? (s.type === 'flight' ? 'Flughafen' : label(s)) : 'Ankommen') : s.type === 'back' ? (s.desc.trim() || 'zu Hause') : label(s);   // wohin man fährt: bei „zuvor ankommen“ zum Ankommen
@@ -2293,10 +2310,14 @@ $('closeSet').addEventListener('click', closeSet);
 sheet.addEventListener('click', e => { if(e.target === sheet) closeSet(); });
 /* ---------- Vorlagen (nur in diesem Browser gespeichert) ---------- */
 const TPL_KEY = 'zeitplan-vorlagen';
+// aufgeklappt oder zu – merkt sich der Browser
+try { $('tplDet').open = localStorage.getItem('tpTplOpen') === '1'; } catch(e) {}
+$('tplDet').addEventListener('toggle', () => { try { localStorage.setItem('tpTplOpen', $('tplDet').open ? '1' : '0'); } catch(e) {} });
 const TPL_FIELDS = ['title','route','link','linkName','rep','repDays','showPrep','mode','stations'];   // ohne Datum
 const loadTpls = () => { try { const t = JSON.parse(localStorage.getItem(TPL_KEY) || '[]'); return Array.isArray(t) ? t : []; } catch(e) { return []; } };
 const saveTpls = t => { try { localStorage.setItem(TPL_KEY, JSON.stringify(t)); return true; } catch(e) { return false; } };
 function renderTpls(){
+  { const n = loadTpls().length; $('tplCount').textContent = n ? `(${n})` : ''; }
   const t = loadTpls();
   $('tplList').innerHTML = t.map((x, i) => `<span class="tpl"><button type="button" class="use" data-i="${i}" title="Vorlage laden">${esc(x.name)}</button><button type="button" class="over" data-i="${i}" title="Mit den aktuellen Einstellungen überschreiben" aria-label="Vorlage ${esc(x.name)} mit den aktuellen Einstellungen überschreiben"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h11l3 3v13H5z"/><path d="M8 4v5h7V4"/><path d="M8 20v-6h8v6"/></svg></button><button type="button" class="del" data-i="${i}" aria-label="Vorlage ${esc(x.name)} löschen">✕</button></span>`).join('');
   $('tplEmpty').classList.toggle('hide', t.length > 0);
@@ -2344,6 +2365,7 @@ $('tplList').addEventListener('click', e => {
   state.stations = (state.stations || []).map(s => station(s));
   normalize(); edited = false; calOpen = false; tplMsg('');
   if(location.hash) history.replaceState(null, '', location.pathname + location.search);
+  state.liveId = ''; liveConnect();
   syncUI(); update(); sheet.scrollTop = 0;
   showUndo(`Vorlage „${x.name}“ geladen.`);
 });
@@ -2352,6 +2374,7 @@ function loadPlan(plan, msg){
   undoState = JSON.stringify(state);
   Object.assign(state, plan);
   if(location.hash) history.replaceState(null, '', location.pathname + location.search);
+  state.liveId = ''; liveConnect();
   edited = false; calOpen = false; openIdx = -1; syncUI(); update(); sheet.scrollTop = 0;
   showUndo(msg);
 }
@@ -2367,6 +2390,7 @@ $('newPlan').addEventListener('click', () => {
   undoState = JSON.stringify(state);
   Object.assign(state, freshPlan(state.mode));
   if(location.hash) history.replaceState(null, '', location.pathname + location.search);
+  state.liveId = ''; liveConnect();
   calOpen = false; syncUI(); update(); sheet.scrollTop = 0;
   showUndo('Neuer Zeitplan angelegt.');
 });
@@ -2377,7 +2401,7 @@ $('undoBtn').addEventListener('click', () => {
 
 function loadFrom(text, msgEl){
   if(decode(text)){
-    normalize(); edited = false; calView = null; calOpen = false; syncUI(); render();
+    normalize(); { const lm = String(text).match(/[?&]live=([a-z0-9]{8,32})/i); state.liveId = lm ? lm[1].toLowerCase() : ''; } liveConnect(); edited = false; calView = null; calOpen = false; syncUI(); render();
     if(msgEl) msgEl.textContent = 'Plan geladen.';
     return true;
   }
@@ -2396,9 +2420,12 @@ $('openLinkBtn').addEventListener('click', openLinkNow);
 $('clipBtn').addEventListener('click', async () => {
   let t = '';
   try { t = await navigator.clipboard.readText(); }
-  catch(e){ $('openLinkMsg').textContent = 'Kein Zugriff auf die Zwischenablage – bitte den Link oben ins Feld einfügen.'; $('openLink').focus(); return; }
-  if(!t.trim()){ $('openLinkMsg').textContent = 'Die Zwischenablage ist leer – zuerst den Link kopieren.'; return; }
-  $('openLink').value = t; openLinkNow();
+  catch(e){ toast('Kein Zugriff auf die Zwischenablage – den Link unten bei „Plan aus Link öffnen“ einfügen.'); return; }
+  if(!t.trim()){ toast('Die Zwischenablage ist leer – zuerst den Link kopieren.'); return; }
+  const before = JSON.stringify(state);
+  if(!loadFrom(t)){ toast('In der Zwischenablage ist kein Link zu einem Zeitplan.'); return; }
+  save(); closeSet();   // Plan geöffnet: Einstellungen zu, Rückgängig über die Meldung
+  toast('Plan aus der Zwischenablage geöffnet.', 'Rückgängig', () => { Object.assign(state, JSON.parse(before)); normalize(); liveConnect(); syncUI(); update(); });
 });
 if(!(navigator.clipboard && navigator.clipboard.readText)) $('clipBtn').classList.add('hide');
 // installierte App (Android, Computer): ein angetippter Link landet im schon offenen Fenster
@@ -2520,6 +2547,80 @@ $('qrBtn').addEventListener('click', () => {
 });
 $('qrClose').addEventListener('click', () => $('qrDlg').close());
 $('qrDlg').addEventListener('click', e => { if(e.target === $('qrDlg')) $('qrDlg').close(); });
+/* ---------- Live teilen: nur die Verspätungen gehen über ntfy.sh (der Plan selbst steckt im Link) ----------
+   Kanal „zeitplaner-<Kennung>“; der Dienst hält Nachrichten nur einige Stunden – für Verspätungen genügt das. */
+const LIVE_HOST = 'https://ntfy.sh/';
+const liveTopic = id => 'zeitplaner-' + id;
+const liveOwned = () => { try { return JSON.parse(localStorage.getItem('tpLiveOwn') || '[]'); } catch(e){ return []; } };
+const isLiveOwner = () => !!state.liveId && liveOwned().includes(state.liveId);
+const livePayload = () => JSON.stringify({v: 1, n: state.stations.length, l: +state.losLate || 0, d: state.stations.map(s => +s.delay || 0), w: state.stations.map(s => +s.wdelay || 0)});
+let liveSent = '', liveTimer = 0, liveES = null, liveAt = 0, liveErr = false, liveApplying = false, liveGot = false;
+function livePublish(force){
+  if(!isLiveOwner() || liveApplying) return;
+  const p = livePayload(); if(!force && p === liveSent) return;
+  clearTimeout(liveTimer);
+  liveTimer = setTimeout(() => {
+    fetch(LIVE_HOST + liveTopic(state.liveId), {method: 'POST', body: p})
+      .then(r => { liveErr = !r.ok; if(r.ok){ liveSent = p; liveAt = Date.now(); } liveInfo(); })
+      .catch(() => { liveErr = true; liveInfo(); });
+  }, force ? 0 : 700);
+}
+function liveApply(txt){
+  let o; try { o = JSON.parse(txt); } catch(e){ return; }
+  if(!o || o.v !== 1 || o.n !== state.stations.length || !Array.isArray(o.d) || !Array.isArray(o.w)) return;
+  liveApplying = true;
+  state.losLate = +o.l || 0;
+  state.stations.forEach((s, i) => { s.delay = +o.d[i] || 0; s.wdelay = +o.w[i] || 0; });
+  liveAt = Date.now(); liveGot = true;
+  try { render(); if($('sheet').open) renderStations(); } finally { liveApplying = false; }
+  liveInfo();
+}
+function liveConnect(){
+  if(liveES){ liveES.close(); liveES = null; }
+  liveGot = false; liveErr = false;
+  if(state.liveId && !isLiveOwner() && typeof EventSource !== 'undefined'){
+    liveES = new EventSource(LIVE_HOST + liveTopic(state.liveId) + '/sse?since=12h');
+    liveES.onmessage = e => { try { const m = JSON.parse(e.data); if(m.event === 'message' && m.message) liveApply(m.message); } catch(x){} };
+    liveES.onopen = () => { liveErr = false; liveInfo(); };
+    liveES.onerror = () => { liveErr = true; liveInfo(); };
+  }
+  liveInfo();
+}
+function liveInfo(){
+  const el = $('liveInfo'); if(!el) return;
+  if(!state.liveId){ el.hidden = true; return; }
+  const own = isLiveOwner(), at = liveAt ? new Date(liveAt).toLocaleTimeString('de-DE', {hour:'2-digit', minute:'2-digit'}) : '';
+  const t = own ? (liveErr ? 'Live geteilt – Senden gerade nicht möglich, nächster Versuch bei der nächsten Änderung' : `Live geteilt – deine Verspätungen werden übertragen${at ? ` · zuletzt ${at}` : ''}`)
+                : (liveErr ? (liveGot ? `Live – Stand ${at} · Verbindung wird erneuert` : 'Live – keine Verbindung, wird erneut versucht') : liveGot ? `Live – Verspätungen aktuell · ${at}` : 'Live – noch keine Verspätung gemeldet');
+  el.hidden = false; el.classList.toggle('err', liveErr);
+  el.innerHTML = `<span class="dot" aria-hidden="true"></span><span>${esc(t)}</span><button type="button" id="liveStop">${own ? 'Beenden' : 'Nicht mehr folgen'}</button>`;
+}
+document.addEventListener('click', e => {
+  if(!e.target.closest('#liveStop')) return;
+  const own = isLiveOwner();
+  if(own){ try { localStorage.setItem('tpLiveOwn', JSON.stringify(liveOwned().filter(x => x !== state.liveId))); } catch(x){} }
+  state.liveId = ''; save(); liveConnect();
+  toast(own ? 'Live teilen beendet – Zuschauer sehen keine neuen Verspätungen mehr.' : 'Du folgst dem Plan nicht mehr live.');
+});
+$('liveBtn').addEventListener('click', async () => {
+  const msg = $('copyMsg'); if(!planUrl(msg)) return;
+  if(!isLiveOwner()){
+    const r = new Uint8Array(12); crypto.getRandomValues(r);
+    state.liveId = [...r].map(x => 'abcdefghijkmnpqrstuvwxyz23456789'[x % 32]).join('');
+    try { localStorage.setItem('tpLiveOwn', JSON.stringify([...liveOwned(), state.liveId].slice(-20))); } catch(x){}
+  }
+  save(); liveConnect(); livePublish(true);
+  const url = `${APP_URL}#${encode()}?live=${state.liveId}`, text = 'Live-Zeitplan – Verspätungen werden automatisch aktualisiert:';
+  if(navigator.share){
+    try { await navigator.share({title: (lastPlan && lastPlan.ttl) || 'Zeitplan', text, url}); msg.textContent = ''; return; }
+    catch(e){ if(e.name === 'AbortError') return; }
+  }
+  try { await navigator.clipboard.writeText(url); msg.textContent = 'Live-Link kopiert.'; }
+  catch(e){ msg.textContent = 'Live-Link: ' + url; }
+});
+document.addEventListener('visibilitychange', () => { if(!document.hidden && state.liveId && !isLiveOwner() && (!liveES || liveES.readyState === 2)) liveConnect(); });
+setTimeout(liveConnect, 0);
+
 /* Nur Link teilen: wirklich nur der Link */
 $('linkBtn').addEventListener('click', async () => {
   const msg = $('copyMsg'), url = planUrl(msg); if(!url) return;
@@ -2621,6 +2722,16 @@ $('binBtn').addEventListener('click', () => {
   binMode = !binMode; syncBin(); render();
   if(binMode) toast(relMode ? `Ohne feste Uhrzeit gibt es kein „${am() ? 'Gestartet' : 'Bin da'}“.` : am() ? 'Tippe bei einem Punkt auf „Gestartet“ oder „Fertig“ oder stelle Verspätung bzw. früher dran direkt ein – die Zeiten danach passen sich an.' : 'Tippe unterwegs bei der Station auf „Bin da“ oder stelle Verspätung bzw. früher dran direkt ein – die Zeiten danach passen sich an.');
 });
+// Zweimal schnell auf den Bildschirm tippen (nicht auf Knöpfe/Felder): Verspätung/früher dran ein- bzw. ausblenden – wie der Knopf „Bin da“
+{ let t0 = 0, x0 = 0, y0 = 0;
+  document.querySelector('main.band').addEventListener('pointerup', e => {
+    if(e.pointerType === 'mouse' && e.button > 0) return;
+    if(e.target.closest('button, a, input, select, textarea, label, summary, [contenteditable], .sbar, #split') || $('sheet').open){ t0 = 0; return; }
+    const now = e.timeStamp, near = Math.hypot(e.clientX - x0, e.clientY - y0) < 40;
+    if(t0 && now - t0 < 380 && near){ t0 = 0; $('binBtn').click(); return; }
+    t0 = now; x0 = e.clientX; y0 = e.clientY;
+  });
+}
 const ICO_OK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
 function binButtons(s, i){
   const b = (act, txt) => `<button type="button" data-bin="${i}" data-how="${act}">${ICO_OK}${txt}</button>`;
@@ -2730,8 +2841,9 @@ $('prepBtn').addEventListener('click', () => {
 });
 
 /* Version und Änderungen – bei jeder neuen Version hier UND in sw.js (CACHE) anpassen */
-const APP_VERSION = '8.9';   // größere Änderung: erste Zahl +1 (z. B. 3.9 → 4.0), kleine Änderung: zweite Zahl +1 (3.9 → 3.10)
+const APP_VERSION = '8.10';   // größere Änderung: erste Zahl +1 (z. B. 3.9 → 4.0), kleine Änderung: zweite Zahl +1 (3.9 → 3.10)
 const CHANGES = [
+  ['8.10', '01.12.2026', ['Neu: „Live teilen“ – andere verfolgen deine Verspätungen live mit (übertragen werden nur die Verspätungszahlen, der Plan steckt im Link)', 'Zweimal schnell auf den Bildschirm tippen blendet Verspätung/früher dran ein und aus – wie der Knopf „Bin da“', '„Plan aus Zwischenablage öffnen“ ganz oben in den Einstellungen – danach schließen sich die Einstellungen automatisch', 'Vorlagen aufklappbar (mit Anzahl)']],
   ['8.9', '30.11.2026', ['Ablauf: neue Einstellung „Schließt an“ – ein Punkt beginnt direkt nach einem anderen oder endet passend vor einem anderen (z. B. Teiglinge 3 Std. vor dem Essen); bei einem anderen Punkt wird er automatisch dorthin verschoben', 'Ablauf: Orga vor einem festen Zeitpunkt richtet sich nach diesem – die freie Zeit liegt davor', 'Zwischen den Punkten steht die freie Zeit; das + daneben füllt die Lücke', 'Zu knapp vor einem festen Zeitpunkt: Lösungsvorschläge in den Einstellungen (kürzer, früher, später) – mit Rückgängig', 'Punkte und Stationen per Ziehen verschieben (Griff rechts) und duplizieren (⧉)', 'Einstellungen übersichtlicher: Tag, bis, Puffer, „Ende fest“, Gründe und „Schließt an“ unter „Weitere Optionen“; die ca.-Häkchen bleiben immer sichtbar', 'In der zugeklappten Karte steht, woran ein Punkt hängt („→ nach …“ / „→ vor …“)', '„Abstand gilt bis“ entfällt – ältere Pläne werden automatisch umgerechnet', '„Ende fest“ geht auch ohne Aufenthalt; Zeiten unter 5 Min. in 1-Min.-Schritten', 'Übersichtsbalken überarbeitet: Blau Orga/Vorbereitung, Rot Weg, Gelb vor Ort/Programm, Grau Puffer, Weiß Pause, grüner Rahmen bei früher dran; ausgeblendete Orga verschwindet ganz', 'Verspätung und „früher dran“ direkt auf der Startseite über „Bin da“', 'Ablauf: Verspätung bzw. früher Beginn bei festen Zeitpunkten verschiebt die Punkte danach', 'Orga- und Vorbereitungszeiten kleiner und grau, feste Orga-Uhrzeit gut lesbar', 'Teilen: die letzte Uhrzeit nur bei Rückweg bzw. Ende; Notizen ohne „dauert“']],
   ['8.8', '29.11.2026', ['Neu: „Nach Update suchen“ hier bei „Was ist neu?“ – lädt eine neuere Version sofort, der Plan bleibt erhalten', 'Plan aus Link öffnen: Knopf „Aus Zwischenablage öffnen“ (praktisch auf iPhone und iPad, wo Links immer im Browser aufgehen)', 'Android und Computer: Links öffnen sich im schon offenen App-Fenster']],
   ['8.7', '26.11.2026', ['Neu: Bei fester Uhrzeit und bei „bis“ lässt sich der Tag wählen (7 Tage vorher bis 7 Tage später) – für Pläne über mehrere Tage', 'Wieder da: „Plan aus Link öffnen“ ganz unten in den Einstellungen – Link oder Notiztext einfügen, der Plan öffnet sich in der App']],
