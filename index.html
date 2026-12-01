@@ -115,11 +115,14 @@ h1{font:800 clamp(28px,4.6vw,44px)/1.05 "Red Hat Display",sans-serif;margin:0;te
 .cardhead{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;margin-bottom:6px}
 h2{font:600 22px/1.2 "Red Hat Display",sans-serif;margin:0}
 .summary{color:var(--muted);font-size:15px;margin:0 0 16px}
+#changes .chtop{margin:4px 0 6px}
+#changes #updMsg:empty{display:none}
 .sheetbody .clipbtn{width:100%;margin:0 0 14px}
-.liveinfo{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:-8px 0 14px;font-size:14px;font-weight:700;color:var(--muted)}
+.liveinfo{display:grid;grid-template-columns:auto 1fr;align-items:start;gap:6px 10px;padding-left:2px;margin:-8px 0 14px;font-size:14px;font-weight:700;color:var(--muted)}
 .liveinfo[hidden]{display:none}
-.liveinfo .dot{display:inline-block;flex:none;width:9px;height:9px;border-radius:50%;background:#2fae5a;box-shadow:0 0 0 0 rgba(47,174,90,.6);animation:livep 2s infinite}
-.liveinfo.err .dot{background:var(--red);animation:none}
+.liveinfo button{grid-column:2;justify-self:start}
+.liveinfo .ldot{display:inline-block;flex:none;margin-top:6px;width:9px;height:9px;border-radius:50%;background:#2fae5a;box-shadow:0 0 0 0 rgba(47,174,90,.6);animation:livep 2s infinite}
+.liveinfo.err .ldot{background:var(--red);animation:none}
 .liveinfo button{min-height:30px;padding:2px 10px;border:1.5px solid var(--line);border-radius:999px;background:none;color:var(--ink);font:700 13px "Red Hat Text",sans-serif;cursor:pointer}
 @keyframes livep{70%{box-shadow:0 0 0 7px rgba(47,174,90,0)}100%{box-shadow:0 0 0 0 rgba(47,174,90,0)}}
 @media print{.liveinfo{display:none!important}}
@@ -567,9 +570,9 @@ details.more summary{cursor:pointer;font-weight:700;min-height:44px;display:flex
 <!-- Änderungen der letzten Versionen -->
 <dialog class="popup" id="changes" aria-labelledby="h-changes">
  <h2 id="h-changes" tabindex="-1">Was ist neu?</h2>
- <div id="chList"></div>
+ <div class="copy chtop"><button type="button" class="btn dark" id="updBtn">Nach Update suchen</button><button type="button" class="btn ghost" id="chClose">Schließen</button></div>
  <p class="hint" id="updMsg" aria-live="polite"></p>
- <div class="copy"><button type="button" class="btn dark" id="updBtn">Nach Update suchen</button><button type="button" class="btn ghost" id="chClose">Schließen</button></div>
+ <div id="chList"></div>
 </dialog>
 
 <!-- Hinweis: In Home-Bildschirm-Web-Apps auf iPhone/iPad kann Apple nicht drucken -->
@@ -1714,8 +1717,9 @@ function render(){
   const drive = c.gap.reduce((a, b) => a + b, 0);
   const bufSum = c.buf.reduce((a, b) => a + b, 0);
   const showP = state.showPrep !== false;
-  if(am()){ const ln = S.length - 1, tot = c.plan.leave[ln] - c.plan.arr[0];
-    $('summary').textContent = [`${dur(tot)} gesamt`, (n => n === 1 ? '1 Punkt' : `${n} Punkte`)(S.length)].join(' · '); }
+  if(am()){ const vis = S.map((x, k) => k).filter(k => showP || S[k].type !== 'aprep');   // Orga ausgeblendet: zählt nicht mit
+    const ks = vis.length ? vis : S.map((x, k) => k), tot = Math.max(...ks.map(k => c.plan.leave[k])) - Math.min(...ks.map(k => c.plan.arr[k]));
+    $('summary').textContent = [`${dur(tot)} gesamt`, (n => n === 1 ? '1 Punkt' : `${n} Punkte`)(vis.length)].join(' · '); }
   else $('summary').textContent = [c.prep && showP ? `${dur(c.prep)} Vorbereitung` : '', `${dur(drive)} unterwegs${bufSum ? ` (inkl. ${dur(bufSum)} Puffer)` : ''}`, (n => n === 1 ? '1 Station' : `${n} Stationen`)(S.filter(x => x.type !== 'prep' && x.type !== 'go').length)].filter(Boolean).join(' · ');
 
   const last = S.length - 1;
@@ -1843,7 +1847,7 @@ function render(){
   prepHidden = !A && prepOver() && !prepPeek;
   if(prepHidden){
     steps = steps.filter(s => !s.prepStep);
-    $('summary').textContent = $('summary').textContent.replace(/^[^·]*Vorbereitung/, 'Vorbereitung erledigt ✓');
+    $('summary').textContent = $('summary').textContent.replace(/^[^·]*Vorbereitung( · )?/, '');   // ausgeblendet: nichts zur Vorbereitung
   }
   // Ablauf: Orga ausgeblendet (Knopf) – oder einzeln, sobald ein Orga-Punkt vorbei ist (Knopf zeigt sie wieder)
   orgaDone = 0; orgaNext = 0;
@@ -1859,13 +1863,12 @@ function render(){
         const pv = steps[steps.length - 2], m = pv.m2 !== undefined ? pv.m2 : pv.m, w = pv.m2 !== undefined ? pv.was2 : pv.was;
         steps[steps.length - 1] = {...e, m, was: w, ca: pv.m2 !== undefined ? pv.ca2 : pv.ca, at: at(base, m), late: 0};
       }
-      $('summary').textContent = 'Orga ausgeblendet · ' + $('summary').textContent;
     }
     else if(!prepPeek && !c.rel){
       const done = x => x.orga && endOf(x) <= now;
       orgaDone = steps.filter(done).length;
       steps.filter(x => x.orga && endOf(x) > now).forEach(x => { orgaNext = orgaNext ? Math.min(orgaNext, endOf(x)) : endOf(x); });
-      if(orgaDone){ steps = steps.filter(x => !done(x)); $('summary').textContent = 'erledigte Orga ausgeblendet · ' + $('summary').textContent; }
+      if(orgaDone){ steps = steps.filter(x => !done(x)); }
     }
     aHide = steps[0] !== first;
     if(aHide && steps.length){ steps.forEach(x => { x.go = false; }); steps[0].go = true; }   // Kopfzeile: erster sichtbarer Punkt
@@ -2593,7 +2596,7 @@ function liveInfo(){
   const t = own ? (liveErr ? 'Live geteilt – Senden gerade nicht möglich, nächster Versuch bei der nächsten Änderung' : `Live geteilt – deine Verspätungen werden übertragen${at ? ` · zuletzt ${at}` : ''}`)
                 : (liveErr ? (liveGot ? `Live – Stand ${at} · Verbindung wird erneuert` : 'Live – keine Verbindung, wird erneut versucht') : liveGot ? `Live – Verspätungen aktuell · ${at}` : 'Live – noch keine Verspätung gemeldet');
   el.hidden = false; el.classList.toggle('err', liveErr);
-  el.innerHTML = `<span class="dot" aria-hidden="true"></span><span>${esc(t)}</span><button type="button" id="liveStop">${own ? 'Beenden' : 'Nicht mehr folgen'}</button>`;
+  el.innerHTML = `<span class="ldot" aria-hidden="true"></span><span>${esc(t)}</span><button type="button" id="liveStop">${own ? 'Beenden' : 'Nicht mehr folgen'}</button>`;
 }
 document.addEventListener('click', e => {
   if(!e.target.closest('#liveStop')) return;
@@ -2841,8 +2844,9 @@ $('prepBtn').addEventListener('click', () => {
 });
 
 /* Version und Änderungen – bei jeder neuen Version hier UND in sw.js (CACHE) anpassen */
-const APP_VERSION = '8.10';   // größere Änderung: erste Zahl +1 (z. B. 3.9 → 4.0), kleine Änderung: zweite Zahl +1 (3.9 → 3.10)
+const APP_VERSION = '8.11';   // größere Änderung: erste Zahl +1 (z. B. 3.9 → 4.0), kleine Änderung: zweite Zahl +1 (3.9 → 3.10)
 const CHANGES = [
+  ['8.11', '01.12.2026', ['Live teilen: der grüne Punkt steht direkt vor „Live …“', 'Ausgeblendete Vorbereitung bzw. Orga taucht im Text unter „Ablauf“ nicht mehr auf (auch nicht in „gesamt“ und der Anzahl der Punkte)', '„Was ist neu?“: „Nach Update suchen“ und „Schließen“ stehen ganz oben']],
   ['8.10', '01.12.2026', ['Neu: „Live teilen“ – andere verfolgen deine Verspätungen live mit (übertragen werden nur die Verspätungszahlen, der Plan steckt im Link)', 'Zweimal schnell auf den Bildschirm tippen blendet Verspätung/früher dran ein und aus – wie der Knopf „Bin da“', '„Plan aus Zwischenablage öffnen“ ganz oben in den Einstellungen – danach schließen sich die Einstellungen automatisch', 'Vorlagen aufklappbar (mit Anzahl)']],
   ['8.9', '30.11.2026', ['Ablauf: neue Einstellung „Schließt an“ – ein Punkt beginnt direkt nach einem anderen oder endet passend vor einem anderen (z. B. Teiglinge 3 Std. vor dem Essen); bei einem anderen Punkt wird er automatisch dorthin verschoben', 'Ablauf: Orga vor einem festen Zeitpunkt richtet sich nach diesem – die freie Zeit liegt davor', 'Zwischen den Punkten steht die freie Zeit; das + daneben füllt die Lücke', 'Zu knapp vor einem festen Zeitpunkt: Lösungsvorschläge in den Einstellungen (kürzer, früher, später) – mit Rückgängig', 'Punkte und Stationen per Ziehen verschieben (Griff rechts) und duplizieren (⧉)', 'Einstellungen übersichtlicher: Tag, bis, Puffer, „Ende fest“, Gründe und „Schließt an“ unter „Weitere Optionen“; die ca.-Häkchen bleiben immer sichtbar', 'In der zugeklappten Karte steht, woran ein Punkt hängt („→ nach …“ / „→ vor …“)', '„Abstand gilt bis“ entfällt – ältere Pläne werden automatisch umgerechnet', '„Ende fest“ geht auch ohne Aufenthalt; Zeiten unter 5 Min. in 1-Min.-Schritten', 'Übersichtsbalken überarbeitet: Blau Orga/Vorbereitung, Rot Weg, Gelb vor Ort/Programm, Grau Puffer, Weiß Pause, grüner Rahmen bei früher dran; ausgeblendete Orga verschwindet ganz', 'Verspätung und „früher dran“ direkt auf der Startseite über „Bin da“', 'Ablauf: Verspätung bzw. früher Beginn bei festen Zeitpunkten verschiebt die Punkte danach', 'Orga- und Vorbereitungszeiten kleiner und grau, feste Orga-Uhrzeit gut lesbar', 'Teilen: die letzte Uhrzeit nur bei Rückweg bzw. Ende; Notizen ohne „dauert“']],
   ['8.8', '29.11.2026', ['Neu: „Nach Update suchen“ hier bei „Was ist neu?“ – lädt eine neuere Version sofort, der Plan bleibt erhalten', 'Plan aus Link öffnen: Knopf „Aus Zwischenablage öffnen“ (praktisch auf iPhone und iPad, wo Links immer im Browser aufgehen)', 'Android und Computer: Links öffnen sich im schon offenen App-Fenster']],
