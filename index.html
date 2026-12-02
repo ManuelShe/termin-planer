@@ -115,6 +115,52 @@ h1{font:800 clamp(28px,4.6vw,44px)/1.05 "Red Hat Display",sans-serif;margin:0;te
 .cardhead{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;margin-bottom:6px}
 h2{font:600 22px/1.2 "Red Hat Display",sans-serif;margin:0}
 .summary{color:var(--muted);font-size:15px;margin:0 0 16px}
+/* Aushang (nur Programmpunkte, groß) */
+dialog.board{position:fixed;inset:0;width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:clamp(18px,4vw,48px);border:0;background:var(--bg);color:var(--ink);overflow:auto;box-sizing:border-box}
+dialog.board::backdrop{background:var(--bg)}
+.bdhead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:12px 20px;margin-bottom:clamp(14px,3vh,30px)}
+.bdhead h2{margin:0;font:800 clamp(30px,6vw,64px)/1.05 "Red Hat Display",sans-serif;letter-spacing:-.01em}
+.bddate{margin:6px 0 0;color:var(--muted);font-size:clamp(16px,2.4vw,24px);font-weight:600}
+.bdbtns{display:flex;flex-wrap:wrap;gap:8px}
+.bdbtns .btn{min-height:44px}
+#bdWake[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.bdnow{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-bottom:clamp(16px,3vh,32px)}
+.bdnow:empty{display:none}
+.bdbox{border-radius:22px;padding:clamp(16px,2.4vw,28px);background:var(--card)}
+.bdbox.now{background:var(--fixBg);color:var(--fix)}
+.bdbox small{display:block;font-weight:800;font-size:clamp(14px,1.8vw,20px);text-transform:uppercase;letter-spacing:.06em;opacity:.75}
+.bdbox b{display:block;margin-top:4px;font:800 clamp(28px,5vw,58px)/1.08 "Red Hat Display",sans-serif}
+.bdbox span{display:block;margin-top:6px;font-weight:700;font-size:clamp(17px,2.4vw,26px)}
+.bdlist{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.bdlist li{display:grid;grid-template-columns:clamp(84px,15vw,190px) 1fr;gap:6px clamp(14px,3vw,34px);align-items:baseline;padding:clamp(10px,1.6vh,16px) 0;border-bottom:1px solid var(--line)}
+.bdlist .bt{font:800 clamp(24px,4vw,46px)/1 "Red Hat Display",sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap}
+.bdlist .bt{justify-self:start}
+.bdlist .bca{font-size:.5em;margin-right:4px;vertical-align:.35em}
+.bdlist .btc{display:flex;flex-direction:column;align-items:flex-start;gap:3px}
+.bwas{color:var(--muted);font-weight:600;font-size:.72em;text-decoration-thickness:2px}
+.bdlist .bwas.bold{font:700 clamp(15px,2vw,22px)/1 "Red Hat Display",sans-serif;font-variant-numeric:tabular-nums}
+.bdbox.now .bwas{color:inherit;opacity:.55}
+.bdlist .bt.fx{background:var(--fixBg);color:var(--fix);border-radius:12px;padding:2px 10px}
+.bdlist .bn{font-weight:800;font-size:clamp(22px,3.4vw,40px);line-height:1.15}
+.bdlist .bd{display:block;color:var(--muted);font-weight:600;font-size:clamp(15px,2vw,22px);margin-top:3px}
+.bdlist li.past{opacity:.38}
+.bdlist li.cur .bn{color:var(--red)}
+#boardPrint{display:none}
+@media print{
+  html.pboard body>*:not(#boardPrint){display:none!important}
+  html.pboard #boardPrint{display:block;color:#000}
+  html.pboard #boardPrint h2{font:800 34pt/1.1 "Red Hat Display",sans-serif;margin:0 0 4pt}
+  html.pboard #boardPrint .bddate{color:#444;font-size:15pt;margin:0 0 16pt}
+  html.pboard #boardPrint .bdlist li{grid-template-columns:30mm 1fr;break-inside:avoid;border-bottom:1px solid #bbb;opacity:1}
+  html.pboard #boardPrint .bt{font-size:24pt}
+  html.pboard #boardPrint .bt.fx{background:#ffd23f;color:#000;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  html.pboard #boardPrint .bn{font-size:22pt;color:#000}
+  html.pboard #boardPrint .bd{color:#444;font-size:13pt}
+  html.pboard #boardPrint .bwas{color:#777}
+}
+.qrmode{display:inline-flex;gap:0;margin:2px 0 10px;border:1.5px solid var(--line);border-radius:999px;overflow:hidden}
+.qrmode button{min-height:38px;padding:4px 18px;border:0;background:none;color:var(--ink);font:700 15px "Red Hat Text",sans-serif;cursor:pointer}
+.qrmode button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
 #changes .chtop{margin:4px 0 6px}
 #changes #updMsg:empty{display:none}
 .sheetbody .clipbtn{width:100%;margin:0 0 14px}
@@ -526,6 +572,7 @@ details.more summary{cursor:pointer;font-weight:700;min-height:44px;display:flex
   <section class="card" aria-labelledby="h-plan">
    <div class="cardhead"><h2 id="h-plan">Ablauf</h2><div class="abtns">
     <button type="button" class="abtn" id="printBtn" aria-label="Ablauf drucken" title="Ablauf drucken"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 8V3.5h10V8"/><rect x="3.5" y="8" width="17" height="8.5" rx="2"/><path d="M7 13.5h10v7H7z"/><path d="M17 11h.01"/></svg></button>
+    <button type="button" class="abtn" id="boardBtn" aria-label="Aushang zeigen" title="Aushang: nur die Programmpunkte, groß – zum Ausdrucken oder für ein Tablet an der Wand" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12.5" rx="1.8"/><path d="M12 16.5V20M8 20.5h8M7 8.5h6M7 12h10"/></svg></button>
     <button type="button" class="abtn" id="bellBtn" aria-pressed="false" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/><path class="bslash" d="M4 4l16 16"/></svg></button>
     <button type="button" class="startbtn" id="startBtn" aria-pressed="false"></button></div></div>
    <p class="summary" id="summary"></p>
@@ -555,7 +602,6 @@ details.more summary{cursor:pointer;font-weight:700;min-height:44px;display:flex
    <div class="copy">
     <button type="button" class="btn" id="icsBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4M12 13.5v4M10 15.5h4"/></svg>In den Kalender</button>
     <button type="button" class="btn dark" id="shareBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3.5M7.5 8 12 3.5 16.5 8"/><path d="M5 12v6.5A2 2 0 0 0 7 20.5h10a2 2 0 0 0 2-2V12"/></svg>Teilen</button>
-    <button type="button" class="btn dark" id="linkBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1 1"/><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1-1"/></svg>Nur Link teilen</button>
     <button type="button" class="btn dark" id="liveBtn" title="Link, über den andere deine Verspätungen live mitverfolgen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="2.2"/><path d="M7.8 16.2a6 6 0 0 1 0-8.4M16.2 7.8a6 6 0 0 1 0 8.4M5 19a10 10 0 0 1 0-14M19 5a10 10 0 0 1 0 14"/></svg>Live teilen</button>
     <button type="button" class="btn dark" id="qrBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="6.5" height="6.5" rx="1"/><rect x="14" y="3.5" width="6.5" height="6.5" rx="1"/><rect x="3.5" y="14" width="6.5" height="6.5" rx="1"/><path d="M14 14h2.5v2.5H14zM18.5 18.5h2M20.5 14v2M14 20.5h2.5"/></svg>QR-Code</button>
     <button type="button" class="btn ghost" id="copyBtn">Text kopieren</button>
@@ -593,9 +639,18 @@ details.more summary{cursor:pointer;font-weight:700;min-height:44px;display:flex
 </dialog>
 
 <!-- QR-Code zum Zeitplan -->
+<dialog class="board" id="board" aria-labelledby="h-board">
+ <div class="bdhead"><div><h2 id="h-board"></h2><p class="bddate" id="bdDate"></p></div>
+  <div class="bdbtns"><button type="button" class="btn ghost" id="bdWake">Display anlassen</button><button type="button" class="btn ghost" id="bdPrint">Drucken</button><button type="button" class="btn dark" id="bdClose">Schließen</button></div></div>
+ <div class="bdnow" id="bdNow"></div>
+ <ol class="bdlist" id="bdList"></ol>
+</dialog>
+<div id="boardPrint" aria-hidden="true"></div>
+
 <dialog class="popup" id="qrDlg" aria-labelledby="h-qr">
  <h2 id="h-qr">QR-Code zum Zeitplan</h2>
- <p>Mit der Kamera eines anderen Handys scannen – der Zeitplan öffnet sich mit allen Einstellungen.</p>
+ <div class="qrmode" role="group" aria-label="Art des QR-Codes"><button type="button" data-qr="n" aria-pressed="true">Zeitplan</button><button type="button" data-qr="l" aria-pressed="false">Live</button></div>
+ <p id="qrText">Mit der Kamera eines anderen Handys scannen – der Zeitplan öffnet sich mit allen Einstellungen.</p>
  <div class="qrbig" id="qrBig"></div>
  <div class="copy"><button type="button" class="btn ghost" id="qrClose">Schließen</button></div>
 </dialog>
@@ -1191,12 +1246,15 @@ function compute(){
   if(losLate) gd[L0] += losLate;
   const ld = S.map((s, k) => LVOK(s, k, S) ? Math.max(-240, Math.min(240, +s.delay || 0)) : 0);   // nach dem Aufenthalt später/früher los
   ld.forEach((v, k) => { if(v){ let t = k + 1; while(t < n && held[t]) t++; if(t < n) gd[t] += v; } });   // später fertig: der nächste Punkt der Kette verschiebt sich
+  // tatsächliche Zeit bekannt (Verspätung/Verfrühung eingetragen oder „Bin da“/„Bin los“ gedrückt): in der Anzeige kein „ca.“ mehr – die Häkchen bleiben
+  const kA = S.map(s => s.type !== 'prep' && (!!+s.wdelay || !!s.knownA)), kL = S.map((s, k) => !!ld[k] || !!s.knownL);
+  const anyKnown = kA.some(Boolean) || kL.some(Boolean) || !!state.losKnown;
   const adel = S.map((s, k) => {                 // Ankunft verschiebt sich um …
     if(s.type === 'transit') return dDep[k] + (rideT[k] && k + 1 < n ? gd[k+1] : 0);
     if(s.type === 'arrival' && fixed[k] !== null) return (ride[k] ? dDep[k-1] : 0) + gd[k];
     return 0;
   });
-  const exact = S.map((s, k) => !!s.exact && EXACTOK(s.type) && state.mode !== 'a');   // auch ohne Aufenthalt: ab der festen Uhrzeit geht es direkt weiter   // im Ablauf: „bis“ ist immer das Ende der Dauer, dafür gibt es „Abstand danach“   // nach dem Aufenthalt geht es wirklich weiter
+  const exact = S.map((s, k) => state.mode !== 'a' && ((s.type === 'go' && s.fixed && toMin(s.time) !== null) || (!!s.exact && EXACTOK(s.type))));   // „Los“ mit fester Uhrzeit: Ende immer fest – danach geht es direkt weiter   // auch ohne Aufenthalt: ab der festen Uhrzeit geht es direkt weiter   // im Ablauf: „bis“ ist immer das Ende der Dauer, dafür gibt es „Abstand danach“   // nach dem Aufenthalt geht es wirklich weiter
   const delay = S.map((s, k) => s.type === 'arrival' ? adel[k] : dDep[k]);   // Verschiebung der Uhrzeit der Station selbst
   // ab der Station geht es so viel später weiter (Abflug: die folgende „Ankunft“ verschiebt sich selbst)
   const sh = S.map((s, k) => s.type === 'flight' ? (ride[k+1] ? 0 : dDep[k]) : s.type === 'transit' ? dDep[k] : s.type === 'arrival' ? adel[k] : 0);
@@ -1211,7 +1269,9 @@ function compute(){
         if(held[j]) continue;   // hängt am Punkt danach – wird mit ihm verschoben
         const pj = prevChain(j);
         const w = useDelay && S[j].type !== 'arrival' ? gd[j] : 0;   // Verspätung auf dem Weg nach j
-        const loc = prevLeave + gapE[j] + w, locA = prevA || !!S[j].afterCa;
+        // Verspätung/Verfrühung eingetragen = tatsächliche Zeit bekannt: kein „ca.“ mehr davor (nur noch „ca.“ des Wegs/der Dauer danach)
+        const pA = useDelay && (kL[pj] || (j === L0 && (losLate || state.losKnown))) ? false : prevA;
+        const loc = prevLeave + gapE[j] + w, locA = pA || !!S[j].afterCa;
         // Ablauf: ein fester Zeitpunkt beginnt tatsächlich früher/später (eigener „Start“) oder später, weil es davor länger dauert –
         // dann rücken alle folgenden Punkte mit (anders als beim Weg, wo die feste Uhrzeit bleibt)
         const aShift = fixed[j] !== null && useDelay && state.mode === 'a' && j > 0 && (w || loc > arr[j]);
@@ -1223,8 +1283,8 @@ function compute(){
           break;
         }
         if(aShift){ early[j] = 0; if(pj !== k) slack[pj] = null; }
-        arr[j] = loc + early[j]; arrA[j] = locA;
-        leave[j] = arr[j] + S[j].stay + rideT[j]; leaveA[j] = arrA[j] || !!S[j].stayCa;
+        arr[j] = loc + early[j]; arrA[j] = locA && !(useDelay && kA[j]);   // „bin da“/„gestartet“ eingetragen: genau
+        leave[j] = arr[j] + S[j].stay + rideT[j]; leaveA[j] = (arrA[j] || !!S[j].stayCa) && !(useDelay && kL[j]);
         if(j > 0 && pj !== k) slack[pj] = null;
         placeBack(j);
         if(k >= 0) goneOn[j] = true;
@@ -1238,18 +1298,18 @@ function compute(){
     if(useDelay && gd[0] && S[0].type !== 'arrival') walk(-1, plannedDep(0), arrA[0]);
     for(let k = 0; k < n; k++){
       const d = useDelay ? sh[k] : 0;
-      const g = useDelay && k + 1 < n && gd[k+1] && S[k+1].type !== 'arrival' && !reached[k];
+      const g = useDelay && k + 1 < n && (gd[k+1] || kA[k+1] || kL[k] || (k + 1 === L0 && state.losKnown)) && S[k+1].type !== 'arrival' && !reached[k];
       if(rideT[k] || d || exact[k]){
         leave[k] = exact[k] ? arr[k] + S[k].stay + rideT[k] + d : leave[k] + d;   // davor bleibt alles wie geplant
         slack[k] = null;
         walk(k, arr[k] + d + S[k].stay, arrA[k]);
-      } else if(g && held[k+1]){ arr[k+1] += gd[k+1]; leave[k+1] += gd[k+1]; }   // hängender Punkt später/früher begonnen: nur er selbst
+      } else if(g && held[k+1]){ arr[k+1] += gd[k+1]; leave[k+1] += gd[k+1]; if(kA[k+1]) arrA[k+1] = false; }   // hängender Punkt später/früher begonnen: nur er selbst
       else if(g) walk(k, plannedDep(k + 1), leaveA[k]);  // Verspätung erst unterwegs: ab der geplanten Abfahrt
     }
   }
   const base0 = keep();
   chain(false); const plan = keep();             // geplante Zeiten (ohne Verspätung)
-  if(sh.some(Boolean) || gd.some(Boolean)){ put(base0); chain(true); ld.forEach((v, k) => { if(v) leave[k] += v; }); }
+  if(sh.some(Boolean) || gd.some(Boolean) || anyKnown){ put(base0); chain(true); ld.forEach((v, k) => { if(v) leave[k] += v; }); kL.forEach((v, k) => { if(v) leaveA[k] = false; }); kA.forEach((v, k) => { if(v) arrA[k] = false; }); }
   // Vorbereitungen am Anfang: „Los“ ist das Ende der letzten Vorbereitung
   let lead = 0; while(lead < n && S[lead].type === 'prep') lead++;
   // „Los“ bleibt wie geplant – Verspätungen betreffen erst die Zeit danach
@@ -1262,7 +1322,7 @@ function compute(){
   if(late0) lateAt[0] = late0;
   slack.forEach((sl, k) => { if(sl !== null && sl < 0){ let j = k + 1; while(j < n && fixed[j] === null) j++; if(j < n) lateAt[j] = Math.max(lateAt[j], -sl); } });
   const relLate = rel ? arr[n-1] - plan.arr[n-1] : 0;   // ohne feste Uhrzeit: so viel später an der letzten Station
-  return {S, heldTo, held, gapE, rel, relLate, lateAt, prep, lead, gap, buf, ride, rideT, goneOn, delay, adel, gd, ld, losLate, exact, late0, plan, arr, leave, slack, early, depart, ready: lead ? plan.arr[0] : depart, readyA: lead ? arrA[0] : departA, arrA, leaveA, slackA, departA};
+  return {S, kL, kA, heldTo, held, gapE, rel, relLate, lateAt, prep, lead, gap, buf, ride, rideT, goneOn, delay, adel, gd, ld, losLate, exact, late0, plan, arr, leave, slack, early, depart, ready: lead ? plan.arr[0] : depart, readyA: lead ? arrA[0] : departA, arrA, leaveA, slackA, departA};
 }
 
 /* Tag, auf den sich der Plan bezieht */
@@ -1455,9 +1515,9 @@ function delayCtl(st, first){
 }
 $('plan').addEventListener('change', e => {
   const t = e.target, d = t.dataset, S = state.stations, v = +t.value || 0;
-  if(d.los !== undefined) state.losLate = v;
-  else if(d.gd !== undefined && S[+d.gd]) S[+d.gd].wdelay = v;
-  else if(d.ld !== undefined && S[+d.ld]) S[+d.ld].delay = v;
+  if(d.los !== undefined){ state.losLate = v; if(!v) state.losKnown = false; }
+  else if(d.gd !== undefined && S[+d.gd]){ S[+d.gd].wdelay = v; if(!v) S[+d.gd].knownA = false; }
+  else if(d.ld !== undefined && S[+d.ld]){ S[+d.ld].delay = v; if(!v) S[+d.ld].knownL = false; }
   else if(d.dd !== undefined && S[+d.dd]) S[+d.dd].delay = Math.max(0, v);
   else return;
   update();
@@ -1477,6 +1537,25 @@ function fixOpts(c, j){
   out.push({t: `${label(S[j])} ${dur(d)} später`, v: `time:${j}:${d}`});
   return out;
 }
+/* Ablauf: Punkt mit „endet vor …“ rutscht zeitlich in einen anderen Punkt – Überschneidung und Vorschläge */
+function overlapOf(c, m){
+  const S = state.stations; if(!am() || !c.held || !c.held[m]) return null;
+  const a = c.plan.arr[m], e = a + (+S[m].stay || 0); let best = null;
+  S.forEach((x, o) => {
+    if(o === m || c.held[o] || (x.par && o) || x.type === 'end') return;
+    const ao = c.plan.arr[o], eo = ao + (+x.stay || 0);
+    if(ao < e && a < eo && (!best || eo > best.eo)) best = {o, eo, ov: Math.min(e, eo) - Math.max(a, ao)};
+  });
+  if(!best) return null;
+  const d = Math.ceil((best.eo - a) / 5) * 5, t = c.heldTo[m], out = [];
+  out.push({t: `${label(S[m])} beginnt nach ${label(S[m-1])}`, v: `snap:${m}:0`});
+  if(+S[m].before >= d) out.push({t: `Abstand nach ${label(S[m])} ${dur(d)} kürzer`, v: `before:${m}:${-d}`});
+  if(!S[best.o].fixed && S[best.o].stay - d >= 5) out.push({t: `${label(S[best.o])} ${dur(d)} kürzer`, v: `stay:${best.o}:${-d}`});
+  if(t >= 0 && S[t].fixed && toMin(S[t].time) !== null) out.push({t: `${label(S[t])} ${dur(d)} später`, v: `time:${t}:${d}`});
+  return {o: best.o, d: Math.round(best.ov), opts: out};
+}
+const overlapHtml = (c, m) => { const ov = overlapOf(c, m); if(!ov) return '';
+  return ` · <span class="gtight">überschneidet sich ${dur(ov.d)} mit ${esc(label(state.stations[ov.o]))}</span><span class="fixb" role="group" aria-label="Lösungsvorschläge">${ov.opts.map(x => `<button type="button" data-fix="${x.v}">${esc(x.t)}</button>`).join('')}</span>`; };
 const fixHtml = (c, j) => { const o = fixOpts(c, j); return o.length ? `<span class="fixb" role="group" aria-label="Lösungsvorschläge">${o.map(x => `<button type="button" data-fix="${x.v}">${esc(x.t)}</button>`).join('')}</span>` : ''; };
 document.addEventListener('click', e => {
   const b = e.target.closest('button[data-fix]'); if(!b) return;
@@ -1484,6 +1563,7 @@ document.addEventListener('click', e => {
   const [w, ks, ds] = b.dataset.fix.split(':'), s = state.stations[+ks], dv = +ds; if(!s) return;
   const before = JSON.stringify(state.stations);
   if(w === 'stay') s.stay = Math.max(5, (+s.stay || 0) + dv);
+  else if(w === 'snap') s.snap = snapDef(s) === 'p' ? '' : 'p';   // beginnt nach dem Punkt davor
   else if(w === 'before') s.before = Math.max(0, (+s.before || 0) + dv);
   else if(w === 'time'){
     const sh = (t, day) => { const m = toMin(t) + (+day || 0) * 1440 + dv; return [hhmm(m), clamp(Math.floor(m / 1440), -7, 7)]; };
@@ -1568,7 +1648,7 @@ function updatePreview(c){
     g = g.querySelector('.gtxt');
     if(state.stations[k].par){ g.textContent = 'gleichzeitig mit dem Punkt davor'; return; }
     if(am() && !c.rideT[k-1]){ const pv = state.stations[k-1], end = c.arr[k-1] + (pv.par && k > 1 ? 0 : pv.stay), ps = c.plan.slack[k-1];
-      g.innerHTML = `${esc(`danach ${ca(c.arrA[k-1] || pv.stayCa, fmt(end))}${c.gap[k] ? ` · ${ca(pv.beforeCa, dur(c.gap[k]))} Abstand` : ''}`)}${s > 0 ? ` · <span class="gfree">${dur(s)} frei</span>` : s < 0 ? ` · <span class="gtight">${dur(-s)} zu knapp</span>` : ''}${ps < 0 ? fixHtml(c, k) : ''}`;
+      g.innerHTML = `${esc(`danach ${ca(!c.kL[k-1] && (c.arrA[k-1] || pv.stayCa), fmt(end))}${c.gap[k] ? ` · ${ca(pv.beforeCa, dur(c.gap[k]))} Abstand` : ''}`)}${s > 0 ? ` · <span class="gfree">${dur(s)} frei</span>` : s < 0 ? ` · <span class="gtight">${dur(-s)} zu knapp</span>` : ''}${ps < 0 ? fixHtml(c, k) : ''}${overlapHtml(c, k)}`;
       const ib = g.parentNode.querySelector('.ins'); if(ib){ if(s > 0){ ib.dataset.free = s; ib.title = `Punkt in die freie Zeit einfügen (${dur(s)})`; } else { delete ib.dataset.free; ib.title = 'Station hier einfügen'; } }
       return; }
     if(c.lead && k === c.lead){ g.textContent = `Los ${ca(c.departA, fmt(c.depart + c.losLate))} · ${c.gap[k] ? ca(state.stations[k].afterCa, dur(c.gap[k])) + ' Weg' + (c.buf[k] ? ` (inkl. ${dur(c.buf[k])} Puffer)` : '') : 'kein Weg'}`; return; }
@@ -1780,7 +1860,7 @@ function render(){
     if(rideK){ parts.push(`Fahrt ${dur(rideK)}`); noteParts.push(`Ankunft ${fmt(c.arr[k] + c.adel[k] + rideK)} Uhr`); }
     if(s.stay && AT(s.type)){ parts.push(`dauert ${ca(s.stayCa, dur(s.stay))}${c.exact[k] ? ', Ende fest' : ''}`); noteParts.push(`${ca(s.stayCa, dur(s.stay))}${c.exact[k] ? ', Ende fest' : ''}`); }   // Notizen: nur die Dauer, ohne „dauert“
     else if(s.stay){ parts.push(`${ca(s.stayCa, dur(s.stay))} ${s.type === 'pause' ? 'Pause' : 'Aufenthalt'}${c.exact[k] ? ', Ende fest' : ''}`); noteParts.push(`${s.type === 'pause' ? 'Pause' : 'Aufenthalt'} ${ca(s.stayCa, dur(s.stay))}${c.exact[k] ? ', Ende fest' : ''}`); }
-    else if(c.exact[k] && !A){ parts.push('Ende fest – direkt weiter'); }
+    else if(c.exact[k] && !A && s.type !== 'go'){ parts.push('Ende fest – direkt weiter'); }
     const wd = s.type === 'arrival' || (k && c.rideT[k-1]) ? 0 : c.gd[k] - (k === L0 ? c.losLate : 0) - (k ? c.ld[k-1] : 0);
     if(c.ld[k]){ const t = c.ld[k] > 0 ? `${dur(c.ld[k])} später ${A ? 'fertig' : 'los'}` : `${dur(-c.ld[k])} früher ${A ? 'fertig' : 'los'}`; parts.push(t); noteParts.push(t); }   // (nach Bus/Bahn: steht schon bei der Ankunft)
     const eff0 = c.early[k], arrRow0 = !A && eff0 > 0 && (s.early || c.goneOn[k]);   // eigene Zeile „Ankommen“: Weg-Verspätung steht dort
@@ -1810,7 +1890,7 @@ function render(){
     // Ablauf: beginnt der nächste Punkt früher (z. B. fester Zeitpunkt „Start −10“), endet dieser entsprechend früher
     let aEnd = c.arr[k] + s.stay + (c.ld[k] || 0);
     if(A){ let nk = k + 1; while(nk < S.length && (S[nk].par || (c.held && c.held[nk]))) nk++; if(nk < S.length && c.arr[nk] - c.gap[nk] < aEnd && c.arr[nk] - c.gap[nk] >= c.arr[k]) aEnd = c.arr[nk] - c.gap[nk]; }
-    if(A && s.stay > 0 && !rideK && !depStep) steps.push({k: 'Ende', m: aEnd, was: c.plan.arr[k] + s.stay, ca: c.arrA[k] || !!s.stayCa, merge: true, endRow: true, noNote: true});   // Ende der Dauer (nicht „spätestens weiter“)
+    if(A && s.stay > 0 && !rideK && !depStep) steps.push({k: 'Ende', m: aEnd, was: c.plan.arr[k] + s.stay, ca: c.kL && c.kL[k] ? false : c.arrA[k] || !!s.stayCa, merge: true, endRow: true, noNote: true});   // Ende der Dauer (nicht „spätestens weiter“)
     if(rideK){
       // Ankunft von Bus/Bahn: zweite Uhrzeit in der Zeile der Haltestelle („an …“)
       steps.push({k:'Ankunft', m: c.arr[k] + c.adel[k] + rideK, was: c.arr[k] + rideK, ca: c.arrA[k], d: k < last && gapNext ? toNext : '', ic:'🛬', merge:true, rideArr:true, noNote:true});
@@ -1899,7 +1979,7 @@ function render(){
   // beim Drucken immer das volle Datum zeigen (aus „Heute“ wird „Heute, Montag, 23.11.2026“)
   $('printDate').textContent = !c.rel && !state.rep && !state.date && word ? `, ${dLong(base)}` : '';
 
-  $('plan').innerHTML = steps.map((s, i) => { const nt = !!s.anchor; return `<li class="${s.fixed ? 'fixed' : ''}${s.fixed && s.ca ? ' approx' : ''}${s.prepStep || s.orga ? ' ready' : ''}${nt ? ' notime' : ''}" data-i="${i}"><span class="tc">${s.depLab ? `<span class="tlab">${s.depLab}</span>` : ''}${!nt && s.was !== undefined && s.was !== s.m ? `<s class="was">${fmtD(s.was)}</s>` : ''}<time${!nt && s.was !== undefined && s.was !== s.m ? ` class="moved${s.m < s.was ? ' earlier' : ''}"` : ''}>${s.dotIcon ? `<span class="pdot ico" data-ic="${s.dotIcon}">${DOT_ICONS[s.dotIcon]}</span>` : `<span class="pdot${s.stop ? ' small' : ''}"></span>`}${nt ? '' : `<span class="tv${s.ca && !s.fixed ? ' approx' : ''}">${s.ca ? '<span class="ca-s">ca.</span>' : ''}${fmtD(s.m)}</span>`}</time>${relWord(s.m) && !nt ? `<span class="rv">${relWord(s.m)}</span>` : ''}${s.expA !== undefined ? `<span class="exp">erwartet<b>${fmtD(s.expA)}</b></span>` : ''}${s.m2 !== undefined ? `<span class="t2">${s.rideArr ? 'Ankunft' : 'bis'}${s.latest ? ' max' : ''}${s.ca2 ? ' ca.' : ''} ${s.was2 !== undefined && s.was2 !== s.m2 ? `<s>${fmtD(s.was2)}</s> <b class="moved${s.m2 < s.was2 ? ' earlier' : ''}">` : '<b>'}${fmtD(s.m2)}</b></span>` : ''}</span><div><span class="k">${esc(s.k)}${dayNote(s.m)}${s.late ? `<span class="lateb${s.late < 0 ? ' earlyb' : ''}">${s.late > 0 ? '+' : '−'}${Math.abs(s.late)} Min.</span>` : ''}${s.tooLate ? `<span class="lateb">${esc(s.tooLate)}</span>` : ''}</span>${s.al ? `<span class="al">${esc(s.al)}</span>` : ''}${s.d ? `<span class="d">${esc(relText(s.d))}</span>` : ''}${s.info ? `<span class="in">${esc(s.info)}</span>` : ''}${binMode && !relMode && (s.bin || s.canLeave) ? binButtons(s, i) : ''}${binMode ? delayCtl(s, s.si !== undefined && s.bin !== 'los' && steps.findIndex(x => x.si === s.si && x.bin !== 'los') === i) : ''}</div><span class="cd"></span></li>`; }).join('');
+  $('plan').innerHTML = steps.map((s, i) => { const nt = !!s.anchor; return `<li class="${s.fixed ? 'fixed' : ''}${s.fixed && s.ca ? ' approx' : ''}${s.prepStep || s.orga ? ' ready' : ''}${nt ? ' notime' : ''}" data-i="${i}"><span class="tc">${s.depLab ? `<span class="tlab">${s.depLab}</span>` : ''}${!nt && s.was !== undefined && s.was !== s.m ? `<s class="was">${fmtD(s.was)}</s>` : ''}<time${!nt && s.was !== undefined && s.was !== s.m ? ` class="moved${s.m < s.was ? ' earlier' : ''}"` : ''}>${s.dotIcon ? `<span class="pdot ico" data-ic="${s.dotIcon}">${DOT_ICONS[s.dotIcon]}</span>` : `<span class="pdot${s.stop ? ' small' : ''}"></span>`}${nt ? '' : `<span class="tv${s.ca && !s.fixed ? ' approx' : ''}">${s.ca ? '<span class="ca-s">ca.</span>' : ''}${fmtD(s.m)}</span>`}</time>${relWord(s.m) && !nt ? `<span class="rv">${relWord(s.m)}</span>` : ''}${s.expA !== undefined ? `<span class="exp">erwartet<b>${fmtD(s.expA)}</b></span>` : ''}${s.m2 !== undefined ? `<span class="t2">${s.rideArr ? 'Ankunft' : 'bis'}${s.latest ? ' max' : ''}${s.ca2 ? ' ca.' : ''} ${s.was2 !== undefined && s.was2 !== s.m2 ? `<s>${fmtD(s.was2)}</s> <b class="moved${s.m2 < s.was2 ? ' earlier' : ''}">` : '<b>'}${fmtD(s.m2)}</b></span>` : ''}</span><div><span class="k">${esc(s.k)}${dayNote(s.m)}${s.tooLate ? `<span class="lateb">${esc(s.tooLate)}</span>` : ''}${s.late ? `<span class="lateb${s.late < 0 ? ' earlyb' : ''}">${s.late > 0 ? '+' : '−'}${Math.abs(s.late)} Min.</span>` : ''}</span>${s.al ? `<span class="al">${esc(s.al)}</span>` : ''}${s.d ? `<span class="d">${esc(relText(s.d))}</span>` : ''}${s.info ? `<span class="in">${esc(s.info)}</span>` : ''}${binMode && !relMode && (s.bin || s.canLeave) ? binButtons(s, i) : ''}${binMode ? delayCtl(s, s.si !== undefined && s.bin !== 'los' && steps.findIndex(x => x.si === s.si && x.bin !== 'los') === i) : ''}</div><span class="cd"></span></li>`; }).join('');
 
   if(!edited){
     const lines = [];
@@ -2469,10 +2549,23 @@ function icsText(){
   lines.push('END:VEVENT','END:VCALENDAR');
   return lines.map(fold).join('\r\n') + '\r\n';
 }
-$('icsBtn').addEventListener('click', () => {
-  const msg = $('copyMsg');
-  if(!lastPlan){ msg.textContent = 'Erst einen Zeitplan anlegen.'; return; }
-  if(lastPlan.c.rel){ msg.textContent = 'Für den Kalender bitte bei einer Station eine feste Uhrzeit eintragen.'; return; }
+/* Daten für „In Kalender“ direkt (ohne Datei) – gleiche Werte wie in der .ics-Datei */
+function calEvent(){
+  const P = lastPlan, {all, c} = P, S = state.stations, last = S.length - 1;
+  const losStep = all.find(s => s.go);
+  const endMin = c.leave[last] + (!S[last].stay && S[last].type !== 'back' && !DEP(S[last].type) ? 120 : 0);
+  const endAt = new Date(+P.base); endAt.setHours(0, endMin, 0, 0);
+  let rrule = '';
+  if(state.rep){
+    const start = state.date ? fromIso(state.date) : new Date(), BD = ['MO','TU','WE','TH','FR','SA','SU'];
+    rrule = {d:'FREQ=DAILY', wd:'FREQ=WEEKLY;BYDAY=MO,TU,WE,TH,FR', m:`FREQ=MONTHLY;BYMONTHDAY=${start.getDate()}`, y:'FREQ=YEARLY',
+      w:'FREQ=WEEKLY;BYDAY=' + BD.filter((x, i) => (state.repDays || wbit(start)) & (1 << i)).join(',')}[state.rep] || '';
+  }
+  return {title: P.ttl || label(S[last]), start: losStep.at, end: endAt > losStep.at ? endAt : new Date(+losStep.at + 60000), desc: $('note').value, url: state.route || '', rrule};
+}
+const isIOS = () => /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+const isAndroid = () => /Android/i.test(navigator.userAgent);
+function icsDownload(msg){
   const name = ((lastPlan.ttl || 'Termin').replace(/[^\wäöüÄÖÜß -]+/g, '').trim() || 'Termin') + '.ics';
   try {
     const url = URL.createObjectURL(new Blob([icsText()], {type:'text/calendar;charset=utf-8'}));
@@ -2480,11 +2573,37 @@ $('icsBtn').addEventListener('click', () => {
     setTimeout(() => { URL.revokeObjectURL(url); a.remove(); }, 2000);
     msg.textContent = 'Kalenderdatei erstellt – öffnen, um den Termin einzutragen.';
   } catch(e){ msg.textContent = 'Die Kalenderdatei konnte hier nicht erstellt werden.'; }
+}
+let icsLong = false, icsTimer = 0;
+$('icsBtn').addEventListener('pointerdown', () => { icsLong = false; clearTimeout(icsTimer); icsTimer = setTimeout(() => { icsLong = true; if(lastPlan && !lastPlan.c.rel) icsDownload($('copyMsg')); }, 650); });
+['pointerup', 'pointerleave', 'pointercancel'].forEach(t => $('icsBtn').addEventListener(t, () => clearTimeout(icsTimer)));
+$('icsBtn').addEventListener('contextmenu', e => e.preventDefault());
+$('icsBtn').addEventListener('click', () => {
+  const msg = $('copyMsg');
+  if(icsLong){ icsLong = false; return; }   // lange gedrückt: Datei wurde schon geladen
+  if(!lastPlan){ msg.textContent = 'Erst einen Zeitplan anlegen.'; return; }
+  if(lastPlan.c.rel){ msg.textContent = 'Für den Kalender bitte bei einer Station eine feste Uhrzeit eintragen.'; return; }
+  try {
+    if(isIOS()){   // iPhone/iPad: Kalenderdaten direkt öffnen → „Zum Kalender hinzufügen“
+      location.href = 'data:text/calendar;charset=utf-8,' + encodeURIComponent(icsText());
+      msg.textContent = 'Im Kalender auf „Hinzufügen“ tippen. (Lange drücken lädt die Datei.)';
+      return;
+    }
+    if(isAndroid()){   // Android: „Neuer Termin“ der Kalender-App, schon ausgefüllt
+      const e = calEvent(), q = encodeURIComponent, desc = e.desc + (e.url ? '\n' + e.url : '');
+      const g = d => d.toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
+      const web = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${q(e.title)}&dates=${g(e.start)}/${g(e.end)}&details=${q(desc)}${e.rrule ? '&recur=' + q('RRULE:' + e.rrule) : ''}`;
+      location.href = `intent:#Intent;action=android.intent.action.INSERT;type=vnd.android.cursor.dir/event;S.title=${q(e.title)};l.beginTime=${+e.start};l.endTime=${+e.end};S.description=${q(desc)}${e.rrule ? ';S.rrule=' + q(e.rrule) : ''};S.browser_fallback_url=${q(web)};end`;
+      msg.textContent = 'In der Kalender-App auf „Speichern“ tippen. (Lange drücken lädt die Datei.)';
+      return;
+    }
+  } catch(err){}
+  icsDownload(msg);
 });
 
 /* ---------- Teilen (Teilen-Menü des Handys) ---------- */
 /* Kurzinfo vor dem Link (WhatsApp & Co. zeigen sie über der Link-Vorschau) */
-function shareIntro(){
+function shareIntro(live){
   const {c, base, ttl} = lastPlan, S = state.stations, n = S.length;
   let mk = -1; S.forEach((s, k) => { if(s.fixed && toMin(s.time) !== null && s.type !== 'back' && s.type !== 'prep') mk = k; });   // Haupttermin: letzte feste Uhrzeit
   if(mk < 0) mk = n - 1;
@@ -2522,7 +2641,7 @@ function shareIntro(){
   if(lateE.length > 1) lines.push(`⚠️ Mehrere Verspätungen (bis zu +${dur(maxL)}).`);
   else if(lateE.length === 1) lines.push(`⚠️ Verspätung: ${lateE[0][1]}.`);
   else if(ent.length) lines.push(`✅ Früher dran: ${ent.length > 1 ? `bis zu ${dur(Math.max(...ent.map(e => -e[0])))} früher` : ent[0][1]}.`);
-  lines.push('👉 Ganzer Plan zum Antippen:');
+  lines.push(live ? '👉 Live-Zeitplan – Verspätungen werden automatisch aktualisiert:' : '👉 Ganzer Plan zum Antippen:');
   return relText(lines.join('\n'));
 }
 /* Link zum Zeitplan teilen */
@@ -2543,11 +2662,17 @@ $('shareBtn').addEventListener('click', async () => {
   catch(e){ msg.textContent = 'Link: ' + url; }
 });
 /* QR-Code mit dem Link zum Zeitplan */
-$('qrBtn').addEventListener('click', () => {
-  const msg = $('copyMsg'), url = planUrl(msg); if(!url) return;
-  try { $('qrBig').innerHTML = QR.svg(url); } catch(e){ msg.textContent = 'Der Link ist zu lang für einen QR-Code.'; return; }
-  msg.textContent = ''; $('qrDlg').showModal();
-});
+function qrShow(live){
+  const msg = $('copyMsg'), url0 = planUrl(msg); if(!url0) return false;
+  if(live) liveEnsure();
+  const url = live ? `${url0}?live=${state.liveId}` : url0;
+  try { $('qrBig').innerHTML = QR.svg(url); } catch(e){ msg.textContent = 'Der Link ist zu lang für einen QR-Code.'; return false; }
+  $('qrDlg').querySelectorAll('[data-qr]').forEach(b => b.setAttribute('aria-pressed', (b.dataset.qr === 'l') === !!live));
+  $('qrText').textContent = live ? 'Live-QR-Code: Der Zeitplan öffnet sich – und deine Verspätungen werden dort automatisch mit angezeigt.' : 'Mit der Kamera eines anderen Handys scannen – der Zeitplan öffnet sich mit allen Einstellungen.';
+  msg.textContent = ''; return true;
+}
+$('qrBtn').addEventListener('click', () => { if(qrShow(isLiveOwner())) $('qrDlg').showModal(); });
+$('qrDlg').querySelectorAll('[data-qr]').forEach(b => b.addEventListener('click', () => qrShow(b.dataset.qr === 'l')));
 $('qrClose').addEventListener('click', () => $('qrDlg').close());
 $('qrDlg').addEventListener('click', e => { if(e.target === $('qrDlg')) $('qrDlg').close(); });
 /* ---------- Live teilen: nur die Verspätungen gehen über ntfy.sh (der Plan selbst steckt im Link) ----------
@@ -2605,40 +2730,34 @@ document.addEventListener('click', e => {
   state.liveId = ''; save(); liveConnect();
   toast(own ? 'Live teilen beendet – Zuschauer sehen keine neuen Verspätungen mehr.' : 'Du folgst dem Plan nicht mehr live.');
 });
-$('liveBtn').addEventListener('click', async () => {
-  const msg = $('copyMsg'); if(!planUrl(msg)) return;
+// Live-Kennung anlegen (falls noch keine eigene) und Übertragung starten
+function liveEnsure(){
   if(!isLiveOwner()){
     const r = new Uint8Array(12); crypto.getRandomValues(r);
     state.liveId = [...r].map(x => 'abcdefghijkmnpqrstuvwxyz23456789'[x % 32]).join('');
     try { localStorage.setItem('tpLiveOwn', JSON.stringify([...liveOwned(), state.liveId].slice(-20))); } catch(x){}
+    save(); liveConnect(); livePublish(true);
   }
-  save(); liveConnect(); livePublish(true);
-  const url = `${APP_URL}#${encode()}?live=${state.liveId}`, text = 'Live-Zeitplan – Verspätungen werden automatisch aktualisiert:';
+}
+$('liveBtn').addEventListener('click', async () => {
+  const msg = $('copyMsg'); if(!planUrl(msg)) return;
+  liveEnsure();
+  const url = `${APP_URL}#${encode()}?live=${state.liveId}`, text = shareIntro(true);
   if(navigator.share){
     try { await navigator.share({title: (lastPlan && lastPlan.ttl) || 'Zeitplan', text, url}); msg.textContent = ''; return; }
     catch(e){ if(e.name === 'AbortError') return; }
   }
-  try { await navigator.clipboard.writeText(url); msg.textContent = 'Live-Link kopiert.'; }
+  try { await navigator.clipboard.writeText(`${text}\n${url}`); msg.textContent = 'Kurzinfo mit Live-Link kopiert.'; }
   catch(e){ msg.textContent = 'Live-Link: ' + url; }
 });
 document.addEventListener('visibilitychange', () => { if(!document.hidden && state.liveId && !isLiveOwner() && (!liveES || liveES.readyState === 2)) liveConnect(); });
 setTimeout(liveConnect, 0);
 
-/* Nur Link teilen: wirklich nur der Link */
-$('linkBtn').addEventListener('click', async () => {
-  const msg = $('copyMsg'), url = planUrl(msg); if(!url) return;
-  if(navigator.share){
-    try { await navigator.share({url}); msg.textContent = ''; return; }
-    catch(e){ if(e.name === 'AbortError') return; }
-  }
-  try { await navigator.clipboard.writeText(url); msg.textContent = 'Link kopiert.'; }
-  catch(e){ msg.textContent = 'Link: ' + url; }
-});
-
 /* Vorbereitungen ein-/ausblenden (wird im Link gespeichert) */
 const ICO_HANGER = '<path d="M12 7.2a2.2 2.2 0 1 1 2.2-2.2c0 1.1-.9 1.5-1.6 1.9-.4.2-.6.5-.6.9v.6"/><path d="M12 8.4 3.3 15.2a1.3 1.3 0 0 0 .8 2.3h15.8a1.3 1.3 0 0 0 .8-2.3L12 8.4"/>';
 const ICO_CLIP = '<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V2.6h6V4M8.5 10.5h7M8.5 14.5h5"/>';
 function syncPrepBtn(){
+  { const bb = $('boardBtn'); if(bb) bb.hidden = !am(); if($('board') && $('board').open) renderBoard(); }
   const A = am(), on = state.showPrep !== false && (A ? !orgaDone || prepPeek : !prepHidden), b = $('prepBtn'), w = A ? 'Orga' : 'Vorbereitung';
   b.setAttribute('aria-pressed', on);
   b.title = on ? `${w} ausblenden` : `${w} einblenden`;
@@ -2755,11 +2874,12 @@ $('plan').addEventListener('click', e => {
     const tgt = how === 'dep' || how === 'leave' ? s : S[k+1]; if(!tgt){ toast('Danach fehlt noch eine Station.'); return; }
     const key = how === 'dep' || how === 'leave' ? 'delay' : 'wdelay', before = +tgt[key] || 0;
     tgt[key] = how === 'dep' ? Math.max(0, before + diff) : Math.max(-240, Math.min(240, before + diff));
-    const caWas = how === 'leave' ? s.stayCa : null; if(how === 'leave') s.stayCa = false;   // jetzt genau bekannt: „ca.“ beim Aufenthalt weg
+    const kWas = how === 'leave' ? !!s.knownL : how === 'arr2' ? !!tgt.knownA : null;   // jetzt genau bekannt: „ca.“ nur in der Anzeige weg
+    if(how === 'leave') s.knownL = true; else if(how === 'arr2') tgt.knownA = true;
     renderStations(); update();
     const what = how === 'dep' ? 'abgefahren' : how === 'leave' ? (am() ? 'fertig' : 'los') : 'angekommen';
     toast(diff > 0 ? `${dur(diff)} später ${what} – Zeiten danach angepasst.` : diff < 0 ? `${dur(-diff)} früher ${what} – Zeiten danach angepasst.` : `Pünktlich ${what}.`,
-      'Rückgängig', () => { tgt[key] = before; if(caWas !== null) s.stayCa = caWas; renderStations(); update(); });
+      'Rückgängig', () => { tgt[key] = before; if(how === 'leave') s.knownL = kWas; else if(how === 'arr2') tgt.knownA = kWas; renderStations(); update(); });
     return;
   }
   const planned = at(lastPlan.base, st.binM), diff = Math.round((Date.now() - planned) / 60000);
@@ -2767,11 +2887,12 @@ $('plan').addEventListener('click', e => {
   const useLos = st.bin === 'los' && autoLos(S[lastPlan.c.lead]);
   const before = useLos ? +state.losLate || 0 : +s.wdelay || 0, now = Math.max(-240, Math.min(240, before + diff));
   if(useLos) state.losLate = now; else s.wdelay = now;
-  const caWas = st.bin === 'arr' ? s.afterCa : null; if(st.bin === 'arr') s.afterCa = false;   // angekommen: „ca.“ beim Weg hierher weg
+  const kWas = useLos ? !!state.losKnown : !!s.knownA;   // angekommen/los: „ca.“ nur in der Anzeige weg
+  if(useLos) state.losKnown = true; else s.knownA = true;
   renderStations(); update();
   const what = st.bin === 'los' ? 'los' : am() ? 'gestartet' : 'da';
   toast(diff > 0 ? `${dur(diff)} später ${what} als geplant – Zeiten danach angepasst.` : diff < 0 ? `${dur(-diff)} früher ${what} – Zeiten danach angepasst.` : `Pünktlich ${what}.`,
-    'Rückgängig', () => { if(useLos) state.losLate = before; else s.wdelay = before; if(caWas !== null) s.afterCa = caWas; renderStations(); update(); });
+    'Rückgängig', () => { if(useLos){ state.losLate = before; state.losKnown = kWas; } else { s.wdelay = before; s.knownA = kWas; } renderStations(); update(); });
 });
 syncBin();
 
@@ -2807,6 +2928,46 @@ $('bellBtn').addEventListener('click', async () => {
   toast(relMode ? 'Erinnerungen an – sie kommen, sobald eine feste Uhrzeit eingetragen ist.' : 'Erinnerungen an: Vorbereiten, 5 Min. vor Los und Los. Die App muss dafür geöffnet bleiben.');
 });
 syncBell();
+
+/* ---------- Aushang: nur die Programmpunkte (ohne Orga), groß – für ein Tablet an der Wand oder zum Ausdrucken ---------- */
+function boardItems(){
+  const P = lastPlan; if(!P || !am()) return [];
+  const {c, base} = P, S = state.stations, out = [];
+  S.forEach((s, k) => {
+    if(s.type === 'aprep' || (s.par && k)) return;
+    const a = c.arr[k], e = a + (+s.stay || 0) + (c.ld[k] || 0), fx = s.fixed && toMin(s.time) !== null;
+    const pa = c.plan.arr[k], pe = pa + (+s.stay || 0);   // geplante Zeiten (ohne Verspätung)
+    out.push({k, pa, pe, name: label(s), desc: s.info || '', a, e, aA: c.arrA[k], eA: c.leaveA[k], fx, end: s.type === 'end', stay: +s.stay || 0, at: at(base, a), et: at(base, e)});
+  });
+  return out.sort((x, y) => x.a - y.a || x.k - y.k);
+}
+function renderBoard(){
+  const items = boardItems(), now = Date.now(), P = lastPlan;
+  $('h-board').textContent = (P && P.ttl) || 'Ablauf';
+  $('bdDate').textContent = P ? dLong(P.base) : '';
+  const cur = items.filter(x => x.stay > 0 && +x.at <= now && now < +x.et).pop(), nxt = items.find(x => +x.at > now);
+  const tm = (f, m) => `${f ? 'ca. ' : ''}${fmt(m)}`;
+  const was = (old, cur) => old !== cur ? `<s class="bwas">${fmt(old)}</s> ` : '';   // verschoben: alte Zeit klein, grau, durchgestrichen
+  $('bdNow').innerHTML = [
+    cur ? `<div class="bdbox now"><small>Jetzt</small><b>${esc(cur.name)}</b><span>bis ${was(cur.pe, cur.e)}${tm(cur.eA, cur.e)} Uhr</span></div>` : '',
+    nxt ? `<div class="bdbox"><small>Als Nächstes</small><b>${esc(nxt.name)}</b><span>${was(nxt.pa, nxt.a)}${tm(nxt.aA && !nxt.fx, nxt.a)} Uhr</span></div>` : ''
+  ].join('');
+  $('bdList').innerHTML = items.map(x => `<li class="${+x.et <= now && x.stay ? 'past' : x === cur ? 'cur' : ''}"><span class="btc"><span class="bt${x.fx ? ' fx' : ''}">${x.aA && !x.fx ? '<small class="bca">ca.</small>' : ''}${fmt(x.a)}</span>${x.pa !== x.a ? `<s class="bwas bold">${fmt(x.pa)}</s>` : ''}</span><span class="bn">${esc(x.name)}${x.stay && !x.end ? `<span class="bd">bis ${was(x.pe, x.e)}${tm(x.eA, x.e)} Uhr${x.desc ? ' · ' + esc(x.desc) : ''}</span>` : x.desc ? `<span class="bd">${esc(x.desc)}</span>` : ''}</span></li>`).join('')
+    || '<li><span></span><span class="bn">Noch keine Programmpunkte.</span></li>';
+}
+let boardTimer = 0;
+$('boardBtn').addEventListener('click', () => { renderBoard(); $('board').showModal(); clearInterval(boardTimer); boardTimer = setInterval(() => { if($('board').open) renderBoard(); else clearInterval(boardTimer); }, 20000); syncBdWake(); });
+$('bdClose').addEventListener('click', () => $('board').close());
+$('board').addEventListener('close', () => clearInterval(boardTimer));
+$('bdPrint').addEventListener('click', () => {
+  renderBoard();
+  $('boardPrint').innerHTML = `<h2>${esc($('h-board').textContent)}</h2><p class="bddate">${esc($('bdDate').textContent)}</p><ol class="bdlist">${$('bdList').innerHTML.replace(/ class="(past|cur)"/g, '')}</ol>`;
+  document.documentElement.classList.add('pboard'); $('board').close();
+  const done = () => { document.documentElement.classList.remove('pboard'); window.removeEventListener('afterprint', done); };
+  window.addEventListener('afterprint', done); window.print(); setTimeout(done, 1500);
+});
+function syncBdWake(){ const b = $('bdWake'); b.hidden = !('wakeLock' in navigator); b.setAttribute('aria-pressed', !!(keepOn && wake)); b.textContent = keepOn && wake ? 'Display bleibt an' : 'Display anlassen'; }
+$('bdWake').addEventListener('click', async () => { $('startBtn').click(); setTimeout(syncBdWake, 300); });
 
 /* Display anlassen (Wake Lock) – nur, wenn der Browser das kann */
 let keepOn = false, wake = null;
@@ -2844,8 +3005,9 @@ $('prepBtn').addEventListener('click', () => {
 });
 
 /* Version und Änderungen – bei jeder neuen Version hier UND in sw.js (CACHE) anpassen */
-const APP_VERSION = '8.11';   // größere Änderung: erste Zahl +1 (z. B. 3.9 → 4.0), kleine Änderung: zweite Zahl +1 (3.9 → 3.10)
+const APP_VERSION = '8.12';   // größere Änderung: erste Zahl +1 (z. B. 3.9 → 4.0), kleine Änderung: zweite Zahl +1 (3.9 → 3.10)
 const CHANGES = [
+  ['8.12', '02.12.2026', ['Neu: Aushang-Ansicht im Ablauf – nur die Programmpunkte, groß, mit „Jetzt“ und „Als Nächstes“; verschobene Zeiten durchgestrichen; zum Ausdrucken oder für ein Tablet an der Wand', 'Ablauf: Hinweis, wenn sich ein Punkt mit einem anderen überschneidet – mit Lösungsvorschlägen', '„ca.“ fällt in der Anzeige weg, sobald eine Verspätung/Verfrühung eingetragen oder „Bin da“/„Bin los“ gedrückt ist – die ca.-Häkchen in den Einstellungen bleiben', '„In Kalender“ trägt direkt ein: iPhone mit „Zum Kalender hinzufügen“, Android über die Kalender-App (lange drücken lädt die .ics-Datei)', 'QR-Code: Umschalter „Zeitplan / Live“; „Nur Link teilen“ entfällt', 'Live teilen: gleicher Text wie beim Teilen, mit „Live-Zeitplan …“', '„Los“ mit fester Uhrzeit: danach geht es direkt weiter', '„… zu spät“ steht vor der eigenen Verspätung']],
   ['8.11', '01.12.2026', ['Live teilen: der grüne Punkt steht direkt vor „Live …“', 'Ausgeblendete Vorbereitung bzw. Orga taucht im Text unter „Ablauf“ nicht mehr auf (auch nicht in „gesamt“ und der Anzahl der Punkte)', '„Was ist neu?“: „Nach Update suchen“ und „Schließen“ stehen ganz oben']],
   ['8.10', '01.12.2026', ['Neu: „Live teilen“ – andere verfolgen deine Verspätungen live mit (übertragen werden nur die Verspätungszahlen, der Plan steckt im Link)', 'Zweimal schnell auf den Bildschirm tippen blendet Verspätung/früher dran ein und aus – wie der Knopf „Bin da“', '„Plan aus Zwischenablage öffnen“ ganz oben in den Einstellungen – danach schließen sich die Einstellungen automatisch', 'Vorlagen aufklappbar (mit Anzahl)']],
   ['8.9', '30.11.2026', ['Ablauf: neue Einstellung „Schließt an“ – ein Punkt beginnt direkt nach einem anderen oder endet passend vor einem anderen (z. B. Teiglinge 3 Std. vor dem Essen); bei einem anderen Punkt wird er automatisch dorthin verschoben', 'Ablauf: Orga vor einem festen Zeitpunkt richtet sich nach diesem – die freie Zeit liegt davor', 'Zwischen den Punkten steht die freie Zeit; das + daneben füllt die Lücke', 'Zu knapp vor einem festen Zeitpunkt: Lösungsvorschläge in den Einstellungen (kürzer, früher, später) – mit Rückgängig', 'Punkte und Stationen per Ziehen verschieben (Griff rechts) und duplizieren (⧉)', 'Einstellungen übersichtlicher: Tag, bis, Puffer, „Ende fest“, Gründe und „Schließt an“ unter „Weitere Optionen“; die ca.-Häkchen bleiben immer sichtbar', 'In der zugeklappten Karte steht, woran ein Punkt hängt („→ nach …“ / „→ vor …“)', '„Abstand gilt bis“ entfällt – ältere Pläne werden automatisch umgerechnet', '„Ende fest“ geht auch ohne Aufenthalt; Zeiten unter 5 Min. in 1-Min.-Schritten', 'Übersichtsbalken überarbeitet: Blau Orga/Vorbereitung, Rot Weg, Gelb vor Ort/Programm, Grau Puffer, Weiß Pause, grüner Rahmen bei früher dran; ausgeblendete Orga verschwindet ganz', 'Verspätung und „früher dran“ direkt auf der Startseite über „Bin da“', 'Ablauf: Verspätung bzw. früher Beginn bei festen Zeitpunkten verschiebt die Punkte danach', 'Orga- und Vorbereitungszeiten kleiner und grau, feste Orga-Uhrzeit gut lesbar', 'Teilen: die letzte Uhrzeit nur bei Rückweg bzw. Ende; Notizen ohne „dauert“']],
