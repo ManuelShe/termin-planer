@@ -1567,7 +1567,7 @@ function delayCtl(st, first, main = first){   // first: erste Zeile der Station 
   const s = S[k];
   const cx = `<button type="button" class="wd canc${s.cancel ? ' on' : ''}" data-cancel="${k}" aria-pressed="${!!s.cancel}" title="${s.cancel ? 'Findet doch statt' : 'Fällt aus'}">${s.cancel ? '↺ findet statt' : '✕ entfällt'}</button>`;
   if(s.cancel) return main ? `<div class="dctl">${cx}</div>` : '';
-  if(!first) return s.type !== 'go' ? `<div class="dctl">${cx}</div>` : '';
+  if(!first) return `<div class="dctl">${reqArr(s, k) || reqLeave(s, k, S) ? rq(s.req, k) : ''}${s.type !== 'go' ? cx : ''}</div>`;   // Zeile mit dem Namen (unter „Ankommen“): Rückmeldung + entfällt
   let L0 = 0; while(L0 < S.length && S[L0].type === 'prep') L0++;
   const prevDep = k && DEP(S[k-1].type);
   if(k > 0 || (k === L0 && autoLos(s))) out.push(pill(`data-gd="${k}"`, +s.wdelay || 0, A ? 'Start' : prevDep || s.type === 'arrival' ? 'Ankunft' : 'an', A ? 'Später oder früher begonnen' : 'Später oder früher angekommen'));
@@ -3112,8 +3112,9 @@ $('prepBtn').addEventListener('click', () => {
 });
 
 /* Version und Änderungen – bei jeder neuen Version hier UND in sw.js (CACHE) anpassen */
-const APP_VERSION = '8.14';   // größere Änderung: erste Zahl +1 (z. B. 3.9 → 4.0), kleine Änderung: zweite Zahl +1 (3.9 → 3.10)
+const APP_VERSION = '8.15';   // größere Änderung: erste Zahl +1 (z. B. 3.9 → 4.0), kleine Änderung: zweite Zahl +1 (3.9 → 3.10)
 const CHANGES = [
+  ['8.15', '03.12.2026', ['„⏳ Rückmeldung“ gibt es jetzt auch bei Stationen mit „Ankommen“-Zeile (neben „✕ entfällt“)']],
   ['8.14', '03.12.2026', ['Neu: „⏳ Rückmeldung“ – ohne „Bin da“/„Bin los“ bzw. „Gestartet“/„Fertig“ steht nach der Zeit „noch nicht da/los/gestartet/fertig“, und es wird automatisch eine Verspätung angenommen (erst in 5-, dann 10-, 15-, 30-Min.-Schritten); der Fortschritt bleibt dort stehen', '„✕ entfällt“ steht bei Stationen mit „Ankommen“-Zeile jetzt bei der Station selbst']],
   ['8.13', '02.12.2026', ['Neu: „✕ entfällt“ bei den Verspätungs-Knöpfen – der Punkt bzw. die Station wird durchgestrichen, alle Uhrzeiten bleiben; entfallen alle festen Zeitpunkte, entfällt alles (auch in Notiz, Teilen, Live und Aushang)', 'Entfällt eine Station, nennt der Wegtext das nächste Ziel (Wegzeiten zusammengezählt)', 'Kleine Kopfzeile beim Runterscrollen: Zeitplan, Tag und Los- bzw. Start-Zeit bleiben oben stehen']],
   ['8.12', '02.12.2026', ['Neu: Aushang-Ansicht im Ablauf – nur die Programmpunkte, groß, mit „Jetzt“ und „Als Nächstes“; verschobene Zeiten durchgestrichen; zum Ausdrucken oder für ein Tablet an der Wand', 'Ablauf: Hinweis, wenn sich ein Punkt mit einem anderen überschneidet – mit Lösungsvorschlägen', '„ca.“ fällt in der Anzeige weg, sobald eine Verspätung/Verfrühung eingetragen oder „Bin da“/„Bin los“ gedrückt ist – die ca.-Häkchen in den Einstellungen bleiben', '„In Kalender“ trägt direkt ein: iPhone mit „Zum Kalender hinzufügen“, Android über die Kalender-App (lange drücken lädt die .ics-Datei)', 'QR-Code: Umschalter „Zeitplan / Live“; „Nur Link teilen“ entfällt', 'Live teilen: gleicher Text wie beim Teilen, mit „Live-Zeitplan …“', '„Los“ mit fester Uhrzeit: danach geht es direkt weiter', '„… zu spät“ steht vor der eigenen Verspätung']],
