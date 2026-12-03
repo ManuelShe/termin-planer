@@ -133,6 +133,9 @@ h2{font:600 22px/1.2 "Red Hat Display",sans-serif;margin:0}
 .plan li.cancel .tc{text-decoration:line-through;color:var(--muted)}
 .plan li.cancel .cd:empty{display:none}
 .lateb.cancb{background:var(--muted);color:var(--bg);text-decoration:none;display:inline-block}
+.lateb.waitb{background:var(--red);color:#fff}
+.wd.req{font:700 14px "Red Hat Text",sans-serif;cursor:pointer;background:none}
+.wd.req.on{background:var(--ink);border-color:var(--ink);color:var(--bg)}
 .wd.canc{font:700 14px "Red Hat Text",sans-serif;cursor:pointer;background:none}
 .wd.canc.on{background:var(--muted);border-color:var(--muted);color:var(--bg)}
 .dep.cancelled b{text-decoration:line-through;opacity:.6}
@@ -810,6 +813,25 @@ const AT = t => t === 'task' || t === 'mark' || t === 'way' || t === 'end' || t 
 const am = () => state.mode === 'a';   // Ablauf-Modus
 /* Ablauf: „Orga“-Punkte (Einkaufen, Aufbau, Abbau …) lassen sich wie die Vorbereitung beim Weg ausblenden */
 const isOrga = (S, k) => !!S[k] && S[k].type === 'aprep';
+/* „Rückmeldung verlangt“: ist die Zeit vorbei, ohne dass „Bin da“/„Bin los“ bzw. „Gestartet“/„Fertig“ gedrückt wurde,
+   gilt automatisch eine Verspätung – erst in 5-, dann 10-, 15-, 30-Min.-Schritten */
+const autoStep = m => m <= 30 ? Math.ceil(m / 5) * 5 : m <= 60 ? Math.ceil(m / 10) * 10 : m <= 120 ? Math.ceil(m / 15) * 15 : Math.min(240, Math.ceil(m / 30) * 30);
+const reqArr = (s, k) => s.type !== 'prep' && !DEP(s.type) && !(s.par && k);
+const reqLeave = (s, k, S) => s.stay > 0 && !DEP(s.type) && s.type !== 'prep' && k < S.length - 1 && S[k+1].type !== 'prep' && !(s.par && k);
+function autoCheck(c){
+  const S = state.stations, now = Date.now(); if(!c || c.rel || c.allCancel) return null;
+  const base = baseDay(c.arr[S.length - 1]).d; if(!base) return null;
+  const ev = [];
+  if(state.losReq && !state.losKnown) ev.push({kind: 'los', k: c.lead, t: c.depart + c.losLate});
+  S.forEach((s, k) => {
+    if(!s.req || s.cancel) return;
+    if(reqArr(s, k) && !s.knownA) ev.push({kind: 'a', k, t: c.arr[k] - Math.max(0, c.early[k] || 0)});
+    else if(reqLeave(s, k, S) && !s.knownL) ev.push({kind: 'l', k, t: c.leave[k]});
+  });
+  let best = null;
+  ev.forEach(e => { const over = Math.floor((now - at(base, e.t)) / 60000); if(over >= 1 && over <= 360 && (!best || e.t < best.t)) best = {...e, over}; });
+  return best ? {kind: best.kind, k: best.k, min: autoStep(best.over)} : null;
+}
 /* Ablauf: „Weitere Optionen“ (ca., Tag, bis, Schließt an) – offen, wenn dort etwas eingestellt ist oder selbst aufgeklappt */
 const advMap = new WeakMap();
 const advSet = s => !!(s.untilCa || +s.day || s.until || s.snap || (!am() && (s.buf || (s.exact && EXACTOK(s.type)) || (s.early && (s.why || s.whyx)))));
@@ -1041,6 +1063,7 @@ const save = () => {
 };
 let prepEndAt = 0, prepPeek = false, prepHidden = false;
 const prepOver = () => !!prepEndAt && Date.now() >= prepEndAt;
+let AUTO = null, autoT = 0;   // automatische Verspätung bei fehlender Rückmeldung
 let openIdx = -1, lastPlan = null, edited = false, steps = [], calView = null, calOpen = false, undoState = null, undoTimer = null;
 
 /* ---------- Link: alle Einstellungen hinter dem # ----------
@@ -1278,6 +1301,11 @@ function compute(){
   // tatsächliche Zeit bekannt (Verspätung/Verfrühung eingetragen oder „Bin da“/„Bin los“ gedrückt): in der Anzeige kein „ca.“ mehr – die Häkchen bleiben
   const kA = S.map(s => s.type !== 'prep' && (!!+s.wdelay || !!s.knownA)), kL = S.map((s, k) => !!ld[k] || !!s.knownL);
   const anyKnown = kA.some(Boolean) || kL.some(Boolean) || !!state.losKnown;
+  // „Rückmeldung verlangt“, aber nicht gedrückt: automatisch angenommene Verspätung (wird nicht gespeichert, gilt nur in der Anzeige)
+  if(AUTO && AUTO.min){ const m = AUTO.min, k = AUTO.k;
+    if(AUTO.kind === 'los'){ if(L0 < n) gd[L0] += m; }
+    else if(k < n && AUTO.kind === 'a') gd[k] += m;
+    else if(k < n){ ld[k] += m; let t = k + 1; while(t < n && held[t]) t++; if(t < n) gd[t] += m; } }
   const adel = S.map((s, k) => {                 // Ankunft verschiebt sich um …
     if(s.type === 'transit') return dDep[k] + (rideT[k] && k + 1 < n ? gd[k+1] : 0);
     if(s.type === 'arrival' && fixed[k] !== null) return (ride[k] ? dDep[k-1] : 0) + gd[k];
@@ -1351,7 +1379,7 @@ function compute(){
   if(late0) lateAt[0] = late0;
   slack.forEach((sl, k) => { if(sl !== null && sl < 0){ let j = k + 1; while(j < n && fixed[j] === null) j++; if(j < n) lateAt[j] = Math.max(lateAt[j], -sl); } });
   const relLate = rel ? arr[n-1] - plan.arr[n-1] : 0;   // ohne feste Uhrzeit: so viel später an der letzten Station
-  return {S, allCancel, cancel: state.stations.map(s => allCancel || !!s.cancel), kL, kA, heldTo, held, gapE, rel, relLate, lateAt, prep, lead, gap, buf, ride, rideT, goneOn, delay, adel, gd, ld, losLate, exact, late0, plan, arr, leave, slack, early, depart, ready: lead ? plan.arr[0] : depart, readyA: lead ? arrA[0] : departA, arrA, leaveA, slackA, departA};
+  return {S, autoLos: AUTO && AUTO.kind === 'los' ? AUTO.min : 0, allCancel, cancel: state.stations.map(s => allCancel || !!s.cancel), kL, kA, heldTo, held, gapE, rel, relLate, lateAt, prep, lead, gap, buf, ride, rideT, goneOn, delay, adel, gd, ld, losLate, exact, late0, plan, arr, leave, slack, early, depart, ready: lead ? plan.arr[0] : depart, readyA: lead ? arrA[0] : departA, arrA, leaveA, slackA, departA};
 }
 
 /* Tag, auf den sich der Plan bezieht */
@@ -1528,23 +1556,33 @@ function wayDelay(j){
 }
 
 /* Startseite (Unterwegs-Modus): Verspätung bzw. früher dran direkt an der Station einstellen */
-function delayCtl(st, first){
+function delayCtl(st, first, main = first){   // first: erste Zeile der Station (Verspätungen); main: Zeile mit dem Namen (entfällt)
   const S = state.stations, A = am(), out = [];
   const pill = (attr, cur, lab, title) => `<label class="wd${cur ? ' on' : ''}${cur < 0 ? ' early' : ''}" title="${title}">${ICO_LATE}${lab ? `<span class="wdl">${lab}</span>` : ''}<select ${attr} aria-label="${title}">${earlyOpts(cur, '–')}</select></label>`;
-  if(st.bin === 'los') return `<div class="dctl">${pill('data-los', +state.losLate || 0, 'Los', 'Später oder früher losgekommen')}</div>`;
+  if(st.bin === 'los' && st.cancel) return '';
+  const rq = (on, v) => `<button type="button" class="wd req${on ? ' on' : ''}" data-req="${v}" aria-pressed="${!!on}" title="Rückmeldung verlangen: ohne „${A ? 'Gestartet' : 'Bin da'}“/„${A ? 'Fertig' : 'Bin los'}“ wird nach der Zeit automatisch eine Verspätung angenommen">⏳ Rückmeldung</button>`;
+  if(st.bin === 'los') return `<div class="dctl">${pill('data-los', +state.losLate || 0, 'Los', 'Später oder früher losgekommen')}${autoLos(S[lastPlan.c.lead]) ? rq(state.losReq, 'los') : ''}</div>`;
   const k = st.si;
-  if(k === undefined || !first || !S[k] || S[k].type === 'prep' || (S[k].par && k) || sideOf(S)[k] >= 0) return '';
+  if(k === undefined || !(first || main) || !S[k] || S[k].type === 'prep' || (S[k].par && k) || sideOf(S)[k] >= 0) return '';
   const s = S[k];
   const cx = `<button type="button" class="wd canc${s.cancel ? ' on' : ''}" data-cancel="${k}" aria-pressed="${!!s.cancel}" title="${s.cancel ? 'Findet doch statt' : 'Fällt aus'}">${s.cancel ? '↺ findet statt' : '✕ entfällt'}</button>`;
-  if(s.cancel) return `<div class="dctl">${cx}</div>`;
+  if(s.cancel) return main ? `<div class="dctl">${cx}</div>` : '';
+  if(!first) return s.type !== 'go' ? `<div class="dctl">${cx}</div>` : '';
   let L0 = 0; while(L0 < S.length && S[L0].type === 'prep') L0++;
   const prevDep = k && DEP(S[k-1].type);
   if(k > 0 || (k === L0 && autoLos(s))) out.push(pill(`data-gd="${k}"`, +s.wdelay || 0, A ? 'Start' : prevDep || s.type === 'arrival' ? 'Ankunft' : 'an', A ? 'Später oder früher begonnen' : 'Später oder früher angekommen'));
   if(DEP(s.type) && s.fixed) out.push(`<label class="wd${+s.delay ? ' on' : ''}" title="${depWord(s.type)}: Verspätung">${ICO_LATE}<span class="wdl">${depWord(s.type)}</span><select data-dd="${k}" aria-label="${depWord(s.type)}: Verspätung">${lateOpts(+s.delay || 0, 'pünktlich')}</select></label>`);
   else if(LVOK(s, k, S)) out.push(pill(`data-ld="${k}"`, +s.delay || 0, A ? 'fertig' : 'Los', A ? 'Später oder früher fertig' : 'Später oder früher wieder los'));
-  if(s.type !== 'go') out.push(cx);
+  if(main && (reqArr(s, k) || reqLeave(s, k, S))) out.push(rq(s.req, k));
+  if(s.type !== 'go' && main) out.push(cx);
   return out.length ? `<div class="dctl">${out.join('')}</div>` : '';
 }
+$('plan').addEventListener('click', e => {   // Rückmeldung verlangen an/aus
+  const b = e.target.closest('button[data-req]'); if(!b) return;
+  const v = b.dataset.req, s = v === 'los' ? null : state.stations[+v];
+  const on = s ? (s.req = !s.req) : (state.losReq = !state.losReq);
+  update(); toast(on ? `Rückmeldung verlangt – ohne „${am() ? 'Gestartet/Fertig' : 'Bin da/Bin los'}“ wird nach der Zeit automatisch eine Verspätung angenommen.` : 'Keine Rückmeldung mehr verlangt.');
+});
 $('plan').addEventListener('click', e => {   // entfällt / findet doch statt
   const b = e.target.closest('button[data-cancel]'); if(!b) return;
   const s = state.stations[+b.dataset.cancel]; if(!s) return;
@@ -1789,7 +1827,8 @@ const DOT_ICONS = {
 };
 function render(){
   if(typeof syncPrepBtn === 'function') syncPrepBtn();
-  const c = compute();
+  AUTO = null; let c = compute();
+  { const au = autoCheck(c); if(au){ AUTO = au; c = compute(); } }
   updatePreview(c);
 
   const ttl = state.title.trim();
@@ -1899,7 +1938,7 @@ function render(){
     if(s.stay && AT(s.type)){ parts.push(`dauert ${ca(s.stayCa, dur(s.stay))}${c.exact[k] ? ', Ende fest' : ''}`); noteParts.push(`${ca(s.stayCa, dur(s.stay))}${c.exact[k] ? ', Ende fest' : ''}`); }   // Notizen: nur die Dauer, ohne „dauert“
     else if(s.stay){ parts.push(`${ca(s.stayCa, dur(s.stay))} ${s.type === 'pause' ? 'Pause' : 'Aufenthalt'}${c.exact[k] ? ', Ende fest' : ''}`); noteParts.push(`${s.type === 'pause' ? 'Pause' : 'Aufenthalt'} ${ca(s.stayCa, dur(s.stay))}${c.exact[k] ? ', Ende fest' : ''}`); }
     else if(c.exact[k] && !A && s.type !== 'go'){ parts.push('Ende fest – direkt weiter'); }
-    const wd = s.type === 'arrival' || (k && c.rideT[k-1]) ? 0 : c.gd[k] - (k === L0 ? c.losLate : 0) - (k ? c.ld[k-1] : 0);
+    const wd = s.type === 'arrival' || (k && c.rideT[k-1]) ? 0 : c.gd[k] - (k === L0 ? c.losLate + (c.autoLos || 0) : 0) - (k ? c.ld[k-1] : 0);
     if(c.ld[k]){ const t = c.ld[k] > 0 ? `${dur(c.ld[k])} später ${A ? 'fertig' : 'los'}` : `${dur(-c.ld[k])} früher ${A ? 'fertig' : 'los'}`; parts.push(t); noteParts.push(t); }   // (nach Bus/Bahn: steht schon bei der Ankunft)
     const eff0 = c.early[k], arrRow0 = !A && eff0 > 0 && (s.early || c.goneOn[k]);   // eigene Zeile „Ankommen“: Weg-Verspätung steht dort
     const wdT = wd ? (A ? `${dur(Math.abs(wd))} ${wd > 0 ? 'später' : 'früher'} begonnen` : wd > 0 ? `${dur(wd)} Verspätung unterwegs` : `${dur(-wd)} schneller unterwegs`) : '';
@@ -1945,11 +1984,14 @@ function render(){
     gr.forEach((g, i) => { g.i = i; }); gr.sort((a, b) => (a[0].m - b[0].m) || (a.i - b.i)); steps = gr.flat();
   }
   { let cx = !!c.allCancel; steps.forEach(x => { if(x.go || x.ready || x.bin === 'los') cx = !!c.allCancel; else if(x.si !== undefined && !x.merge) cx = c.cancel[x.si]; else if(!x.merge) cx = !!c.allCancel; /* „Los“/„Vorbereiten“ entfallen nur, wenn alles entfällt */ if(cx || c.allCancel){ x.cancel = true; x.late = 0; x.tooLate = ''; } }); }   // entfällt: ganze Zeile samt „Ende“/„weiter“
+  if(AUTO){ const A0 = A, w = AUTO.kind === 'los' ? 'noch nicht los' : AUTO.kind === 'a' ? (A0 ? 'noch nicht gestartet' : 'noch nicht da') : (A0 ? 'noch nicht fertig' : 'noch nicht los');
+    const tgt = AUTO.kind === 'los' ? steps.find(x => x.bin === 'los') : AUTO.kind === 'a' ? steps.find(x => x.si === AUTO.k && x.bin === 'arr') : steps.find(x => x.si === AUTO.k && x.canLeave);
+    if(tgt){ tgt.wait = w; tgt.late = 0; } }
   if(A) steps.forEach(s => { if(s.si !== undefined && isOrga(S, s.si)) s.orga = true; });
   steps.forEach(s => s.at = at(base, s.m));
   // Im Ablauf: „Weiter“ in die Zeile der Station davor legen (ein Punkt, zwei Uhrzeiten)
   // an jeder nicht festen Station: gesamte Abweichung vom ursprünglichen Plan (feste Termine: nur „zu spät“ bzw. später/früher los)
-  if(!c.rel) steps.forEach(st => { if((!st.fixed || A) && !st.merge && !st.anchor && st.was !== undefined && st.m !== undefined) st.late = Math.round(st.m - st.was); });
+  if(!c.rel) steps.forEach(st => { if((!st.fixed || A) && !st.merge && !st.anchor && st.was !== undefined && st.m !== undefined && !st.wait) st.late = Math.round(st.m - st.was); });   // „noch nicht da“ steht statt der Minuten
   const all = steps, view = [];
   for(const s of all){
     if(s.merge && view.length){
@@ -2018,7 +2060,7 @@ function render(){
   // beim Drucken immer das volle Datum zeigen (aus „Heute“ wird „Heute, Montag, 23.11.2026“)
   $('printDate').textContent = !c.rel && !state.rep && !state.date && word ? `, ${dLong(base)}` : '';
 
-  $('plan').innerHTML = steps.map((s, i) => { const nt = !!s.anchor; return `<li class="${s.cancel ? 'cancel ' : ''}${s.fixed ? 'fixed' : ''}${s.fixed && s.ca ? ' approx' : ''}${s.prepStep || s.orga ? ' ready' : ''}${nt ? ' notime' : ''}" data-i="${i}"><span class="tc">${s.depLab ? `<span class="tlab">${s.depLab}</span>` : ''}${!nt && s.was !== undefined && s.was !== s.m ? `<s class="was">${fmtD(s.was)}</s>` : ''}<time${!nt && s.was !== undefined && s.was !== s.m ? ` class="moved${s.m < s.was ? ' earlier' : ''}"` : ''}>${s.dotIcon ? `<span class="pdot ico" data-ic="${s.dotIcon}">${DOT_ICONS[s.dotIcon]}</span>` : `<span class="pdot${s.stop ? ' small' : ''}"></span>`}${nt ? '' : `<span class="tv${s.ca && !s.fixed ? ' approx' : ''}">${s.ca ? '<span class="ca-s">ca.</span>' : ''}${fmtD(s.m)}</span>`}</time>${relWord(s.m) && !nt ? `<span class="rv">${relWord(s.m)}</span>` : ''}${s.expA !== undefined ? `<span class="exp">erwartet<b>${fmtD(s.expA)}</b></span>` : ''}${s.m2 !== undefined ? `<span class="t2">${s.rideArr ? 'Ankunft' : 'bis'}${s.latest ? ' max' : ''}${s.ca2 ? ' ca.' : ''} ${s.was2 !== undefined && s.was2 !== s.m2 ? `<s>${fmtD(s.was2)}</s> <b class="moved${s.m2 < s.was2 ? ' earlier' : ''}">` : '<b>'}${fmtD(s.m2)}</b></span>` : ''}</span><div><span class="k">${esc(s.k)}${dayNote(s.m)}${s.cancel ? '<span class="lateb cancb">entfällt</span>' : ''}${s.tooLate ? `<span class="lateb">${esc(s.tooLate)}</span>` : ''}${s.late ? `<span class="lateb${s.late < 0 ? ' earlyb' : ''}">${s.late > 0 ? '+' : '−'}${Math.abs(s.late)} Min.</span>` : ''}</span>${s.al ? `<span class="al">${esc(s.al)}</span>` : ''}${s.d ? `<span class="d">${esc(relText(s.d))}</span>` : ''}${s.info ? `<span class="in">${esc(s.info)}</span>` : ''}${binMode && !relMode && !s.cancel && (s.bin || s.canLeave) ? binButtons(s, i) : ''}${binMode ? delayCtl(s, s.si !== undefined && s.bin !== 'los' && steps.findIndex(x => x.si === s.si && x.bin !== 'los') === i) : ''}</div><span class="cd"></span></li>`; }).join('');
+  $('plan').innerHTML = steps.map((s, i) => { const nt = !!s.anchor; return `<li class="${s.cancel ? 'cancel ' : ''}${s.fixed ? 'fixed' : ''}${s.fixed && s.ca ? ' approx' : ''}${s.prepStep || s.orga ? ' ready' : ''}${nt ? ' notime' : ''}" data-i="${i}"><span class="tc">${s.depLab ? `<span class="tlab">${s.depLab}</span>` : ''}${!nt && s.was !== undefined && s.was !== s.m ? `<s class="was">${fmtD(s.was)}</s>` : ''}<time${!nt && s.was !== undefined && s.was !== s.m ? ` class="moved${s.m < s.was ? ' earlier' : ''}"` : ''}>${s.dotIcon ? `<span class="pdot ico" data-ic="${s.dotIcon}">${DOT_ICONS[s.dotIcon]}</span>` : `<span class="pdot${s.stop ? ' small' : ''}"></span>`}${nt ? '' : `<span class="tv${s.ca && !s.fixed ? ' approx' : ''}">${s.ca ? '<span class="ca-s">ca.</span>' : ''}${fmtD(s.m)}</span>`}</time>${relWord(s.m) && !nt ? `<span class="rv">${relWord(s.m)}</span>` : ''}${s.expA !== undefined ? `<span class="exp">erwartet<b>${fmtD(s.expA)}</b></span>` : ''}${s.m2 !== undefined ? `<span class="t2">${s.rideArr ? 'Ankunft' : 'bis'}${s.latest ? ' max' : ''}${s.ca2 ? ' ca.' : ''} ${s.was2 !== undefined && s.was2 !== s.m2 ? `<s>${fmtD(s.was2)}</s> <b class="moved${s.m2 < s.was2 ? ' earlier' : ''}">` : '<b>'}${fmtD(s.m2)}</b></span>` : ''}</span><div><span class="k">${esc(s.k)}${dayNote(s.m)}${s.cancel ? '<span class="lateb cancb">entfällt</span>' : ''}${s.tooLate ? `<span class="lateb">${esc(s.tooLate)}</span>` : ''}${s.wait ? `<span class="lateb waitb">${esc(s.wait)}</span>` : ''}${s.late ? `<span class="lateb${s.late < 0 ? ' earlyb' : ''}">${s.late > 0 ? '+' : '−'}${Math.abs(s.late)} Min.</span>` : ''}</span>${s.al ? `<span class="al">${esc(s.al)}</span>` : ''}${s.d ? `<span class="d">${esc(relText(s.d))}</span>` : ''}${s.info ? `<span class="in">${esc(s.info)}</span>` : ''}${binMode && !relMode && !s.cancel && (s.bin || s.canLeave) ? binButtons(s, i) : ''}${binMode ? delayCtl(s, s.si !== undefined && s.bin !== 'los' && steps.findIndex(x => x.si === s.si && x.bin !== 'los') === i, s.si !== undefined && s.bin !== 'los' && !s.merge && steps.reduce((m, x, j) => x.si === s.si && x.bin !== 'los' && !x.merge ? j : m, -1) === i) : ''}</div><span class="cd"></span></li>`; }).join('');
 
   if(!edited){
     const lines = [];
@@ -2205,6 +2247,7 @@ function splitNow(){
 /* Countdown und Fortschrittsbalken – läuft jede halbe Minute */
 function tick(){
   const now = Date.now();
+  if((state.losReq || state.stations.some(x => x.req)) && now - autoT > 30000){ autoT = now; render(); return; }   // Rückmeldung verlangt: alle 30 s neu rechnen
   miniSync();
   splitNow();
   if(steps.length && !am() && prepHidden !== (prepOver() && !prepPeek)){ render(); return; }   // Vorbereitung gerade vorbei
@@ -2236,8 +2279,9 @@ function tick(){
   for(const id of ['bigDep', 'bigReady']) $(id).closest('.dep').classList.toggle('cancelled', !!(lastPlan && lastPlan.c.allCancel));   // alles entfällt: beide Uhrzeiten oben durchstreichen
 
   let nextSet = false;
+  const wi = steps.findIndex(s => s.wait);   // Rückmeldung fehlt: Fortschritt bleibt dort stehen
   steps.forEach((s, i) => {
-    const li = items[i], end = s.at2 || s.at, done = now >= end;
+    const li = items[i], end = s.at2 || s.at, done = wi >= 0 && i >= wi ? false : now >= end;
     if(s.cancel){ li.classList.remove('next'); li.classList.toggle('done', done); li.querySelector('.cd').textContent = ''; return; }
     li.classList.toggle('done', done);
     const isNext = !done && !nextSet; if(isNext) nextSet = true;
@@ -2254,15 +2298,16 @@ function tick(){
   $('track').style.top = $('fill').style.top = top + 'px';
   $('track').style.height = (bottom - top) + 'px';
   let y = top;
-  if(now >= steps[steps.length-1].at) y = bottom;
+  if(wi >= 0) y = ys[wi];
+  else if(now >= steps[steps.length-1].at) y = bottom;
   else for(let i = 0; i < steps.length - 1; i++){
     const a = +(steps[i].at2 || steps[i].at), b = +steps[i+1].at;
     if(now >= +steps[i].at && now < a){ y = ys[i]; break; }
     if(now >= a && now < b){ y = ys[i] + (ys[i+1] - ys[i]) * ((now - a) / Math.max(1, b - a)); break; }
   }
   $('fill').style.height = (y - top) + 'px';
-  items.forEach((li, i) => li.querySelector('.pdot').classList.toggle('done', now >= steps[i].at));
-  const running = now >= steps[0].at && now < steps[steps.length-1].at;
+  items.forEach((li, i) => li.querySelector('.pdot').classList.toggle('done', !(wi >= 0 && i > wi) && now >= steps[i].at));
+  const running = wi >= 0 || (now >= steps[0].at && now < steps[steps.length-1].at);
   $('nowdot').classList.toggle('hide', !running);
   $('nowdot').style.top = y + 'px';
 }
@@ -2727,7 +2772,7 @@ const LIVE_HOST = 'https://ntfy.sh/';
 const liveTopic = id => 'zeitplaner-' + id;
 const liveOwned = () => { try { return JSON.parse(localStorage.getItem('tpLiveOwn') || '[]'); } catch(e){ return []; } };
 const isLiveOwner = () => !!state.liveId && liveOwned().includes(state.liveId);
-const livePayload = () => JSON.stringify({v: 1, n: state.stations.length, l: +state.losLate || 0, d: state.stations.map(s => +s.delay || 0), w: state.stations.map(s => +s.wdelay || 0), x: state.stations.map(s => s.cancel ? 1 : 0)});
+const livePayload = () => JSON.stringify({v: 1, n: state.stations.length, l: +state.losLate || 0, d: state.stations.map(s => +s.delay || 0), w: state.stations.map(s => +s.wdelay || 0), x: state.stations.map(s => s.cancel ? 1 : 0), r: state.stations.map(s => (s.req ? 1 : 0) + (s.knownA ? 2 : 0) + (s.knownL ? 4 : 0)), lq: (state.losReq ? 1 : 0) + (state.losKnown ? 2 : 0)});
 let liveSent = '', liveTimer = 0, liveES = null, liveAt = 0, liveErr = false, liveApplying = false, liveGot = false;
 function livePublish(force){
   if(!isLiveOwner() || liveApplying) return;
@@ -2744,7 +2789,8 @@ function liveApply(txt){
   if(!o || o.v !== 1 || o.n !== state.stations.length || !Array.isArray(o.d) || !Array.isArray(o.w)) return;
   liveApplying = true;
   state.losLate = +o.l || 0;
-  state.stations.forEach((s, i) => { s.delay = +o.d[i] || 0; s.wdelay = +o.w[i] || 0; if(Array.isArray(o.x)) s.cancel = !!o.x[i]; });
+  state.stations.forEach((s, i) => { s.delay = +o.d[i] || 0; s.wdelay = +o.w[i] || 0; if(Array.isArray(o.x)) s.cancel = !!o.x[i]; if(Array.isArray(o.r)){ const r = +o.r[i] || 0; s.req = !!(r & 1); s.knownA = !!(r & 2); s.knownL = !!(r & 4); } });
+  if(o.lq !== undefined){ state.losReq = !!(o.lq & 1); state.losKnown = !!(o.lq & 2); }
   liveAt = Date.now(); liveGot = true;
   try { render(); if($('sheet').open) renderStations(); } finally { liveApplying = false; }
   liveInfo();
@@ -2915,7 +2961,7 @@ $('plan').addEventListener('click', e => {
   const how = b.dataset.how, S = state.stations, s = S[st.si], c = lastPlan.c, k = st.si;
   if(how === 'dep' || how === 'arr2' || how === 'leave'){   // Haltestelle: Abfahrt/Ankunft · Aufenthalt: wieder los
     const cur = how === 'dep' ? c.arr[k] + c.delay[k] : how === 'leave' ? c.leave[k] : c.arr[k] + c.adel[k] + c.rideT[k];
-    const diff = Math.round((Date.now() - at(lastPlan.base, cur)) / 60000);
+    const diff = Math.round((Date.now() - at(lastPlan.base, cur)) / 60000) + (AUTO && AUTO.k === k && AUTO.kind === 'l' && how === 'leave' ? AUTO.min : 0);   // automatisch angenommene Verspätung gehört dazu
     if(Math.abs(diff) > 360){ toast('Das geht nur am Tag des Termins, nah an der geplanten Zeit.'); return; }
     const tgt = how === 'dep' || how === 'leave' ? s : S[k+1]; if(!tgt){ toast('Danach fehlt noch eine Station.'); return; }
     const key = how === 'dep' || how === 'leave' ? 'delay' : 'wdelay', before = +tgt[key] || 0;
@@ -2928,7 +2974,7 @@ $('plan').addEventListener('click', e => {
       'Rückgängig', () => { tgt[key] = before; if(how === 'leave') s.knownL = kWas; else if(how === 'arr2') tgt.knownA = kWas; renderStations(); update(); });
     return;
   }
-  const planned = at(lastPlan.base, st.binM), diff = Math.round((Date.now() - planned) / 60000);
+  const planned = at(lastPlan.base, st.binM), diff = Math.round((Date.now() - planned) / 60000) + (AUTO && st.bin !== 'los' && AUTO.kind === 'a' && AUTO.k === st.si ? AUTO.min : 0);
   if(Math.abs(diff) > 360){ toast('„Bin da“ geht nur am Tag des Termins, nah an der geplanten Zeit.'); return; }
   const useLos = st.bin === 'los' && autoLos(S[lastPlan.c.lead]);
   const before = useLos ? +state.losLate || 0 : +s.wdelay || 0, now = Math.max(-240, Math.min(240, before + diff));
@@ -3066,8 +3112,9 @@ $('prepBtn').addEventListener('click', () => {
 });
 
 /* Version und Änderungen – bei jeder neuen Version hier UND in sw.js (CACHE) anpassen */
-const APP_VERSION = '8.13';   // größere Änderung: erste Zahl +1 (z. B. 3.9 → 4.0), kleine Änderung: zweite Zahl +1 (3.9 → 3.10)
+const APP_VERSION = '8.14';   // größere Änderung: erste Zahl +1 (z. B. 3.9 → 4.0), kleine Änderung: zweite Zahl +1 (3.9 → 3.10)
 const CHANGES = [
+  ['8.14', '03.12.2026', ['Neu: „⏳ Rückmeldung“ – ohne „Bin da“/„Bin los“ bzw. „Gestartet“/„Fertig“ steht nach der Zeit „noch nicht da/los/gestartet/fertig“, und es wird automatisch eine Verspätung angenommen (erst in 5-, dann 10-, 15-, 30-Min.-Schritten); der Fortschritt bleibt dort stehen', '„✕ entfällt“ steht bei Stationen mit „Ankommen“-Zeile jetzt bei der Station selbst']],
   ['8.13', '02.12.2026', ['Neu: „✕ entfällt“ bei den Verspätungs-Knöpfen – der Punkt bzw. die Station wird durchgestrichen, alle Uhrzeiten bleiben; entfallen alle festen Zeitpunkte, entfällt alles (auch in Notiz, Teilen, Live und Aushang)', 'Entfällt eine Station, nennt der Wegtext das nächste Ziel (Wegzeiten zusammengezählt)', 'Kleine Kopfzeile beim Runterscrollen: Zeitplan, Tag und Los- bzw. Start-Zeit bleiben oben stehen']],
   ['8.12', '02.12.2026', ['Neu: Aushang-Ansicht im Ablauf – nur die Programmpunkte, groß, mit „Jetzt“ und „Als Nächstes“; verschobene Zeiten durchgestrichen; zum Ausdrucken oder für ein Tablet an der Wand', 'Ablauf: Hinweis, wenn sich ein Punkt mit einem anderen überschneidet – mit Lösungsvorschlägen', '„ca.“ fällt in der Anzeige weg, sobald eine Verspätung/Verfrühung eingetragen oder „Bin da“/„Bin los“ gedrückt ist – die ca.-Häkchen in den Einstellungen bleiben', '„In Kalender“ trägt direkt ein: iPhone mit „Zum Kalender hinzufügen“, Android über die Kalender-App (lange drücken lädt die .ics-Datei)', 'QR-Code: Umschalter „Zeitplan / Live“; „Nur Link teilen“ entfällt', 'Live teilen: gleicher Text wie beim Teilen, mit „Live-Zeitplan …“', '„Los“ mit fester Uhrzeit: danach geht es direkt weiter', '„… zu spät“ steht vor der eigenen Verspätung']],
   ['8.11', '01.12.2026', ['Live teilen: der grüne Punkt steht direkt vor „Live …“', 'Ausgeblendete Vorbereitung bzw. Orga taucht im Text unter „Ablauf“ nicht mehr auf (auch nicht in „gesamt“ und der Anzahl der Punkte)', '„Was ist neu?“: „Nach Update suchen“ und „Schließen“ stehen ganz oben']],
