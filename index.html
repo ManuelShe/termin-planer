@@ -134,8 +134,12 @@ h2{font:600 22px/1.2 "Red Hat Display",sans-serif;margin:0}
 .plan li.cancel .cd:empty{display:none}
 .lateb.cancb{background:var(--muted);color:var(--bg);text-decoration:none;display:inline-block}
 .lateb.waitb{background:var(--red);color:#fff}
-.wd.req{font:700 14px "Red Hat Text",sans-serif;cursor:pointer;background:none}
-.wd.req.on{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.reqg{display:inline-flex;align-items:center;gap:3px;min-height:36px;padding:3px 3px 3px 11px;border:1.5px solid var(--line);border-radius:999px;font:700 14px "Red Hat Text",sans-serif;color:var(--muted)}
+.reqg .rql{margin-right:4px;white-space:nowrap}
+.reqg{max-width:100%;flex-wrap:wrap}
+.reqg button{white-space:nowrap;min-height:28px;padding:2px 12px;border:1.5px solid var(--line);border-radius:999px;background:none;color:var(--ink);font:700 14px "Red Hat Text",sans-serif;cursor:pointer}
+.reqg button.on{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.reqg button.on::before{content:"✓ "}
 .wd.canc{font:700 14px "Red Hat Text",sans-serif;cursor:pointer;background:none}
 .wd.canc.on{background:var(--muted);border-color:var(--muted);color:var(--bg)}
 .dep.cancelled b{text-decoration:line-through;opacity:.6}
@@ -208,6 +212,11 @@ dialog.board::backdrop{background:var(--bg)}
 
 /* Ablauf mit senkrechtem Fortschrittsbalken */
 .flow{position:relative;padding-left:40px}
+/* Verspätungen einstellen: roten Punkt dorthin ziehen, wo man gerade ist */
+body.binon .nowdot{cursor:grab;touch-action:none;width:26px;height:26px;left:4px;box-shadow:0 0 0 2px var(--red),0 0 0 8px rgba(229,72,59,.22)}
+body.binon .nowdot.dragging{cursor:grabbing;box-shadow:0 0 0 2px var(--red),0 0 0 12px rgba(229,72,59,.3)}
+.dragtip{position:absolute;z-index:3;left:38px;transform:translateY(-50%);padding:6px 12px;border-radius:12px;background:var(--ink);color:var(--bg);font:700 14px "Red Hat Text",sans-serif;white-space:nowrap;pointer-events:none;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.dragtip.hide{display:none}
 .track,.fill{position:absolute;left:13px;width:8px;border-radius:4px}
 .track{background:var(--line)}
 .fill{background:linear-gradient(var(--sun),var(--red));transition:height .6s ease}
@@ -613,6 +622,7 @@ details.more summary{cursor:pointer;font-weight:700;min-height:44px;display:flex
     <div class="fill" id="fill"></div>
     <div id="dots"></div>
     <div class="nowdot hide" id="nowdot" title="Jetzt"></div>
+    <div class="dragtip hide" id="dragTip" aria-live="polite"></div>
     <ol class="plan" id="plan"></ol>
    </div>
    <div class="split" id="split" aria-label="Aufteilung der Zeit">
@@ -816,17 +826,18 @@ const isOrga = (S, k) => !!S[k] && S[k].type === 'aprep';
 /* „Rückmeldung verlangt“: ist die Zeit vorbei, ohne dass „Bin da“/„Bin los“ bzw. „Gestartet“/„Fertig“ gedrückt wurde,
    gilt automatisch eine Verspätung – erst in 5-, dann 10-, 15-, 30-Min.-Schritten */
 const autoStep = m => m <= 30 ? Math.ceil(m / 5) * 5 : m <= 60 ? Math.ceil(m / 10) * 10 : m <= 120 ? Math.ceil(m / 15) * 15 : Math.min(240, Math.ceil(m / 30) * 30);
+const rA = s => s.reqA !== undefined ? !!s.reqA : !!s.req, rL = s => s.reqL !== undefined ? !!s.reqL : !!s.req;   // Rückmeldung bei „Bin da/Gestartet“ bzw. „Bin los/Fertig“
 const reqArr = (s, k) => s.type !== 'prep' && !DEP(s.type) && !(s.par && k);
 const reqLeave = (s, k, S) => s.stay > 0 && !DEP(s.type) && s.type !== 'prep' && k < S.length - 1 && S[k+1].type !== 'prep' && !(s.par && k);
 function autoCheck(c){
   const S = state.stations, now = Date.now(); if(!c || c.rel || c.allCancel) return null;
-  const base = baseDay(c.arr[S.length - 1]).d; if(!base) return null;
+  const base = baseDay(c.arr[S.length - 1] + 360).d; if(!base) return null;   // noch bis 6 Std. nach Planende auf heute bezogen (sonst springt der Plan schon auf den nächsten Tag)
   const ev = [];
   if(state.losReq && !state.losKnown) ev.push({kind: 'los', k: c.lead, t: c.depart + c.losLate});
   S.forEach((s, k) => {
-    if(!s.req || s.cancel) return;
-    if(reqArr(s, k) && !s.knownA) ev.push({kind: 'a', k, t: c.arr[k] - Math.max(0, c.early[k] || 0)});
-    else if(reqLeave(s, k, S) && !s.knownL) ev.push({kind: 'l', k, t: c.leave[k]});
+    if(s.cancel) return;
+    if(rA(s) && reqArr(s, k) && !s.knownA) ev.push({kind: 'a', k, t: c.arr[k] - Math.max(0, c.early[k] || 0)});
+    else if(rL(s) && reqLeave(s, k, S) && !s.knownL) ev.push({kind: 'l', k, t: c.leave[k]});
   });
   let best = null;
   ev.forEach(e => { const over = Math.floor((now - at(base, e.t)) / 60000); if(over >= 1 && over <= 360 && (!best || e.t < best.t)) best = {...e, over}; });
@@ -1331,7 +1342,7 @@ function compute(){
         const loc = prevLeave + gapE[j] + w, locA = pA || !!S[j].afterCa;
         // Ablauf: ein fester Zeitpunkt beginnt tatsächlich früher/später (eigener „Start“) oder später, weil es davor länger dauert –
         // dann rücken alle folgenden Punkte mit (anders als beim Weg, wo die feste Uhrzeit bleibt)
-        const aShift = fixed[j] !== null && useDelay && state.mode === 'a' && j > 0 && (w || loc > arr[j]);
+        const aShift = fixed[j] !== null && useDelay && state.mode === 'a' && (j > 0 ? (w || loc > arr[j]) : !!w);   // auch der erste feste Punkt: später/früher begonnen verschiebt alles danach
         if(fixed[j] !== null && !(useDelay && rel && j === n - 1) && !aShift){
           early[j] = arr[j] - loc;               // tatsächlich so viel früher da (negativ = zu spät)
           if(j > 0){ if(early[j] < 0){ slack[pj] = early[j]; early[j] = 0; } else if(pj !== k) slack[pj] = null; }
@@ -1560,28 +1571,34 @@ function delayCtl(st, first, main = first){   // first: erste Zeile der Station 
   const S = state.stations, A = am(), out = [];
   const pill = (attr, cur, lab, title) => `<label class="wd${cur ? ' on' : ''}${cur < 0 ? ' early' : ''}" title="${title}">${ICO_LATE}${lab ? `<span class="wdl">${lab}</span>` : ''}<select ${attr} aria-label="${title}">${earlyOpts(cur, '–')}</select></label>`;
   if(st.bin === 'los' && st.cancel) return '';
-  const rq = (on, v) => `<button type="button" class="wd req${on ? ' on' : ''}" data-req="${v}" aria-pressed="${!!on}" title="Rückmeldung verlangen: ohne „${A ? 'Gestartet' : 'Bin da'}“/„${A ? 'Fertig' : 'Bin los'}“ wird nach der Zeit automatisch eine Verspätung angenommen">⏳ Rückmeldung</button>`;
-  if(st.bin === 'los') return `<div class="dctl">${pill('data-los', +state.losLate || 0, 'Los', 'Später oder früher losgekommen')}${autoLos(S[lastPlan.c.lead]) ? rq(state.losReq, 'los') : ''}</div>`;
+  // Rückmeldung verlangen: eine Gruppe mit getrennten Schaltern für „Bin da“/„Gestartet“ und „Bin los“/„Fertig“
+  const rqB = (on, v, txt, what) => `<button type="button" class="${on ? 'on' : ''}" data-req="${v}" aria-pressed="${!!on}" title="${on ? 'Rückmeldung verlangt' : 'Rückmeldung verlangen'}: ohne „${what}“ wird nach der Zeit automatisch eine Verspätung angenommen">${txt}</button>`;
+  const rqG = parts => parts.length ? `<span class="reqg" role="group" aria-label="Rückmeldung verlangen"><span class="rql">⏳ Rückmeldung</span>${parts.join('')}</span>` : '';
+  const rqS = (s, k) => rqG([...(reqArr(s, k) ? [rqB(rA(s), 'a:' + k, A ? 'Gestartet' : 'Bin da', A ? 'Gestartet' : 'Bin da')] : []), ...(reqLeave(s, k, S) ? [rqB(rL(s), 'l:' + k, A ? 'Fertig' : 'Bin los', A ? 'Fertig' : 'Bin los')] : [])]);
+  if(st.bin === 'los') return `<div class="dctl">${pill('data-los', +state.losLate || 0, 'Los', 'Später oder früher losgekommen')}${autoLos(S[lastPlan.c.lead]) ? rqG([rqB(state.losReq, 'los', 'Bin los', 'Bin los')]) : ''}</div>`;
   const k = st.si;
   if(k === undefined || !(first || main) || !S[k] || S[k].type === 'prep' || (S[k].par && k) || sideOf(S)[k] >= 0) return '';
   const s = S[k];
   const cx = `<button type="button" class="wd canc${s.cancel ? ' on' : ''}" data-cancel="${k}" aria-pressed="${!!s.cancel}" title="${s.cancel ? 'Findet doch statt' : 'Fällt aus'}">${s.cancel ? '↺ findet statt' : '✕ entfällt'}</button>`;
   if(s.cancel) return main ? `<div class="dctl">${cx}</div>` : '';
-  if(!first) return `<div class="dctl">${reqArr(s, k) || reqLeave(s, k, S) ? rq(s.req, k) : ''}${s.type !== 'go' ? cx : ''}</div>`;   // Zeile mit dem Namen (unter „Ankommen“): Rückmeldung + entfällt
+  if(!first) return `<div class="dctl">${rqS(s, k)}${s.type !== 'go' ? cx : ''}</div>`;   // Zeile mit dem Namen (unter „Ankommen“): Rückmeldung + entfällt
   let L0 = 0; while(L0 < S.length && S[L0].type === 'prep') L0++;
   const prevDep = k && DEP(S[k-1].type);
   if(k > 0 || (k === L0 && autoLos(s))) out.push(pill(`data-gd="${k}"`, +s.wdelay || 0, A ? 'Start' : prevDep || s.type === 'arrival' ? 'Ankunft' : 'an', A ? 'Später oder früher begonnen' : 'Später oder früher angekommen'));
   if(DEP(s.type) && s.fixed) out.push(`<label class="wd${+s.delay ? ' on' : ''}" title="${depWord(s.type)}: Verspätung">${ICO_LATE}<span class="wdl">${depWord(s.type)}</span><select data-dd="${k}" aria-label="${depWord(s.type)}: Verspätung">${lateOpts(+s.delay || 0, 'pünktlich')}</select></label>`);
   else if(LVOK(s, k, S)) out.push(pill(`data-ld="${k}"`, +s.delay || 0, A ? 'fertig' : 'Los', A ? 'Später oder früher fertig' : 'Später oder früher wieder los'));
-  if(main && (reqArr(s, k) || reqLeave(s, k, S))) out.push(rq(s.req, k));
+  if(main) out.push(rqS(s, k));
   if(s.type !== 'go' && main) out.push(cx);
   return out.length ? `<div class="dctl">${out.join('')}</div>` : '';
 }
 $('plan').addEventListener('click', e => {   // Rückmeldung verlangen an/aus
   const b = e.target.closest('button[data-req]'); if(!b) return;
-  const v = b.dataset.req, s = v === 'los' ? null : state.stations[+v];
-  const on = s ? (s.req = !s.req) : (state.losReq = !state.losReq);
-  update(); toast(on ? `Rückmeldung verlangt – ohne „${am() ? 'Gestartet/Fertig' : 'Bin da/Bin los'}“ wird nach der Zeit automatisch eine Verspätung angenommen.` : 'Keine Rückmeldung mehr verlangt.');
+  const v = b.dataset.req, [w, ks] = v === 'los' ? ['los', ''] : v.split(':'), s = w === 'los' ? null : state.stations[+ks]; if(w !== 'los' && !s) return;
+  let on;
+  if(!s) on = state.losReq = !state.losReq;
+  else { const a0 = rA(s), l0 = rL(s); delete s.req; s.reqA = a0; s.reqL = l0; if(w === 'a') on = s.reqA = !a0; else on = s.reqL = !l0; }
+  const A = am(), what = w === 'a' ? (A ? '„Gestartet“' : '„Bin da“') : (A ? '„Fertig“' : '„Bin los“');
+  update(); toast(on ? `Rückmeldung bei ${what} verlangt – sonst wird nach der Zeit automatisch eine Verspätung angenommen.` : `Keine Rückmeldung bei ${what} mehr verlangt.`);
 });
 $('plan').addEventListener('click', e => {   // entfällt / findet doch statt
   const b = e.target.closest('button[data-cancel]'); if(!b) return;
@@ -2247,7 +2264,7 @@ function splitNow(){
 /* Countdown und Fortschrittsbalken – läuft jede halbe Minute */
 function tick(){
   const now = Date.now();
-  if((state.losReq || state.stations.some(x => x.req)) && now - autoT > 30000){ autoT = now; render(); return; }   // Rückmeldung verlangt: alle 30 s neu rechnen
+  if((state.losReq || state.stations.some(x => rA(x) || rL(x))) && now - autoT > 30000){ autoT = now; render(); return; }   // Rückmeldung verlangt: alle 30 s neu rechnen
   miniSync();
   splitNow();
   if(steps.length && !am() && prepHidden !== (prepOver() && !prepPeek)){ render(); return; }   // Vorbereitung gerade vorbei
@@ -2264,7 +2281,7 @@ function tick(){
     $('readyBox').classList.toggle('hide', !rs);
     $('cdReady').textContent = $('cdDep').textContent = `vor ${lastName}`;
     items.forEach(li => { li.classList.remove('done', 'next'); li.querySelector('.cd').textContent = ''; });
-    const ys = items.map(li => { const t = li.querySelector('time'); return li.offsetTop + t.offsetTop + t.offsetHeight / 2; });
+    const fr = $('flow').getBoundingClientRect().top, ys = items.map(li => { const d = li.querySelector('.pdot') || li.querySelector('time'), r = d.getBoundingClientRect(); return r.top - fr + r.height / 2; });   // Mitte des Punkts in der Zeitleiste
     $('track').style.top = $('fill').style.top = ys[0] + 'px';
     $('track').style.height = (ys[ys.length-1] - ys[0]) + 'px'; $('fill').style.height = '0';
     $('nowdot').classList.add('hide');
@@ -2293,25 +2310,121 @@ function tick(){
       : ms > 30000 ? `in ${rel(ms)}` : ms > -60000 ? 'jetzt' : `vor ${rel(ms)}`;
   });
 
-  const ys = items.map(li => { const t = li.querySelector('time'); return li.offsetTop + t.offsetTop + t.offsetHeight / 2; });
+  const fr = $('flow').getBoundingClientRect().top, ys = items.map(li => { const d = li.querySelector('.pdot') || li.querySelector('time'), r = d.getBoundingClientRect(); return r.top - fr + r.height / 2; });   // Mitte des Punkts in der Zeitleiste
   const top = ys[0], bottom = ys[ys.length-1];
   $('track').style.top = $('fill').style.top = top + 'px';
   $('track').style.height = (bottom - top) + 'px';
   let y = top;
   if(wi >= 0) y = ys[wi];
   else if(now >= steps[steps.length-1].at) y = bottom;
-  else for(let i = 0; i < steps.length - 1; i++){
+  else for(let i = 0; i < steps.length - 1; i++){   // während eines Aufenthalts auf der Zeile, danach gleichmäßig bis zur nächsten
     const a = +(steps[i].at2 || steps[i].at), b = +steps[i+1].at;
     if(now >= +steps[i].at && now < a){ y = ys[i]; break; }
     if(now >= a && now < b){ y = ys[i] + (ys[i+1] - ys[i]) * ((now - a) / Math.max(1, b - a)); break; }
   }
   $('fill').style.height = (y - top) + 'px';
   items.forEach((li, i) => li.querySelector('.pdot').classList.toggle('done', !(wi >= 0 && i > wi) && now >= steps[i].at));
-  const running = wi >= 0 || (now >= steps[0].at && now < steps[steps.length-1].at);
+  const running = wi >= 0 || (now >= steps[0].at && now < steps[steps.length-1].at) || (document.body.classList.contains('binon') && Math.abs(now - steps[0].at) < 6 * 3600000);
   $('nowdot').classList.toggle('hide', !running);
   $('nowdot').style.top = y + 'px';
 }
 setInterval(tick, 30000);
+/* Verspätungen einstellen: den roten Punkt an die Stelle ziehen, an der man gerade ist.
+   Die Stelle legt den Stand absolut fest: alles ab dieser Stelle wird neu berechnet (frühere Einträge danach fallen weg),
+   davor bleibt, wie es ist. Während des Ziehens zeigt der Plan schon das Ergebnis. */
+const DRAG_KEYS = ['losLate', 'losKnown'], DRAG_SK = ['wdelay', 'delay', 'knownA', 'knownL'];
+const dragSnap = () => ({g: DRAG_KEYS.map(k => state[k]), s: state.stations.map(x => DRAG_SK.map(k => x[k]))});
+const dragRestore = o => { DRAG_KEYS.forEach((k, i) => { state[k] = o.g[i]; }); state.stations.forEach((x, i) => DRAG_SK.forEach((k, j) => { x[k] = o.s[i][j]; })); };
+function dragClear(key, L0){   // alles ab Ereignis „key“ zurücksetzen; davor liegende verlangte Rückmeldungen gelten als erledigt
+  const S = state.stations;
+  if(2 * L0 >= key){ state.losLate = 0; state.losKnown = false; } else if(state.losReq) state.losKnown = true;
+  S.forEach((x, j) => {
+    if(2 * j + 1 >= key){ x.wdelay = 0; x.knownA = false; } else if(rA(x)) x.knownA = true;
+    if(2 * j + 2 >= key){ x.delay = 0; x.knownL = false; } else if(rL(x)) x.knownL = true;
+  });
+}
+const dragYs = () => { const fr = $('flow').getBoundingClientRect().top; return [...document.querySelectorAll('#plan li')].map(li => { const d = li.querySelector('.pdot') || li.querySelector('time'), r = d.getBoundingClientRect(); return r.top - fr + r.height / 2; }); };
+$('nowdot').addEventListener('pointerdown', e => {
+  if(!binMode || relMode || !steps.length || !lastPlan) return;
+  e.preventDefault();
+  const dot = $('nowdot'), tip = $('dragTip'), flow = $('flow'); dot.setPointerCapture(e.pointerId); dot.classList.add('dragging');
+  const snap0 = dragSnap(), ys = dragYs(), n0 = steps.length, L0 = lastPlan.c.lead;
+  // Zeilen über einen festen Schlüssel wiederfinden – nach dem Neuberechnen können Zeilen dazukommen oder wegfallen (z. B. „Ankommen“)
+  const keyOf = x => x.bin === 'los' || x.go ? 'los' : x.ready ? 'ready' : x.si === undefined ? '' : x.merge ? '' : `${x.si}:${x.bin === 'arr' && !x.canLeave && !x.at2 && steps.some(z => z !== x && z.si === x.si && !z.merge && z.bin !== 'los' && !z.go) ? 'a' : 'm'}`;
+  const AM = am(), meta = steps.map(x => ({si: x.si, key: keyOf(x), los: !AM && (x.bin === 'los' || !!x.go), merge: !!x.merge, cancel: !!x.cancel, stay: !!x.at2}));
+  const real = j => { while(j < n0 && (meta[j].merge || meta[j].cancel || (meta[j].si === undefined && !meta[j].los))) j++; return j < n0 ? j : -1; };
+  let last = '', info = null, yNow = 0, timer = 0;
+  const find = key => { let x = steps.find(z => keyOf(z) === key); if(!x && /:a$/.test(key)) x = steps.find(z => keyOf(z) === key.replace(/a$/, 'm')); return x; };
+  const T = (i, end) => { const x = find(meta[i].key) || steps[i]; return +(end ? (x.at2 || x.at) : x.at); };   // Zeit der Zeile i nach dem Neuberechnen
+  const lateOf = i => { const x = (meta[i].si !== undefined && !meta[i].los && find(meta[i].si + ':a')) || find(meta[i].key); return x ? (x.tooLate || (x.late ? `${x.late > 0 ? '+' : '−'}${Math.abs(x.late)} Min.` : 'pünktlich')) : ''; };
+  const run = () => {
+    timer = 0;
+    const y = Math.max(ys[0], Math.min(ys[ys.length - 1], yNow)), now = Date.now();
+    let i = ys.findIndex((v, j) => Math.abs(y - v) <= 14 && !meta[j].cancel && !meta[j].merge);
+    let frac = 0;
+    if(i < 0){ i = 0; while(i < ys.length - 2 && y > ys[i+1]) i++; frac = (y - ys[i]) / Math.max(1, ys[i+1] - ys[i]); }
+    const sig = `${i}|${Math.round(frac * 40)}|${Math.round(now / 30000)}`; if(sig === last) return; last = sig;
+    dragRestore(snap0);
+    const rerender = () => { render(); return true; };
+    const m = meta[i]; let txt = '';
+    const arrive = (k, at) => { dragClear(2 * k + 1, L0); if(!rerender()) return false; const t = at(); state.stations[k].wdelay = Math.max(-240, Math.min(240, Math.round((now - t) / 60000))); return true; };
+    if(!frac){   // auf einer Zeile: „Ich komme gerade an“ bzw. „beginnt gerade“
+      if(m.los){ dragClear(2 * L0, L0); rerender(); state.losLate = Math.max(-240, Math.min(240, Math.round((now - T(i)) / 60000))); txt = 'Los'; }
+      else if(m.si !== undefined){
+        const k = m.si, S = state.stations, firstRow = meta.findIndex(x => x.si === k && !x.merge && !x.los);
+        if(firstRow === i){ arrive(k, () => T(i)); txt = label(S[k]); }
+        else { dragClear(2 * k + 2, L0); rerender(); txt = label(S[k]); }   // Hauptzeile nach „Ankommen“: man ist schon da
+      }
+    } else {   // dazwischen: unterwegs zum nächsten Punkt bzw. davor
+      const j = real(i + 1);
+      if(j >= 0){
+        const mj = meta[j];
+        const tpos = () => { const a = T(i, true), b = T(j); return a + (b - a) * frac; };   // vom Ende der Zeile bis zur nächsten (wie der Punkt läuft)
+        if(mj.si !== undefined && mj.si === meta[i].si && !meta[i].los && !mj.los){ dragClear(2 * mj.si + 2, L0); rerender(); txt = label(state.stations[mj.si]); }   // „Ankommen“ → Beginn: man ist schon da
+        else {
+          const S = state.stations, cl = v => Math.max(-240, Math.min(240, Math.round(v / 60000)));
+          const name = mj.los ? 'Los' : (am() ? 'vor ' : 'unterwegs zu ') + label(S[mj.si]);
+          // unterwegs (Abfahrt schon vorbei): nur die Ankunft bzw. der Beginn des nächsten Punkts verschiebt sich – so, dass man jetzt genau hier ist
+          const nk = mj.los ? 2 * L0 : 2 * mj.si + 1;
+          dragClear(nk, L0); rerender();
+          const a = T(i, true), b = T(j);
+          if(now > a + 30000 && frac > 0.03){
+            const bn = a + (now - a) / frac;
+            if(mj.los) state.losLate = cl(bn - b); else S[mj.si].wdelay = cl(bn - b);
+          } else if(meta[i].los || meta[i].si === undefined){   // vor der Abfahrt: „Los“ verschiebt sich
+            dragClear(2 * L0, L0); rerender(); state.losLate = cl(now - tpos());
+          } else {   // eigentlich noch bei der Zeile davor: deren Ende verschiebt sich (nie früher als ihr Beginn)
+            const k = meta[i].si; dragClear(2 * k + 2, L0); rerender(); S[k].delay = Math.max(Math.round((T(i) - T(i, true)) / 60000), cl(now - tpos()));
+          }
+          txt = name;
+        }
+      }
+    }
+    render();
+    const tRow = frac ? real(i + 1) : i;
+    info = {txt, late: tRow >= 0 ? lateOf(tRow) : ''};
+    tip.textContent = `${info.txt}${info.late ? ' · ' + info.late : ''}`;
+    dot.classList.remove('hide'); dot.style.top = tip.style.top = y + 'px';   // render() setzt den Punkt nach der Uhr – beim Ziehen bleibt er unter dem Finger
+  };
+  const show = ev => {
+    yNow = ev.clientY - flow.getBoundingClientRect().top;
+    const y = Math.max(ys[0], Math.min(ys[ys.length - 1], yNow));
+    dot.style.top = y + 'px'; tip.style.top = y + 'px'; tip.classList.remove('hide');
+    if(!timer) timer = setTimeout(run, 60);
+  };
+  show(e);
+  const mv = ev => show(ev);
+  const end = cancel => () => {
+    dot.removeEventListener('pointermove', mv); dot.removeEventListener('pointerup', upH); dot.removeEventListener('pointercancel', cnH);
+    clearTimeout(timer); if(!cancel) run();
+    dot.classList.remove('dragging'); tip.classList.add('hide');
+    if(cancel){ dragRestore(snap0); update(); return; }
+    update();
+    toast(`Stand übernommen${info && info.late ? ': ' + info.txt + ' ' + info.late : ''}.`, 'Rückgängig', () => { dragRestore(snap0); update(); });
+  };
+  const upH = end(false), cnH = end(true);
+  dot.addEventListener('pointermove', mv); dot.addEventListener('pointerup', upH); dot.addEventListener('pointercancel', cnH);
+});
 document.addEventListener('visibilitychange', () => { if(!document.hidden) render(); });
 const ro = new ResizeObserver(() => tick()); ro.observe($('flow'));
 
@@ -2772,7 +2885,7 @@ const LIVE_HOST = 'https://ntfy.sh/';
 const liveTopic = id => 'zeitplaner-' + id;
 const liveOwned = () => { try { return JSON.parse(localStorage.getItem('tpLiveOwn') || '[]'); } catch(e){ return []; } };
 const isLiveOwner = () => !!state.liveId && liveOwned().includes(state.liveId);
-const livePayload = () => JSON.stringify({v: 1, n: state.stations.length, l: +state.losLate || 0, d: state.stations.map(s => +s.delay || 0), w: state.stations.map(s => +s.wdelay || 0), x: state.stations.map(s => s.cancel ? 1 : 0), r: state.stations.map(s => (s.req ? 1 : 0) + (s.knownA ? 2 : 0) + (s.knownL ? 4 : 0)), lq: (state.losReq ? 1 : 0) + (state.losKnown ? 2 : 0)});
+const livePayload = () => JSON.stringify({v: 1, n: state.stations.length, l: +state.losLate || 0, d: state.stations.map(s => +s.delay || 0), w: state.stations.map(s => +s.wdelay || 0), x: state.stations.map(s => s.cancel ? 1 : 0), r: state.stations.map(s => (rA(s) ? 1 : 0) + (s.knownA ? 2 : 0) + (s.knownL ? 4 : 0) + (rL(s) ? 8 : 0)), lq: (state.losReq ? 1 : 0) + (state.losKnown ? 2 : 0)});
 let liveSent = '', liveTimer = 0, liveES = null, liveAt = 0, liveErr = false, liveApplying = false, liveGot = false;
 function livePublish(force){
   if(!isLiveOwner() || liveApplying) return;
@@ -2789,7 +2902,7 @@ function liveApply(txt){
   if(!o || o.v !== 1 || o.n !== state.stations.length || !Array.isArray(o.d) || !Array.isArray(o.w)) return;
   liveApplying = true;
   state.losLate = +o.l || 0;
-  state.stations.forEach((s, i) => { s.delay = +o.d[i] || 0; s.wdelay = +o.w[i] || 0; if(Array.isArray(o.x)) s.cancel = !!o.x[i]; if(Array.isArray(o.r)){ const r = +o.r[i] || 0; s.req = !!(r & 1); s.knownA = !!(r & 2); s.knownL = !!(r & 4); } });
+  state.stations.forEach((s, i) => { s.delay = +o.d[i] || 0; s.wdelay = +o.w[i] || 0; if(Array.isArray(o.x)) s.cancel = !!o.x[i]; if(Array.isArray(o.r)){ const r = +o.r[i] || 0; delete s.req; s.reqA = !!(r & 1); s.reqL = !!(r & 8); s.knownA = !!(r & 2); s.knownL = !!(r & 4); } });
   if(o.lq !== undefined){ state.losReq = !!(o.lq & 1); state.losKnown = !!(o.lq & 2); }
   liveAt = Date.now(); liveGot = true;
   try { render(); if($('sheet').open) renderStations(); } finally { liveApplying = false; }
@@ -2929,7 +3042,7 @@ function toast(msg, act, fn){
 /* Unterwegs-Modus: „Bin da“ / „Bin los“ trägt die Abweichung zur geplanten Zeit als Verspätung ein */
 let binMode = false;
 function syncBin(){
-  const b = $('binBtn'); b.setAttribute('aria-pressed', binMode);
+  const b = $('binBtn'); b.setAttribute('aria-pressed', binMode); document.body.classList.toggle('binon', binMode);
   b.title = am() ? (binMode ? '„Gestartet“/„Fertig“ ausblenden' : 'Läuft: „Gestartet“ und „Fertig“ antippen') : binMode ? '„Bin da“ und Verspätungen ausblenden' : 'Unterwegs: „Bin da“ und Verspätungen'; b.setAttribute('aria-label', b.title);
 }
 $('binBtn').addEventListener('click', () => {
@@ -3112,8 +3225,9 @@ $('prepBtn').addEventListener('click', () => {
 });
 
 /* Version und Änderungen – bei jeder neuen Version hier UND in sw.js (CACHE) anpassen */
-const APP_VERSION = '8.15';   // größere Änderung: erste Zahl +1 (z. B. 3.9 → 4.0), kleine Änderung: zweite Zahl +1 (3.9 → 3.10)
+const APP_VERSION = '8.16';   // größere Änderung: erste Zahl +1 (z. B. 3.9 → 4.0), kleine Änderung: zweite Zahl +1 (3.9 → 3.10)
 const CHANGES = [
+  ['8.16', '04.12.2026', ['„⏳ Rückmeldung“ getrennt für „Bin da“ und „Bin los“ (im Ablauf „Gestartet“ und „Fertig“)', 'Neu: roten Punkt im Zeitstrahl dorthin ziehen, wo man gerade ist – die Verspätung wird daraus berechnet; es ändert sich nur der aktuelle und alle folgenden Punkte, das Ergebnis ist schon beim Ziehen zu sehen', 'Ablauf: später/früher begonnen beim ersten festen Punkt verschiebt jetzt auch alles danach', 'Fehlt eine Rückmeldung kurz nach Planende, springt der Plan nicht mehr auf den nächsten Tag']],
   ['8.15', '03.12.2026', ['„⏳ Rückmeldung“ gibt es jetzt auch bei Stationen mit „Ankommen“-Zeile (neben „✕ entfällt“)']],
   ['8.14', '03.12.2026', ['Neu: „⏳ Rückmeldung“ – ohne „Bin da“/„Bin los“ bzw. „Gestartet“/„Fertig“ steht nach der Zeit „noch nicht da/los/gestartet/fertig“, und es wird automatisch eine Verspätung angenommen (erst in 5-, dann 10-, 15-, 30-Min.-Schritten); der Fortschritt bleibt dort stehen', '„✕ entfällt“ steht bei Stationen mit „Ankommen“-Zeile jetzt bei der Station selbst']],
   ['8.13', '02.12.2026', ['Neu: „✕ entfällt“ bei den Verspätungs-Knöpfen – der Punkt bzw. die Station wird durchgestrichen, alle Uhrzeiten bleiben; entfallen alle festen Zeitpunkte, entfällt alles (auch in Notiz, Teilen, Live und Aushang)', 'Entfällt eine Station, nennt der Wegtext das nächste Ziel (Wegzeiten zusammengezählt)', 'Kleine Kopfzeile beim Runterscrollen: Zeitplan, Tag und Los- bzw. Start-Zeit bleiben oben stehen']],
