@@ -101,6 +101,8 @@ h1{font:800 clamp(28px,4.6vw,44px)/1.05 "Red Hat Display",sans-serif;margin:0;te
 /* zu schmal für eine Zeile: Knöpfe untereinander im selben Rahmen */
 #plan li > div{container-type:inline-size}
 @container (max-width:260px){.bgrp button{padding:0 8px;font-size:13px;gap:3px}.bgrp svg{display:none}}
+.bgrp.b3{flex-wrap:wrap}
+@container (max-width:300px){.bgrp.b3{flex-direction:column;border-radius:16px}.bgrp.b3 button+button{border-left:0;border-top:1.5px solid var(--line)}}
 @container (max-width:176px){.bgrp{flex-direction:column;border-radius:16px}.bgrp button+button{border-left:0;border-top:1.5px solid var(--line)}}
 /* Symbolauswahl */
 .icopick{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:8px 0 4px}
@@ -136,7 +138,7 @@ h2{font:600 22px/1.2 "Red Hat Display",sans-serif;margin:0}
 .lateb.waitb{background:var(--red);color:#fff}
 .reqg{display:inline-flex;align-items:center;gap:3px;min-height:36px;padding:3px 3px 3px 11px;border:1.5px solid var(--line);border-radius:999px;font:700 14px "Red Hat Text",sans-serif;color:var(--muted)}
 .reqg .rql{margin-right:4px;white-space:nowrap}
-.reqg{max-width:100%;flex-wrap:wrap}
+.reqg{max-width:100%;flex-wrap:wrap;border-radius:18px;row-gap:4px}
 .reqg button{white-space:nowrap;min-height:28px;padding:2px 12px;border:1.5px solid var(--line);border-radius:999px;background:none;color:var(--ink);font:700 14px "Red Hat Text",sans-serif;cursor:pointer}
 .reqg button.on{background:var(--ink);border-color:var(--ink);color:var(--bg)}
 .reqg button.on::before{content:"✓ "}
@@ -518,13 +520,16 @@ details.more summary{cursor:pointer;font-weight:700;min-height:44px;display:flex
 .load .row{flex-wrap:nowrap}
 /* Vorlagen */
 .tpls{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.roinfo{margin:0 0 14px;padding:12px 14px;border-radius:12px;background:var(--soft);border:1.5px solid var(--line)}
+.roinfo p{margin:0 0 8px;line-height:1.4}
+.ro-off{opacity:.45;filter:grayscale(1)}
 .tpl{display:inline-flex;align-items:stretch;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);overflow:hidden;max-width:100%}
 .tpl button{border:0;background:none;cursor:pointer;min-height:40px}
 .tpl .use{padding:0 12px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:16em}
 .tpl .use:hover{background:var(--soft)}
-.tpl .over{display:grid;place-items:center;width:38px;color:var(--muted);border-left:1.5px solid var(--line)}
-.tpl .over svg{width:17px;height:17px}
-.tpl .over:hover{color:var(--ink);background:var(--soft)}
+.tpl .over,.tpl .shr{display:grid;place-items:center;width:38px;color:var(--muted);border-left:1.5px solid var(--line)}
+.tpl .over svg,.tpl .shr svg{width:17px;height:17px}
+.tpl .over:hover,.tpl .shr:hover{color:var(--ink);background:var(--soft)}
 .tpl .del{width:36px;color:var(--muted);border-left:1.5px solid var(--line)}
 .tpl .del:hover{color:var(--red);background:var(--soft)}
 .tplsave{flex-wrap:nowrap}.tplsave .field{flex:1}
@@ -706,6 +711,11 @@ details.more summary{cursor:pointer;font-weight:700;min-height:44px;display:flex
   <div class="undo hide" id="undoBar"><span id="undoText">Neuer Zeitplan angelegt.</span><button type="button" class="btn ghost" id="undoBtn">Rückgängig</button></div>
  </div>
  <div class="sheetbody">
+  <div class="roinfo" id="roInfo" hidden>
+   <p><b>Live verfolgt – nur ansehen.</b> Diesen Plan stellt eine andere Person ein; Einstellungen und Verspätungen kannst du hier nicht ändern.</p>
+   <p>Möchtest du selbst etwas ändern, kopiere den Plan. Die Kopie gehört dann dir – die Live-Verfolgung endet.</p>
+   <button type="button" class="btn dark" id="roCopy">Plan kopieren</button>
+  </div>
   <button type="button" class="btn ghost clipbtn" id="clipBtn">📋 Plan aus Zwischenablage öffnen</button>
   <fieldset class="sec">
    <legend>Was planst du?</legend>
@@ -718,11 +728,11 @@ details.more summary{cursor:pointer;font-weight:700;min-height:44px;display:flex
   </fieldset>
 
   <details class="sec tpldet" id="tplDet">
-   <summary class="lt">Vorlagen <span class="opt" id="tplCount"></span></summary>
+   <summary class="lt">Gespeichert <span class="opt" id="tplCount"></span></summary>
    <div class="tpls" id="tplList"></div>
-   <p class="hint" id="tplEmpty">Noch keine Vorlagen. Speichere den aktuellen Plan für Wege, die öfter vorkommen – z. B. „Schule“ oder „Training“.</p>
+   <p class="hint" id="tplEmpty">Noch nichts gespeichert. Speichere den aktuellen Plan für Wege, die öfter vorkommen – z. B. „Schule“ oder „Training“.</p>
    <div class="row tplsave">
-    <input type="text" class="field" id="tplName" placeholder="Name der Vorlage" maxlength="40" autocomplete="off" aria-label="Name der Vorlage">
+    <input type="text" class="field" id="tplName" placeholder="Name" maxlength="40" autocomplete="off" aria-label="Name zum Speichern">
     <button type="button" class="btn dark" id="tplSave">Speichern</button>
    </div>
    <p class="hint hide" id="tplMsg" aria-live="polite"></p>
@@ -770,7 +780,7 @@ details.more summary{cursor:pointer;font-weight:700;min-height:44px;display:flex
    <button type="button" class="addst" id="addSt">+ Station hinzufügen</button>
    <p class="hint hide" id="stHintA">Mindestens ein Punkt braucht eine feste Uhrzeit, z. B. „Gäste kommen“ um 18:00 – alles andere rechnet die App davon aus. Mit „Schließt an“ (unter „Weitere Optionen“) legst du fest, ob ein Punkt direkt nach einem anderen beginnt oder passend vor einem anderen endet – z. B. „Teiglinge reinholen“ 3 Std. vor dem Essen. Orga endet standardmäßig vor dem Punkt danach, alles andere beginnt nach dem Punkt davor. Ist Zeit frei, steht sie zwischen den Punkten; das + daneben füllt die Lücke. „Orga“ ist alles, was man selbst davor und danach erledigt – das Klemmbrett oben blendet es aus. Punkte lassen sich am Griff ⠿ rechts verschieben.</p>
    <p class="hint">Verspätungen und „früher dran“ trägst du auf der Startseite ein: oben auf die Ortsmarke („Bin da“) tippen – oder zweimal schnell auf den Bildschirm.</p>
-   <p class="hint" id="stHint">Mindestens eine Station braucht eine feste Uhrzeit – alles andere rechnet die App davon aus. „Zeit bis hierhin“ ist die Wegzeit (zu Fuß, mit Rad, Auto, Bus …) bzw. der Abstand zur Station davor (bei der ersten Station ab „Los“). Für den Heimweg als letzte Station „Rückweg“ wählen. Bei „Haltestelle“ ist die feste Uhrzeit die Abfahrt von Bus oder Bahn.</p>
+   <p class="hint" id="stHint">Mindestens eine Station braucht eine feste Uhrzeit – alles andere rechnet die App davon aus. „Zeit bis hierhin“ ist die Wegzeit (zu Fuß, mit Rad, Auto, Bus …) bzw. der Abstand zur Station davor (bei der ersten Station ab „Los“). Für den Heimweg als letzte Station „Rückweg“ wählen. Bei „Haltestelle“ ist die feste Uhrzeit die Abfahrt von Bus oder Bahn, bei „Abfahrt“ die Abfahrt von Reisebus, Fähre oder Fahrgemeinschaft.</p>
   </div>
 
 
@@ -815,8 +825,8 @@ const APP_URL = LINK_URL
   : '');
 
 /* Stationstypen (Reihenfolge = Nummer im Link) */
-const TYPES = ['dest','arrive','start','stop','custom','back','termin','pickup','transit','pause','dropoff','meet','flight','arrival','prep','go','task','mark','way','end','aprep'];   // Nummern im Link – nie umsortieren
-const MENU = ['prep','go','stop','termin','start','meet','pickup','dropoff','transit','flight','arrival','pause','back','custom'];   // Reihenfolge im Auswahlmenü (Ziel/Ankommen gibt es nicht mehr → Termin)
+const TYPES = ['dest','arrive','start','stop','custom','back','termin','pickup','transit','pause','dropoff','meet','flight','arrival','prep','go','task','mark','way','end','aprep','depart'];   // Nummern im Link – nie umsortieren
+const MENU = ['prep','go','stop','termin','start','meet','pickup','dropoff','transit','depart','flight','arrival','pause','back','custom'];   // Reihenfolge im Auswahlmenü (Ziel/Ankommen gibt es nicht mehr → Termin)
 /* Ablauf (Feier, Veranstaltung, Tagesablauf): Punkte mit Dauer statt Stationen mit Weg */
 const AMENU = ['aprep','task','mark','pause','way','end'];
 const AT = t => t === 'task' || t === 'mark' || t === 'way' || t === 'end' || t === 'aprep';   // Punktart des Ablaufs
@@ -827,7 +837,11 @@ const isOrga = (S, k) => !!S[k] && S[k].type === 'aprep';
    gilt automatisch eine Verspätung – erst in 5-, dann 10-, 15-, 30-Min.-Schritten */
 const autoStep = m => m <= 30 ? Math.ceil(m / 5) * 5 : m <= 60 ? Math.ceil(m / 10) * 10 : m <= 120 ? Math.ceil(m / 15) * 15 : Math.min(240, Math.ceil(m / 30) * 30);
 const rA = s => s.reqA !== undefined ? !!s.reqA : !!s.req, rL = s => s.reqL !== undefined ? !!s.reqL : !!s.req;   // Rückmeldung bei „Bin da/Gestartet“ bzw. „Bin los/Fertig“
-const reqArr = (s, k) => s.type !== 'prep' && !DEP(s.type) && !(s.par && k);
+const reqArr = (s, k) => s.type !== 'prep' && !(s.par && k);
+const rD = s => !!s.reqD, rR = s => !!s.reqR;   // Rückmeldung bei „Abgefahren“ bzw. „Angekommen“ (Haltestelle/Abfahrt)
+const reqDep = s => DEP(s.type) && !!s.fixed;   // Haltestelle, Abfahrt, Abflug
+const depDone = t => t === 'flight' ? 'Abgeflogen' : 'Abgefahren';
+const rideCa = s => !!s && TRS(s.type) && !!s.arr2Ca && !!s.fixed && (toMin(s.arr2) !== null || (s.type === 'depart' && +s.rdur > 0));   // Ankunft nach der Fahrt nur ungefähr
 const reqLeave = (s, k, S) => s.stay > 0 && !DEP(s.type) && s.type !== 'prep' && k < S.length - 1 && S[k+1].type !== 'prep' && !(s.par && k);
 function autoCheck(c){
   const S = state.stations, now = Date.now(); if(!c || c.rel || c.allCancel) return null;
@@ -837,7 +851,9 @@ function autoCheck(c){
   S.forEach((s, k) => {
     if(s.cancel) return;
     if(rA(s) && reqArr(s, k) && !s.knownA) ev.push({kind: 'a', k, t: c.arr[k] - Math.max(0, c.early[k] || 0)});
-    else if(rL(s) && reqLeave(s, k, S) && !s.knownL) ev.push({kind: 'l', k, t: c.leave[k]});
+    if(rL(s) && reqLeave(s, k, S) && !s.knownL) ev.push({kind: 'l', k, t: c.leave[k]});
+    if(rD(s) && reqDep(s) && !s.knownD) ev.push({kind: 'd', k, t: c.arr[k] + (c.delay[k] || 0)});
+    if(rR(s) && reqDep(s) && c.rideT[k] > 0 && k + 1 < S.length && !s.knownR) ev.push({kind: 'r', k, t: c.arr[k] + (c.adel[k] || 0) + c.rideT[k]});
   });
   let best = null;
   ev.forEach(e => { const over = Math.floor((now - at(base, e.t)) / 60000); if(over >= 1 && over <= 360 && (!best || e.t < best.t)) best = {...e, over}; });
@@ -885,25 +901,30 @@ function sideStart(c, S, side, k, plan, depth = 0){
 const hasOrga = () => am() && state.stations.some((s, k) => isOrga(state.stations, k));
 let orgaDone = 0, orgaNext = 0;   // erledigte (automatisch ausgeblendete) Orga-Punkte · Ende des nächsten
 // Kategorien mit fester Abfahrt (Bus/Bahn, Flugzeug): die Uhrzeit ist die Abfahrt, danach geht es sofort weiter
-const EXACTOK = t => !['transit','flight','prep','back','go'].includes(t);   // Aufenthalt mit „Ende fest“ möglich
+const EXACTOK = t => !['transit','depart','flight','prep','back','go'].includes(t);   // Aufenthalt mit „Ende fest“ möglich
 const LVOK = (s, k, S) => !!s && !DEP(s.type) && s.type !== 'prep' && s.type !== 'go' && s.type !== 'back' && s.stay > 0 && k < S.length - 1 && S[k+1].type !== 'prep';   // nach dem Aufenthalt später/früher los
-const DEP = t => t === 'transit' || t === 'flight';
+const TRS = t => t === 'transit' || t === 'depart';   // Haltestelle oder allgemeine Abfahrt (Reisebus, Fähre, Fahrgemeinschaft …)
+const DEP = t => TRS(t) || t === 'flight';
 const depWord = t => t === 'flight' ? 'Abflug' : 'Abfahrt';
-const TLABEL = {go:'Los', prep:'Vorbereitung', dest:'Termin', arrive:'Termin', termin:'Termin', start:'Beginn', stop:'Zwischenstopp', pickup:'Abholen', dropoff:'Bringen', meet:'Treffen', transit:'Haltestelle', flight:'Abflug', arrival:'Ankunft', pause:'Pause', custom:'Individuell', back:'Rückweg', aprep:'Orga', task:'Programmpunkt', mark:'Fester Zeitpunkt', way:'Weg', end:'Ende'};
-const TICON = {go:'➡️', prep:'⏰', dest:'🏁', arrive:'🏁', termin:'🏁', start:'▶️', stop:'📌', pickup:'🙋', dropoff:'👋', meet:'🤝', transit:'🚏', flight:'✈️', arrival:'🛬', pause:'☕', custom:'🔹', back:'🏠', aprep:'✅', task:'🔹', mark:'📅', way:'🚗', end:'🏁'};
-const TDOT = {go:'go', termin:'flag', start:'play', back:'home', pickup:'person', dropoff:'drop', meet:'meet', transit:'bus', flight:'plane', arrival:'land', pause:'cup', aprep:'check', mark:'cal', way:'car', end:'flag'};   // Symbol im Kreis des Fortschrittsbalkens
+const TLABEL = {go:'Los', prep:'Vorbereitung', dest:'Termin', arrive:'Termin', termin:'Termin', start:'Beginn', stop:'Zwischenstopp', pickup:'Abholen', dropoff:'Bringen', meet:'Treffen', transit:'Haltestelle', depart:'Abfahrt', flight:'Abflug', arrival:'Ankunft', pause:'Pause', custom:'Individuell', back:'Rückweg', aprep:'Orga', task:'Programmpunkt', mark:'Fester Zeitpunkt', way:'Weg', end:'Ende'};
+const TICON = {go:'➡️', prep:'⏰', dest:'🏁', arrive:'🏁', termin:'🏁', start:'▶️', stop:'📌', pickup:'🙋', dropoff:'👋', meet:'🤝', transit:'🚏', depart:'🚌', flight:'✈️', arrival:'🛬', pause:'☕', custom:'🔹', back:'🏠', aprep:'✅', task:'🔹', mark:'📅', way:'🚗', end:'🏁'};
+const TDOT = {go:'go', termin:'flag', start:'play', back:'home', pickup:'person', dropoff:'drop', meet:'meet', transit:'bus', depart:'bus', flight:'plane', arrival:'land', pause:'cup', aprep:'check', mark:'cal', way:'car', end:'flag'};   // Symbol im Kreis des Fortschrittsbalkens
 // Mit einer Zeile „Ankommen“ davor bekommt diese die Flagge und der Termin selbst ein Kalender-Symbol; der Beginn hat immer das Play-Symbol
 /* wählbare Symbole: „Individuell“ alle, „Ankunft“ Pfeil auf Strich oder Zielflagge (Reihenfolge = Nummer im Link, nicht umsortieren) */
-const ICON_KEYS = ['', 'flag', 'land', 'go', 'cal', 'play', 'bus', 'plane', 'cup', 'person', 'drop', 'meet', 'home', 'star', 'cart', 'ball', 'book', 'heart', 'pin', 'check', 'tools', 'cook', 'food', 'mic', 'music', 'party', 'camera', 'gift', 'car', 'dot'];
-const ICON_NAME = {'':'kleiner Punkt', flag:'Zielflagge', land:'Pfeil auf Strich', go:'Pfeil', cal:'Kalender', play:'Start', bus:'Bus', plane:'Flugzeug', cup:'Tasse', person:'Person', drop:'Winken', meet:'Treffen', home:'Haus', star:'Stern', cart:'Einkaufen', ball:'Sport', book:'Buch', heart:'Herz', pin:'Ort', check:'Haken', tools:'Werkzeug', cook:'Kochen', food:'Essen', mic:'Mikrofon', music:'Musik', party:'Feier', camera:'Foto', gift:'Geschenk', car:'Auto', dot:'kleiner Punkt'};
+const ICON_KEYS = ['', 'flag', 'land', 'go', 'cal', 'play', 'bus', 'plane', 'cup', 'person', 'drop', 'meet', 'home', 'star', 'cart', 'ball', 'book', 'heart', 'pin', 'check', 'tools', 'cook', 'food', 'mic', 'music', 'party', 'camera', 'gift', 'car', 'dot', 'train', 'ship', 'bike', 'walk', 'bag'];
+const ICON_NAME = {'':'kleiner Punkt', flag:'Zielflagge', land:'Pfeil auf Strich', go:'Pfeil', cal:'Kalender', play:'Start', bus:'Bus', plane:'Flugzeug', cup:'Tasse', person:'Person', drop:'Winken', meet:'Treffen', home:'Haus', star:'Stern', cart:'Einkaufen', ball:'Sport', book:'Buch', heart:'Herz', pin:'Ort', check:'Haken', tools:'Werkzeug', cook:'Kochen', food:'Essen', mic:'Mikrofon', music:'Musik', party:'Feier', camera:'Foto', gift:'Geschenk', car:'Auto', dot:'kleiner Punkt', train:'Zug', ship:'Schiff/Fähre', bike:'Fahrrad', walk:'zu Fuß', bag:'Koffer'};
 const AICONS = ['dot', 'check', 'cart', 'tools', 'cook', 'food', 'cup', 'meet', 'person', 'mic', 'music', 'party', 'camera', 'gift', 'star', 'heart', 'play', 'cal', 'flag', 'car', 'home', 'pin', 'book', 'ball'];
-const ADEF = {aprep:'check', task:'dot', mark:'cal', way:'car', end:'flag', pause:'cup'};   // voreingestelltes Symbol im Ablauf
+const ADEF = {depart:'bus', aprep:'check', task:'dot', mark:'cal', way:'car', end:'flag', pause:'cup'};   // voreingestelltes Symbol im Ablauf
 const defIcon = t => t === 'arrival' ? 'land' : ADEF[t] || '';
-const iconChoices = t => t === 'custom' ? ICON_KEYS : t === 'arrival' ? ['land', 'flag'] : AT(t) || (t === 'pause' && am()) ? AICONS : null;
+const DEPICONS = ['bus', 'train', 'car', 'ship', 'bike', 'walk', 'plane', 'bag', 'meet', 'person', 'go', 'pin', 'flag', 'home'];   // Symbole für „Abfahrt“
+const ICON_EMO = {bus:'🚌', train:'🚆', car:'🚗', ship:'⛴️', bike:'🚲', walk:'🚶', plane:'✈️', bag:'🧳', meet:'🤝', person:'🙋', go:'➡️', pin:'📍', flag:'🏁', home:'🏠'};
+const tIco = s => s.type === 'depart' ? depEmo(s) : TICON[s.type];
+const depEmo = s => ICON_EMO[ownIcon(s) || 'bus'] || '🚌';   // Abfahrt: Emoji passend zum gewählten Symbol
+const iconChoices = t => t === 'custom' ? ICON_KEYS : t === 'depart' ? DEPICONS : t === 'arrival' ? ['land', 'flag'] : AT(t) || (t === 'pause' && am()) ? AICONS : null;
 const ownIcon = s => { const ch = iconChoices(s.type); return ch && ch.includes(s.icon) && s.icon !== defIcon(s.type) ? s.icon : null; };
 const dotFor = (s, arrRow) => ownIcon(s) !== null ? (ownIcon(s) === 'dot' ? '' : ownIcon(s)) : arrRow && (s.type === 'termin' || s.type === 'dest' || s.type === 'arrive') ? 'cal' : (TDOT[s.type] || (s.type === 'dest' || s.type === 'arrive' ? 'flag' : ''));
 const TPH = {go:'Beschreibung (optional), z. B. von zu Hause, vom Büro', prep:'Beschreibung (optional), z. B. Anziehen – ersetzt „Vorbereiten“', termin:'Beschreibung (optional), z. B. Zahnarzt', start:'Beschreibung (optional), z. B. Elternabend', stop:'Beschreibung (optional), z. B. Bäcker',
-  pickup:'Beschreibung (optional), z. B. Kind von der Musikschule', dropoff:'Beschreibung (optional), z. B. Kind zum Training', meet:'Beschreibung (optional), z. B. mit Anna im Café', transit:'Beschreibung (optional), z. B. Linie 512 Richtung Hbf', flight:'Beschreibung (optional), z. B. LH 1234 nach Rom', arrival:'Beschreibung (optional), z. B. Rom Fiumicino oder Köln Hbf', pause:'Beschreibung (optional), z. B. Raststätte',
+  pickup:'Beschreibung (optional), z. B. Kind von der Musikschule', dropoff:'Beschreibung (optional), z. B. Kind zum Training', meet:'Beschreibung (optional), z. B. mit Anna im Café', transit:'Beschreibung (optional), z. B. Linie 512 Richtung Hbf', depart:'Beschreibung (optional), z. B. Reisebus am Schulparkplatz, Fähre, Fahrgemeinschaft', flight:'Beschreibung (optional), z. B. LH 1234 nach Rom', arrival:'Beschreibung (optional), z. B. Rom Fiumicino oder Köln Hbf', pause:'Beschreibung (optional), z. B. Raststätte',
   back:'Bezeichnung (optional), z. B. Wohnung – ersetzt „Zu Hause“', custom:'Bezeichnung, z. B. Treffpunkt',
   aprep:'Bezeichnung, z. B. Einkaufen, Aufbauen, Kochen', task:'Bezeichnung, z. B. Begrüßung, Essen, Vortrag', mark:'Bezeichnung, z. B. Gäste kommen, Einlass, Beginn', way:'Bezeichnung, z. B. Fahrt zum Saal', end:'Bezeichnung, z. B. Ende, Abbau fertig'};
 /* Startwerte je Kategorie – nur für Felder, die noch leer sind */
@@ -922,7 +943,7 @@ function typeDefaults(s){
   if(s.type === 'stop' && !s.stay) s.stay = STAY_DEF.stop;
   if(s.type === 'pickup'){ s.fixed = true; if(!s.stay) s.stay = STAY_DEF.pickup; }
   if(s.type === 'meet') s.fixed = true;
-  if(s.type === 'transit'){ s.fixed = true; s.stay = 0; if(!s.early) s.early = 3; }
+  if(TRS(s.type)){ s.fixed = true; s.stay = 0; if(!s.early) s.early = s.type === 'depart' ? 10 : 3; }
   if(s.type === 'arrival'){ s.fixed = true; s.early = 0; s.why = 0; s.whyx = ''; }
   if(s.type === 'flight'){ s.fixed = true; s.stay = 0; if(!s.early) s.early = 120; if(!s.why) s.why = (1 << 6) | (1 << 7); }   // Einchecken + Sicherheitskontrolle
   if(s.type === 'pause' && !s.stay) s.stay = STAY_DEF.pause;
@@ -978,7 +999,7 @@ function cleanRoute(x){
   if(/^[\w-]+(\.[\w-]+)+(\/\S*)?$/.test(x)) return ('https://' + x).slice(0, 1500);
   return '';
 }
-const station = (o = {}) => ({gapTo:1, snap:'', par:false, beforeCa:false, until:'', untilCa:false, untilDay:0, day:0, type:'stop', desc:'', fixed:false, time:'', after:0, before:0, stay:0, early:0, why:0, whyx:'', info:'', afterCa:false, stayCa:false, buf:'', arr2:'', delay:0, wdelay:0, exact:false, timeCa:false, icon:'', ...o});
+const station = (o = {}) => ({gapTo:1, snap:'', par:false, beforeCa:false, until:'', untilCa:false, untilDay:0, day:0, type:'stop', desc:'', fixed:false, time:'', after:0, before:0, stay:0, early:0, why:0, whyx:'', info:'', afterCa:false, stayCa:false, buf:'', arr2:'', arr2Ca:false, rdur:0, delay:0, wdelay:0, exact:false, timeCa:false, icon:'', ...o});
 /* Puffer für den Weg zu einer Station: '' | m5 (Minuten) | p10 (Prozent) */
 const BUFS = [['','kein'],['m5','+5 Min.'],['m10','+10 Min.'],['m15','+15 Min.'],['m20','+20 Min.'],['m30','+30 Min.'],['p10','+10 %'],['p20','+20 %'],['p30','+30 %'],['p50','+50 %']];
 const bufText = b => (BUFS.find(x => x[0] === b) || ['',''])[1];
@@ -1100,9 +1121,10 @@ function encode(){
     const ic = ownIcon(s) !== null ? ICON_KEYS.indexOf(ownIcon(s)) : 0;
     const bc = !!s.beforeCa && s.before > 0, ub = useUntil(s), gt = Math.max(1, Math.min(8, +s.gapTo || 1));
     const sf = state.mode === 'a' && snapNext(s) !== (snapDef(s) === 'n');
-    if(s.afterCa || s.stayCa || ex || tc || ic || s.par || bc || ub || gt > 1 || sf || s.cancel) t.push('x' + ((s.afterCa ? 1 : 0) + (s.stayCa ? 2 : 0) + (ex ? 4 : 0) + (tc ? 8 : 0) + ic * 16 + (s.par ? 1024 : 0) + (bc ? 2048 : 0) + (ub ? 4096 : 0) + (gt - 1) * 8192 + (sf ? 65536 : 0) + (s.cancel ? 131072 : 0)));   // 131072 = entfällt   // 65536 Schließt an: anders als voreingestellt   // 8192 × (Abstand gilt bis: Punkte weiter − 1)   // Bits: 1 Weg ca., 2 Aufenthalt ca., 4 Ende fest, 8 feste Uhrzeit ca.; 16 × Nummer des Symbols; 1024 gleichzeitig mit dem Punkt davor; 2048 Abstand danach ca.; 4096 Ende als Uhrzeit („bis“)
+    if(s.afterCa || s.stayCa || ex || tc || ic || s.par || bc || ub || gt > 1 || sf || s.cancel || s.arr2Ca) t.push('x' + ((s.afterCa ? 1 : 0) + (s.stayCa ? 2 : 0) + (ex ? 4 : 0) + (tc ? 8 : 0) + ic * 16 + (s.par ? 1024 : 0) + (bc ? 2048 : 0) + (ub ? 4096 : 0) + (gt - 1) * 8192 + (sf ? 65536 : 0) + (s.cancel ? 131072 : 0) + (s.arr2Ca ? 262144 : 0)));   // 262144 = Ankunft nach der Fahrt ca.   // 131072 = entfällt   // 65536 Schließt an: anders als voreingestellt   // 8192 × (Abstand gilt bis: Punkte weiter − 1)   // Bits: 1 Weg ca., 2 Aufenthalt ca., 4 Ende fest, 8 feste Uhrzeit ca.; 16 × Nummer des Symbols; 1024 gleichzeitig mit dem Punkt davor; 2048 Abstand danach ca.; 4096 Ende als Uhrzeit („bis“)
     if(s.buf) t.push((s.buf[0] === 'm' ? 'f' : 's') + s.buf.slice(1));   // Puffer: f = Minuten, s = Prozent
-    if(s.type === 'transit' && toMin(s.arr2) !== null) t.push('z' + hm(s.arr2));   // Ankunft nach der Fahrt
+    if(TRS(s.type) && toMin(s.arr2) !== null) t.push('z' + hm(s.arr2));   // Ankunft nach der Fahrt
+    else if(s.type === 'depart' && +s.rdur > 0) t.push('z' + (10000 + +s.rdur));   // Abfahrt: Fahrzeit statt Ankunft (5-stellig)
     if(DEP(s.type) && s.delay) t.push('a' + s.delay);    // Verspätung Abfahrt/Abflug (Min.)
     else if(s.delay && s.stay > 0) t.push('a' + (s.delay > 0 ? s.delay : 1000 - s.delay));   // nach dem Aufenthalt später (ab 1000: früher) los
     if(s.wdelay && s.type !== 'prep') t.push('v' + (s.wdelay > 0 ? s.wdelay : 1000 - s.wdelay));   // Verspätung auf dem Weg hierher (ab 1000: so viel früher)
@@ -1162,10 +1184,11 @@ function decode(text){
       else if(k === 'e' && num <= 1440) last.early = num;
       else if(k === 'j' && num >= 1 && num <= WHY.length) last.why = 1 << (num - 1);   // ältere Links: ein einzelner Grund
       else if(k === 'o' && num > 0 && num < (1 << WHY.length)) last.why = num;
-      else if(k === 'x' && num >= 1 && num <= 262143){ last.afterCa = !!(num & 1); last.stayCa = !!(num & 2); last.exact = !!(num & 4); last.timeCa = !!(num & 8); last.icon = ICON_KEYS[(num & 1023) >> 4] || ''; last.par = !!(num & 1024); last.beforeCa = !!(num & 2048); last.untilB = !!(num & 4096); last.gapTo = 1 + Math.floor((num % 65536) / 8192); last.snapFlip = !!(num & 65536); last.cancel = !!(num & 131072); }
+      else if(k === 'x' && num >= 1 && num <= 524287){ last.arr2Ca = !!(num & 262144); last.afterCa = !!(num & 1); last.stayCa = !!(num & 2); last.exact = !!(num & 4); last.timeCa = !!(num & 8); last.icon = ICON_KEYS[(num & 1023) >> 4] || ''; last.par = !!(num & 1024); last.beforeCa = !!(num & 2048); last.untilB = !!(num & 4096); last.gapTo = 1 + Math.floor((num % 65536) / 8192); last.snapFlip = !!(num & 65536); last.cancel = !!(num & 131072); }
       else if(k === 'f' && num > 0 && num <= 120) last.buf = 'm' + num;
       else if(k === 's' && num > 0 && num <= 200) last.buf = 'p' + num;
       else if(k === 'z' && HHMM.test(v)) last.arr2 = unhm(v);
+      else if(k === 'z' && /^1\d{4}$/.test(v) && num - 10000 > 0 && num - 10000 <= 1440) last.rdur = num - 10000;
       else if(k === 'a') last.delay = vMin(num);
       else if(k === 'v') last.wdelay = vMin(num);
     }
@@ -1200,18 +1223,25 @@ function decode(text){
   Object.assign(state, n);
   return true;
 }
-if(decode(location.hash.slice(1))){ normalize(); const lm = location.hash.match(/[?&]live=([a-z0-9]{8,32})/i); state.liveId = lm ? lm[1].toLowerCase() : ''; }
+if(decode(location.hash.slice(1))){ normalize(); state.liveId = liveFromLink(location.hash); }
 
 /* ---------- Berechnung ---------- */
 // nächster Weg ab Station k – entfallene Stationen werden übersprungen (Wegzeiten addiert)
 const cLeg = (c, S, k) => { let j = k + 1, g = c.gap[j] || 0, a = !!(S[j] && S[j].afterCa); while(j < S.length - 1 && c.cancel && c.cancel[j] && !c.allCancel){ j++; g += c.gap[j] || 0; a = a || !!S[j].afterCa; } return {j, g, a}; };
 const goal = s => s.early ? (DEP(s.type) ? (s.type === 'flight' ? 'Flughafen' : label(s)) : 'Ankommen') : s.type === 'back' ? (s.desc.trim() || 'zu Hause') : label(s);   // wohin man fährt: bei „zuvor ankommen“ zum Ankommen
+// Live-Kennung aus einem Link; mit „edit=1“ darf dieses Gerät auch Verspätungen senden
+function liveFromLink(text){
+  const lm = String(text).match(/[?&]live=([a-z0-9]{8,32})/i); if(!lm) return '';
+  const id = lm[1].toLowerCase();
+  if(/[?&]edit=1/.test(String(text))){ try { const o = JSON.parse(localStorage.getItem('tpLiveOwn') || '[]'); if(!o.includes(id)) localStorage.setItem('tpLiveOwn', JSON.stringify([...o, id].slice(-20))); } catch(e){} }
+  return id;
+}
 const label = s => AT(s.type) ? (s.desc.trim() || TLABEL[s.type]) : s.type === 'custom' ? (s.desc.trim() || 'Station') : s.type === 'back' ? (s.desc.trim() || 'Zu Hause') : s.type === 'prep' ? (s.desc.trim() || 'Vorbereiten') : TLABEL[s.type] + (s.desc.trim() ? ' ' + s.desc.trim() : '');
 function compute(){
   // „gleichzeitig mit dem Punkt davor“: zählt für die Rechnung nicht (keine Dauer, keine feste Zeit)
   const side = sideOf(state.stations);
   const links = gapLinks(state.stations), linkA = new Set(links.map(l => l.a));
-  const S = state.stations.map((s, k) => k && state.stations[k-1].beforeCa && state.stations[k-1].before > 0 && !linkA.has(k-1) && !s.afterCa ? {...s, afterCa: true} : s).map((s, k) => linkA.has(k) ? {...s, before: 0} : s).map((s, k) => (s.par && k) || side[k] >= 0 ? {...s, stay:0, after:0, fixed:false, early:0, buf:'', exact:false, wdelay:0, delay:0, afterCa:false, stayCa:false, before:0} : s), n = S.length;
+  const S = state.stations.map((s, k) => k && rideCa(state.stations[k-1]) && !s.afterCa ? {...s, afterCa: true} : s).map((s, k) => k && state.stations[k-1].beforeCa && state.stations[k-1].before > 0 && !linkA.has(k-1) && !s.afterCa ? {...s, afterCa: true} : s).map((s, k) => linkA.has(k) ? {...s, before: 0} : s).map((s, k) => (s.par && k) || side[k] >= 0 ? {...s, stay:0, after:0, fixed:false, early:0, buf:'', exact:false, wdelay:0, delay:0, afterCa:false, stayCa:false, before:0} : s), n = S.length;
   // „entfällt“: nur Anzeige – alle Zeiten bleiben (Verschieben geht über Verspätung/Verfrühung); entfallen alle festen Zeitpunkte, entfällt alles
   const fxAll = state.stations.filter(s => s.fixed && toMin(s.time) !== null), allCancel = fxAll.length > 0 && fxAll.every(s => s.cancel);
   // „Abstand bis Punkt X“: der Abstand gilt erst vor X (die Punkte dazwischen dauern für die Rechnung 0)
@@ -1230,7 +1260,8 @@ function compute(){
   });
   // Haltestelle mit Abfahrt und Ankunft: die Fahrzeit kommt vor den Weg zur nächsten Station
   const rideT = S.map(s => {
-    if(s.type !== 'transit' || !s.fixed || toMin(s.time) === null || toMin(s.arr2) === null) return 0;
+    if(!TRS(s.type) || !s.fixed || toMin(s.time) === null) return 0;
+    if(toMin(s.arr2) === null) return s.type === 'depart' ? Math.max(0, Math.min(1440, +s.rdur || 0)) : 0;   // Abfahrt: Fahrzeit statt Ankunftszeit
     return ((toMin(s.arr2) - toMin(s.time)) % 1440 + 1440) % 1440;
   });
   // Puffer je Station auf den Weg dorthin (Prozent auf volle 5 Min. aufgerundet) – nicht auf die Busfahrt
@@ -1297,9 +1328,9 @@ function compute(){
     held.forEach((h, m) => { if(h && arr[m] >= a && arr[m] < a + slack[pv]) slack[pv] = arr[m] - a; }); });
   leave[n-1] = arr[n-1] + S[n-1].stay + rideT[n-1];
   leaveA[n-1] = arrA[n-1] || !!S[n-1].stayCa;
-  // Haltestelle mit Ankunft: alle folgenden flexiblen Stationen schließen direkt an die Ankunft an
-  // (man geht nach dem Aussteigen gleich weiter). Bei der nächsten festen Uhrzeit bleibt diese erhalten –
-  // „zuvor ankommen“ ergibt sich dann aus der tatsächlichen Ankunft.
+  // Haltestelle/Abfahrt mit Ankunft: die nächste Station schließt direkt an die Ankunft an (man geht nach dem Aussteigen gleich weiter).
+  // Kommt danach noch eine feste Uhrzeit, wird die gewonnene Zeit dort Puffer (wie nach „Ende fest“); sonst rücken die Stationen danach mit.
+  // Bei der nächsten festen Uhrzeit bleibt diese erhalten – „zuvor ankommen“ ergibt sich dann aus der tatsächlichen Ankunft.
   const goneOn = Array(n).fill(false);   // Station liegt direkt nach einer Ankunft (vorwärts gerechnet)
   // Verspätungen: Abfahrt/Abflug (delay, an der Station) und „auf dem Weg hierher“ (wdelay, zwischen zwei Stationen)
   const dDep = S.map((s, k) => DEP(s.type) && fixed[k] !== null ? Math.max(0, +s.delay || 0) : 0);
@@ -1310,22 +1341,24 @@ function compute(){
   const ld = S.map((s, k) => LVOK(s, k, S) ? Math.max(-240, Math.min(240, +s.delay || 0)) : 0);   // nach dem Aufenthalt später/früher los
   ld.forEach((v, k) => { if(v){ let t = k + 1; while(t < n && held[t]) t++; if(t < n) gd[t] += v; } });   // später fertig: der nächste Punkt der Kette verschiebt sich
   // tatsächliche Zeit bekannt (Verspätung/Verfrühung eingetragen oder „Bin da“/„Bin los“ gedrückt): in der Anzeige kein „ca.“ mehr – die Häkchen bleiben
-  const kA = S.map(s => s.type !== 'prep' && (!!+s.wdelay || !!s.knownA)), kL = S.map((s, k) => !!ld[k] || !!s.knownL);
+  const kA = S.map((s, k) => s.type !== 'prep' && (k && TRS(S[k-1].type) && rideT[k-1] > 0 ? !!s.knownA || (!state.stations[k].afterCa && (!!+s.wdelay || !!state.stations[k-1].knownR)) : (!!+s.wdelay || !!s.knownA))), kL = S.map((s, k) => !!ld[k] || !!s.knownL);   // kA: nach Bus/Schiff betrifft die Verspätung die Ankunft der Fahrt, der Weg danach bleibt „ca.“
   const anyKnown = kA.some(Boolean) || kL.some(Boolean) || !!state.losKnown;
   // „Rückmeldung verlangt“, aber nicht gedrückt: automatisch angenommene Verspätung (wird nicht gespeichert, gilt nur in der Anzeige)
   if(AUTO && AUTO.min){ const m = AUTO.min, k = AUTO.k;
     if(AUTO.kind === 'los'){ if(L0 < n) gd[L0] += m; }
     else if(k < n && AUTO.kind === 'a') gd[k] += m;
+    else if(k < n && AUTO.kind === 'd') dDep[k] += m;   // noch nicht abgefahren
+    else if(AUTO.kind === 'r'){ if(k + 1 < n) gd[k+1] += m; }   // noch nicht angekommen (nach der Fahrt)
     else if(k < n){ ld[k] += m; let t = k + 1; while(t < n && held[t]) t++; if(t < n) gd[t] += m; } }
   const adel = S.map((s, k) => {                 // Ankunft verschiebt sich um …
-    if(s.type === 'transit') return dDep[k] + (rideT[k] && k + 1 < n ? gd[k+1] : 0);
+    if(TRS(s.type)) return dDep[k] + (rideT[k] && k + 1 < n ? gd[k+1] : 0);
     if(s.type === 'arrival' && fixed[k] !== null) return (ride[k] ? dDep[k-1] : 0) + gd[k];
     return 0;
   });
   const exact = S.map((s, k) => state.mode !== 'a' && ((s.type === 'go' && s.fixed && toMin(s.time) !== null) || (!!s.exact && EXACTOK(s.type))));   // „Los“ mit fester Uhrzeit: Ende immer fest – danach geht es direkt weiter   // auch ohne Aufenthalt: ab der festen Uhrzeit geht es direkt weiter   // im Ablauf: „bis“ ist immer das Ende der Dauer, dafür gibt es „Abstand danach“   // nach dem Aufenthalt geht es wirklich weiter
   const delay = S.map((s, k) => s.type === 'arrival' ? adel[k] : dDep[k]);   // Verschiebung der Uhrzeit der Station selbst
   // ab der Station geht es so viel später weiter (Abflug: die folgende „Ankunft“ verschiebt sich selbst)
-  const sh = S.map((s, k) => s.type === 'flight' ? (ride[k+1] ? 0 : dDep[k]) : s.type === 'transit' ? dDep[k] : s.type === 'arrival' ? adel[k] : 0);
+  const sh = S.map((s, k) => s.type === 'flight' ? (ride[k+1] ? 0 : dDep[k]) : TRS(s.type) ? dDep[k] : s.type === 'arrival' ? adel[k] : 0);
   const keep = () => ({arr: arr.slice(), leave: leave.slice(), early: early.slice(), slack: slack.slice(), arrA: arrA.slice(), leaveA: leaveA.slice()});
   const put = o => { for(const key of Object.keys(o)) o[key].forEach((v, i) => { ({arr, leave, early, slack, arrA, leaveA})[key][i] = v; }); };
   let late0 = 0;
@@ -1353,7 +1386,9 @@ function compute(){
         // „Ende fest“ davor: nur die nächste Station rückt nach vorne – ist sie ohne „Ende fest“ und kommt danach noch ein fester Zeitpunkt,
         // ist man einfach früher dort (die freie Zeit liegt dort), die Abfahrt bleibt rückwärts vom festen Zeitpunkt gerechnet
         if(ex && state.mode !== 'a' && fixed[j] === null && !exact[j] && !rideT[j] && loc < arr[j] - early[j] && fixed.some((f, m) => m > j && f !== null)){
-          early[j] = arr[j] - loc; if(k >= 0) goneOn[j] = true; break;
+          // früher da: mit „zuvor ankommen“ gibt es die Zeile „Ankommen“ davor, der Rest wird Puffer bei der Station; die Abfahrt bleibt
+          const e = Math.min(+S[j].early || 0, Math.max(0, arr[j] - loc));
+          slack[j] = arr[j] - loc - e; slackA[j] = false; early[j] = e; arr[j] = loc + e; arrA[j] = locA; if(k >= 0) goneOn[j] = true; break;
         }
         if(aShift){ early[j] = 0; if(pj !== k) slack[pj] = null; }
         arr[j] = loc + early[j]; arrA[j] = locA && !(useDelay && kA[j]);   // „bin da“/„gestartet“ eingetragen: genau
@@ -1372,10 +1407,11 @@ function compute(){
     for(let k = 0; k < n; k++){
       const d = useDelay ? sh[k] : 0;
       const g = useDelay && k + 1 < n && (gd[k+1] || kA[k+1] || kL[k] || (k + 1 === L0 && state.losKnown)) && S[k+1].type !== 'arrival' && !reached[k];
-      if(rideT[k] || d || exact[k]){
-        leave[k] = exact[k] ? arr[k] + S[k].stay + rideT[k] + d : leave[k] + d;   // davor bleibt alles wie geplant
+      const arv = S[k].type === 'arrival' && fixed[k] !== null && state.mode !== 'a' && k + 1 < n;   // feste Ankunft (Flug, Bahn): danach geht es direkt weiter
+      if(rideT[k] || d || exact[k] || arv){
+        leave[k] = exact[k] || arv ? arr[k] + S[k].stay + rideT[k] + d : leave[k] + d;   // davor bleibt alles wie geplant
         slack[k] = null;
-        walk(k, arr[k] + d + S[k].stay, arrA[k], !!exact[k]);
+        walk(k, arr[k] + d + S[k].stay, arrA[k], !!exact[k] || !!rideT[k] || arv);   // nach „Ende fest“ bzw. nach Ankunft von Bus/Bahn/Abfahrt rückt nur die nächste Station nach vorne
       } else if(g && held[k+1]){ arr[k+1] += gd[k+1]; leave[k+1] += gd[k+1]; if(kA[k+1]) arrA[k+1] = false; }   // hängender Punkt später/früher begonnen: nur er selbst
       else if(g) walk(k, plannedDep(k + 1), leaveA[k]);  // Verspätung erst unterwegs: ab der geplanten Abfahrt
     }
@@ -1498,7 +1534,7 @@ function renderStations(){
     ${iconChoices(s.type) ? `<div class="icopick" role="radiogroup" aria-label="Symbol im Fortschrittsbalken"><span>Symbol</span>${iconChoices(s.type).map(k => { const on = (ownIcon(s) ?? defIcon(s.type)) === k; return `<button type="button" data-ico="${k}" role="radio" aria-checked="${on}" title="${ICON_NAME[k]}" aria-label="${ICON_NAME[k]}">${k && k !== 'dot' ? DOT_ICONS[k] : '<i class="sdot"></i>'}</button>`; }).join('')}</div>` : ''}
     <div class="st2">
      ${AT(s.type) || (am() && s.type === 'pause') ? aBody(s, i) : `<div class="fxrow"><label class="fx"><input type="checkbox" data-f="fixed"${s.fixed ? ' checked' : ''}> ${DEP(s.type) ? depWord(s.type) : 'Fest um'}</label><label class="ca fca"><input type="checkbox" data-f="timeCa"${s.timeCa ? ' checked' : ''}${s.fixed ? '' : ' disabled'}>ca.</label><span class="tbox"><input type="time" data-f="time" step="300" value="${esc(s.time)}"${s.fixed ? '' : ' disabled'} aria-label="Feste Uhrzeit von Station ${i+1}"></span>${s.fixed ? `<span class="fx bis adv">Tag</span><span class="adv"></span><span class="tbox adv"><select data-f="day" aria-label="Tag der festen Uhrzeit">${dayOpts(s.day)}</select></span>` : ''}${s.fixed && UNTILOK(s.type) ? `<span class="fx bis adv">bis</span><label class="ca fca adv"><input type="checkbox" data-f="untilCa"${s.untilCa ? ' checked' : ''}${s.until ? '' : ' disabled'}>ca.</label><span class="tbox adv"><input type="time" data-f="until" step="300" value="${esc(s.until || '')}" aria-label="Ende als Uhrzeit (optional)" title="optional: bis wann – statt einer Dauer"></span><span class="fx bis adv">Tag</span><span class="adv"></span><span class="tbox adv"><select data-f="untilDay" aria-label="Tag des Endes">${dayOpts(s.until ? s.untilDay : (+s.untilDay || +s.day || 0))}</select></span>` : ''}</div>
-     ${s.type === 'transit' ? `<div class="fxrow"><span class="fx" style="padding-left:28px">Ankunft um</span><input type="time" data-f="arr2" step="300" value="${esc(s.arr2 || '')}" aria-label="Ankunftszeit nach der Fahrt (optional)" title="optional: wann Bus oder Bahn am Ziel ankommt"></div><p class="tinfo" data-tinfo></p>` : ''}
+     ${TRS(s.type) ? `<div class="fxrow"><span class="fx" style="padding-left:28px;grid-column:1">Ankunft um</span><label class="ca fca"><input type="checkbox" data-f="arr2Ca"${s.arr2Ca ? ' checked' : ''}>ca.</label><input type="time" data-f="arr2" step="300" value="${esc(s.arr2 || '')}" aria-label="Ankunftszeit nach der Fahrt (optional)" title="optional: wann ${s.type === 'depart' ? 'du' : 'Bus oder Bahn'} am Ziel ankomm${s.type === 'depart' ? 'st' : 't'}"></div>${s.type === 'depart' ? `<div class="fxrow"><span class="fx" style="padding-left:28px;grid-column:1">oder Fahrzeit</span><label class="ca fca"><input type="checkbox" data-f="arr2Ca"${s.arr2Ca ? ' checked' : ''}>ca.</label><select data-f="rdur" style="grid-column:3" aria-label="Fahrzeit (optional, statt Ankunftszeit)" title="optional: wie lange die Fahrt dauert – statt einer Ankunftszeit">${minOpts(toMin(s.arr2) === null ? +s.rdur || 0 : 0)}</select></div>` : ''}<p class="tinfo" data-tinfo></p>` : ''}
      ${s.type === 'prep' ? `<div class="sel"><div class="lab2"><span>benötigte Zeit</span><label class="ca"><input type="checkbox" data-f="stayCa"${s.stayCa ? ' checked' : ''}>ca.</label></div><select data-f="stay" aria-label="benötigte Zeit">${minOpts(s.stay)}</select></div>
      <div class="whys"><span>Vorschläge <span class="opt">(mehrere möglich – oder selbst oben eintragen)</span></span><div class="whychips" role="group" aria-label="Vorschläge für die Beschreibung">${PREP_IDEAS.map(w => `<button type="button" data-idea="${esc(w)}" aria-pressed="${ideaList(s).includes(w)}">${w}</button>`).join('')}</div></div>` : `
      <div class="sel"><div class="lab2"><span>${s.type === 'back' ? 'Zeit für den Rückweg' : 'Zeit bis hierhin'}</span><label class="ca"><input type="checkbox" data-f="afterCa"${s.afterCa ? ' checked' : ''}>ca.</label></div><select data-f="after" aria-label="${s.type === 'back' ? 'Zeit für den Rückweg' : 'Zeit bis hierhin'}">${minOpts(s.after)}</select></div>
@@ -1517,12 +1553,12 @@ function renderStations(){
 function transitInfo(c, i){
   const S = state.stations, s = S[i];
   if(!s.fixed || toMin(s.time) === null) return 'Abfahrt eintragen, dann rechnet die App die Fahrt.';
-  if(!c.rideT[i]) return 'Optional: Ankunft eintragen – dann siehst du Fahrzeit und Puffer bis zum nächsten Punkt.' + (c.delay[i] ? ` <span class="bad">Abfahrt jetzt ${fmt(c.arr[i] + c.delay[i])} (+${dur(c.delay[i])})</span>` : '');
-  const dl = c.adel[i] || 0, an = c.arr[i] + dl + c.rideT[i], out = [`<b>${dur(c.rideT[i])}</b> Fahrt`, `Ankunft ${dl ? `<s>${fmt(an - dl)}</s> ` : ''}<b>${fmt(an)}</b>${dl ? ` <span class="bad">(+${dur(dl)})</span>` : ''}`];
+  if(!c.rideT[i]) return (s.type === 'depart' ? 'Optional: Ankunft oder Fahrzeit eintragen' : 'Optional: Ankunft eintragen') + ' – dann siehst du Fahrzeit und Puffer bis zum nächsten Punkt.' + (c.delay[i] ? ` <span class="bad">Abfahrt jetzt ${fmt(c.arr[i] + c.delay[i])} (+${dur(c.delay[i])})</span>` : '');
+  const dl = c.adel[i] || 0, an = c.arr[i] + dl + c.rideT[i], out = [`<b>${ca(s.arr2Ca, dur(c.rideT[i]))}</b> Fahrt`, `Ankunft ${dl ? `<s>${fmt(an - dl)}</s> ` : ''}<b>${ca(s.arr2Ca, fmt(an))}</b>${dl ? ` <span class="bad">(+${dur(dl)})</span>` : ''}`];
   const nx = S[i+1];
   if(nx){
     const walk = c.gap[i+1] - c.rideT[i], there = an + walk;
-    out.push(`${walk ? dur(walk) + ' Weg bis ' : 'direkt bei '}${esc(label(nx))}${walk ? ` → <b>${fmt(there)}</b>` : ''}`);
+    out.push(`${walk ? dur(walk) + ' Weg bis ' : 'direkt bei '}${esc(label(nx))}${walk ? ` → <b>${ca(s.arr2Ca, fmt(there))}</b>` : ''}`);
     let j = i + 1; while(j < S.length && !(S[j].fixed && toMin(S[j].time) !== null)) j++;
     if(j < S.length){
       const lateBy = c.slack[j-1] !== null && c.slack[j-1] < 0 ? -c.slack[j-1] : 0;
@@ -1579,20 +1615,31 @@ function delayCtl(st, first, main = first){   // first: erste Zeile der Station 
   // Rückmeldung verlangen: eine Gruppe mit getrennten Schaltern für „Bin da“/„Gestartet“ und „Bin los“/„Fertig“
   const rqB = (on, v, txt, what) => `<button type="button" class="${on ? 'on' : ''}" data-req="${v}" aria-pressed="${!!on}" title="${on ? 'Rückmeldung verlangt' : 'Rückmeldung verlangen'}: ohne „${what}“ wird nach der Zeit automatisch eine Verspätung angenommen">${txt}</button>`;
   const rqG = parts => parts.length ? `<span class="reqg" role="group" aria-label="Rückmeldung verlangen"><span class="rql">⏳ Rückmeldung</span>${parts.join('')}</span>` : '';
-  const rqS = (s, k) => rqG([...(reqArr(s, k) ? [rqB(rA(s), 'a:' + k, A ? 'Gestartet' : 'Bin da', A ? 'Gestartet' : 'Bin da')] : []), ...(reqLeave(s, k, S) ? [rqB(rL(s), 'l:' + k, A ? 'Fertig' : 'Bin los', A ? 'Fertig' : 'Bin los')] : [])]);
+  // je Zeile genau die Rückmeldungen zu den Knöpfen, die in dieser Zeile stehen („Bin da“, „Bin los“, „Abgefahren“, „Angekommen“ …)
+  const rqS = (s, k) => {
+    if(relMode) return '';
+    const da = A ? (s.type === 'end' ? 'Fertig' : 'Gestartet') : st.go ? 'Bin los' : 'Bin da', lo = A ? 'Fertig' : 'Bin los', P = [];
+    const pa = () => { if(reqArr(s, k)) P.push(rqB(rA(s), 'a:' + k, da, da)); };
+    if(st.canLeave && (st.bin === 'arr' || !st.bin)){ if(st.bin === 'arr') pa(); if(reqLeave(s, k, S)) P.push(rqB(rL(s), 'l:' + k, lo, lo)); }
+    else if(st.bin === 'arr') pa();
+    else if((st.bin === 'tr' || st.bin === 'tr+') && reqDep(s)){ if(st.bin === 'tr+') pa(); P.push(rqB(rD(s), 'd:' + k, depDone(s.type), depDone(s.type))); if(st.ride && k + 1 < S.length) P.push(rqB(rR(s), 'r:' + k, 'Angekommen', 'Angekommen')); }
+    return rqG(P);
+  };
   if(st.bin === 'los') return `<div class="dctl">${pill('data-los', +state.losLate || 0, 'Los', 'Später oder früher losgekommen')}${autoLos(S[lastPlan.c.lead]) ? rqG([rqB(state.losReq, 'los', 'Bin los', 'Bin los')]) : ''}</div>`;
   const k = st.si;
   if(k === undefined || !(first || main) || !S[k] || S[k].type === 'prep' || (S[k].par && k) || sideOf(S)[k] >= 0) return '';
   const s = S[k];
   const cx = `<button type="button" class="wd canc${s.cancel ? ' on' : ''}" data-cancel="${k}" aria-pressed="${!!s.cancel}" title="${s.cancel ? 'Findet doch statt' : 'Fällt aus'}">${s.cancel ? '↺ findet statt' : '✕ entfällt'}</button>`;
   if(s.cancel) return main ? `<div class="dctl">${cx}</div>` : '';
-  if(!first) return `<div class="dctl">${rqS(s, k)}${s.type !== 'go' ? cx : ''}</div>`;   // Zeile mit dem Namen (unter „Ankommen“): Rückmeldung + entfällt
+   // mit „Ankommen“-Zeile: dort nur die Ankunft; Abfahrt bzw. „wieder los“ stehen in der Zeile mit dem Namen (bei „Abgefahren“/„Bin los“)
   let L0 = 0; while(L0 < S.length && S[L0].type === 'prep') L0++;
   const prevDep = k && DEP(S[k-1].type);
-  if(k > 0 || (k === L0 && autoLos(s))) out.push(pill(`data-gd="${k}"`, +s.wdelay || 0, A ? 'Start' : prevDep || s.type === 'arrival' ? 'Ankunft' : 'an', A ? 'Später oder früher begonnen' : 'Später oder früher angekommen'));
-  if(DEP(s.type) && s.fixed) out.push(`<label class="wd${+s.delay ? ' on' : ''}" title="${depWord(s.type)}: Verspätung">${ICO_LATE}<span class="wdl">${depWord(s.type)}</span><select data-dd="${k}" aria-label="${depWord(s.type)}: Verspätung">${lateOpts(+s.delay || 0, 'pünktlich')}</select></label>`);
-  else if(LVOK(s, k, S)) out.push(pill(`data-ld="${k}"`, +s.delay || 0, A ? 'fertig' : 'Los', A ? 'Später oder früher fertig' : 'Später oder früher wieder los'));
-  if(main) out.push(rqS(s, k));
+  const rideIn = k > 0 && TRS(S[k-1].type) && lastPlan && lastPlan.c.rideT[k-1] > 0;   // Ankunft nach der Fahrt: Einstellung steht bei der Haltestelle/Abfahrt (neben „Angekommen“)
+  if(first && !rideIn && (k > 0 || A || s.type === 'go' || (k === L0 && autoLos(s)))) out.push(pill(`data-gd="${k}"`, +s.wdelay || 0, A ? (s.type === 'end' ? 'Ende' : 'Start') : s.type === 'go' ? 'Los' : prevDep || s.type === 'arrival' ? 'Ankunft' : 'an', A ? (s.type === 'end' ? 'Später oder früher fertig' : 'Später oder früher begonnen') : s.type === 'go' ? 'Später oder früher losgekommen' : 'Später oder früher angekommen'));
+  if(main && DEP(s.type) && s.fixed) out.push(`<label class="wd${+s.delay ? ' on' : ''}" title="${depWord(s.type)}: Verspätung">${ICO_LATE}<span class="wdl">${depWord(s.type)}</span><select data-dd="${k}" aria-label="${depWord(s.type)}: Verspätung">${lateOpts(+s.delay || 0, 'pünktlich')}</select></label>`);
+  else if(main && LVOK(s, k, S)) out.push(pill(`data-ld="${k}"`, +s.delay || 0, A ? 'fertig' : 'Los', A ? 'Später oder früher fertig' : 'Später oder früher wieder los'));
+  if(main && TRS(s.type) && s.fixed && lastPlan && lastPlan.c.rideT[k] > 0 && k + 1 < S.length) out.push(pill(`data-gd="${k+1}"`, +S[k+1].wdelay || 0, 'Ankunft', 'Später oder früher angekommen'));
+  out.push(rqS(s, k));
   if(s.type !== 'go' && main) out.push(cx);
   return out.length ? `<div class="dctl">${out.join('')}</div>` : '';
 }
@@ -1601,8 +1648,8 @@ $('plan').addEventListener('click', e => {   // Rückmeldung verlangen an/aus
   const v = b.dataset.req, [w, ks] = v === 'los' ? ['los', ''] : v.split(':'), s = w === 'los' ? null : state.stations[+ks]; if(w !== 'los' && !s) return;
   let on;
   if(!s) on = state.losReq = !state.losReq;
-  else { const a0 = rA(s), l0 = rL(s); delete s.req; s.reqA = a0; s.reqL = l0; if(w === 'a') on = s.reqA = !a0; else on = s.reqL = !l0; }
-  const A = am(), what = w === 'a' ? (A ? '„Gestartet“' : '„Bin da“') : (A ? '„Fertig“' : '„Bin los“');
+  else { const a0 = rA(s), l0 = rL(s); delete s.req; s.reqA = a0; s.reqL = l0; if(w === 'a') on = s.reqA = !a0; else if(w === 'd') on = s.reqD = !s.reqD; else if(w === 'r') on = s.reqR = !s.reqR; else on = s.reqL = !l0; }
+  const A = am(), what = w === 'a' ? (A ? '„Gestartet“' : '„Bin da“') : w === 'd' ? `„${depDone(s.type)}“` : w === 'r' ? '„Angekommen“' : (A ? '„Fertig“' : '„Bin los“');
   update(); toast(on ? `Rückmeldung bei ${what} verlangt – sonst wird nach der Zeit automatisch eine Verspätung angenommen.` : `Keine Rückmeldung bei ${what} mehr verlangt.`);
 });
 $('plan').addEventListener('click', e => {   // entfällt / findet doch statt
@@ -1614,9 +1661,9 @@ $('plan').addEventListener('click', e => {   // entfällt / findet doch statt
 $('plan').addEventListener('change', e => {
   const t = e.target, d = t.dataset, S = state.stations, v = +t.value || 0;
   if(d.los !== undefined){ state.losLate = v; if(!v) state.losKnown = false; }
-  else if(d.gd !== undefined && S[+d.gd]){ S[+d.gd].wdelay = v; if(!v) S[+d.gd].knownA = false; }
+  else if(d.gd !== undefined && S[+d.gd]){ S[+d.gd].wdelay = v; if(!v){ S[+d.gd].knownA = false; if(+d.gd > 0) S[+d.gd - 1].knownR = false; } }
   else if(d.ld !== undefined && S[+d.ld]){ S[+d.ld].delay = v; if(!v) S[+d.ld].knownL = false; }
-  else if(d.dd !== undefined && S[+d.dd]) S[+d.dd].delay = Math.max(0, v);
+  else if(d.dd !== undefined && S[+d.dd]){ S[+d.dd].delay = Math.max(0, v); if(!v) S[+d.dd].knownD = false; }
   else return;
   update();
 });
@@ -1714,7 +1761,7 @@ function stSub(s, i){
   if(s.type === 'prep') return `${ca(s.stayCa, dur(s.stay))} Vorbereitung`;
   const p = [];
   if(DEP(s.type) && s.fixed && s.delay) p.push(`${depWord(s.type)} +${dur(s.delay)}`);
-  if(s.fixed && toMin(s.time) !== null) p.push(`${DEP(s.type) ? depWord(s.type) : s.type === 'arrival' ? 'Ankunft' : 'fest'} ${s.timeCa ? 'ca. ' : ''}${s.time}${s.type === 'transit' && toMin(s.arr2) !== null ? ` – an ${s.arr2}` : ''}`);
+  if(s.fixed && toMin(s.time) !== null) p.push(`${DEP(s.type) ? depWord(s.type) : s.type === 'arrival' ? 'Ankunft' : 'fest'} ${s.timeCa ? 'ca. ' : ''}${s.time}${TRS(s.type) && toMin(s.arr2) !== null ? ` – an ${ca(s.arr2Ca, s.arr2)}` : s.type === 'depart' && +s.rdur > 0 ? ` – ${ca(s.arr2Ca, dur(+s.rdur))} Fahrt` : ''}`);
   if(s.after) p.push(`${ca(s.afterCa, dur(s.after))} ${s.type === 'back' ? 'Rückweg' : 'Weg'}${s.buf ? ` (${bufText(s.buf)} Puffer)` : ''}`);
   if(s.early) p.push(`${dur(s.early)} früher da`);
   if(s.stay) p.push(`${ca(s.stayCa, dur(s.stay))} ${s.type === 'pause' ? 'Pause' : 'Aufenthalt'}`);
@@ -1750,7 +1797,7 @@ function updatePreview(c){
       const ib = g.parentNode.querySelector('.ins'); if(ib){ if(s > 0){ ib.dataset.free = s; ib.title = `Punkt in die freie Zeit einfügen (${dur(s)})`; } else { delete ib.dataset.free; ib.title = 'Station hier einfügen'; } }
       return; }
     if(c.lead && k === c.lead){ g.textContent = `Los ${ca(c.departA, fmt(c.depart + c.losLate))} · ${c.gap[k] ? ca(state.stations[k].afterCa, dur(c.gap[k])) + ' Weg' + (c.buf[k] ? ` (inkl. ${dur(c.buf[k])} Puffer)` : '') : 'kein Weg'}`; return; }
-    if(c.rideT[k-1]){ const w = c.gap[k] - c.rideT[k-1]; const d = c.delay[k-1], da = c.adel[k-1]; g.textContent = `Abfahrt ${fmt(c.arr[k-1] + d)}${d ? ` (+${d} Min.)` : ''} · ${dur(c.rideT[k-1])} Fahrt · Ankunft ${fmt(c.arr[k-1] + da + c.rideT[k-1])}${da ? ` (+${da} Min.)` : ''}${w ? ` · ${ca(state.stations[k].afterCa, dur(w))} Weg` : ''}`; return; }
+    if(c.rideT[k-1]){ const w = c.gap[k] - c.rideT[k-1]; const d = c.delay[k-1], da = c.adel[k-1]; g.textContent = `Abfahrt ${fmt(c.arr[k-1] + d)}${d ? ` (+${d} Min.)` : ''} · ${ca(state.stations[k-1].arr2Ca, dur(c.rideT[k-1]))} Fahrt · Ankunft ${ca(state.stations[k-1].arr2Ca, fmt(c.arr[k-1] + da + c.rideT[k-1]))}${da ? ` (+${da} Min.)` : ''}${w ? ` · ${ca(state.stations[k].afterCa, dur(w))} Weg` : ''}`; return; }
     g.textContent = `${state.stations[k-1].type === 'prep' ? 'danach' : 'weiter'} ${ca(c.leaveA[k-1], fmt(c.leave[k-1] + (state.stations[k-1].type === 'flight' && c.ride[k] ? c.delay[k-1] : 0)))} · ${c.ride[k] ? dur(c.gap[k]) + ' unterwegs (aus Abfahrt und Ankunft)' : c.gap[k] ? ca(state.stations[k].afterCa, dur(c.gap[k])) + (c.buf[k] ? ` (inkl. ${dur(c.buf[k])} Puffer)` : '') : 'kein Abstand'}${s > 0 ? ` · ${dur(s)} Puffer` : s < 0 ? ` · ${dur(-s)} zu knapp!` : ''}`;
   });
   if(relMode){
@@ -1799,7 +1846,7 @@ function syncMode(){
   $('addSt').textContent = A ? '+ Punkt hinzufügen' : '+ Station hinzufügen';
   $('stHint').classList.toggle('hide', A); $('stHintA').classList.toggle('hide', !A);
   $('h-note').textContent = A ? 'Text für die Notizen' : 'Text für die Termin-Notizen';
-  $('tplEmpty').textContent = A ? 'Noch keine Vorlagen. Speichere den aktuellen Plan für Abläufe, die öfter vorkommen – z. B. „Geburtstag“ oder „Vereinsfest“.' : 'Noch keine Vorlagen. Speichere den aktuellen Plan für Wege, die öfter vorkommen – z. B. „Schule“ oder „Training“.';
+  $('tplEmpty').textContent = A ? 'Noch nichts gespeichert. Speichere den aktuellen Plan für Abläufe, die öfter vorkommen – z. B. „Geburtstag“ oder „Vereinsfest“.' : 'Noch nichts gespeichert. Speichere den aktuellen Plan für Wege, die öfter vorkommen – z. B. „Schule“ oder „Training“.';
   $('title').placeholder = A ? 'z. B. Geburtstag, Sommerfest oder Umzug' : 'z. B. Zahnarzt oder Elternabend';
   if(typeof syncBin === 'function') syncBin();
 }
@@ -1845,7 +1892,12 @@ const DOT_ICONS = {
   party: '<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.3 10.7 3.6 3.9l4.5 4.5z"/><path d="M6.2 4.6c.4-1.2 1.3-1.9 2.6-2M7.4 5.8c1-.5 2.1-.5 3.2.1"/><circle cx="6" cy="1.6" r=".55" fill="currentColor" stroke="none"/><circle cx="10.3" cy="3.6" r=".55" fill="currentColor" stroke="none"/><circle cx="9.6" cy="8.2" r=".55" fill="currentColor" stroke="none"/></svg>',
   camera: '<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.2 4.1a1 1 0 0 1 1-1h1.5l.9-1.3h2.8l.9 1.3h1.5a1 1 0 0 1 1 1v5a1 1 0 0 1-1 1H2.2a1 1 0 0 1-1-1z"/><circle cx="6" cy="6.5" r="1.8"/></svg>',
   gift: '<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="1.3" y="4" width="9.4" height="2.4" rx=".5"/><path d="M2.3 6.4v4.1h7.4V6.4M6 4v6.5M6 4C5 2.1 3 1.6 3 2.9 3 3.7 4.4 4 6 4zm0 0c1-1.9 3-2.4 3-1.1C9 3.7 7.6 4 6 4z"/></svg>',
-  car: '<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.4 8.4V6.2l1.2-2.7a1 1 0 0 1 .9-.6h5a1 1 0 0 1 .9.6l1.2 2.7v2.2z"/><path d="M1.4 6.2h9.2"/><circle cx="3.5" cy="9.3" r=".9" fill="currentColor"/><circle cx="8.5" cy="9.3" r=".9" fill="currentColor"/></svg>'
+  car: '<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.4 8.4V6.2l1.2-2.7a1 1 0 0 1 .9-.6h5a1 1 0 0 1 .9.6l1.2 2.7v2.2z"/><path d="M1.4 6.2h9.2"/><circle cx="3.5" cy="9.3" r=".9" fill="currentColor"/><circle cx="8.5" cy="9.3" r=".9" fill="currentColor"/></svg>',
+  train: '<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.4" y="1.1" width="7.2" height="7.6" rx="1.8"/><path d="M2.4 5h7.2M4.3 8.7l-1.5 2.2M7.7 8.7l1.5 2.2"/><circle cx="4.3" cy="6.9" r=".5" fill="currentColor"/><circle cx="7.7" cy="6.9" r=".5" fill="currentColor"/></svg>',
+  ship: '<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.2 6.6h9.6L9.2 9.6H2.8z"/><path d="M3.2 6.6V4.3h5.2v2.3M5 4.3V2.2h1.8v2.1"/><path d="M1 11.2c.8-.5 1.6-.5 2.5 0s1.7.5 2.5 0 1.7-.5 2.5 0 1.7.5 2.5 0" stroke-width="1"/></svg>',
+  bike: '<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="2.8" cy="8.2" r="2"/><circle cx="9.2" cy="8.2" r="2"/><path d="M2.8 8.2 4.8 4.4h3.4l1 3.8M4.8 4.4l1.6 3.8 1.8-3.8M4 3h1.8M8.2 4.4 7.8 2.6h1.2"/></svg>',
+  walk: '<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6.6" cy="1.9" r="1.1"/><path d="M6.3 3.9 5.4 7.2l-1.9 3.6M5.4 7.2l1.9 1.5.6 2.1M6 4.4 4 5.6v1.5M6.2 4.2 7.6 6l1.7.5"/></svg>',
+  bag: '<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.2" y="3.4" width="7.6" height="6.4" rx="1.2"/><path d="M4.6 3.4V2.1h2.8v1.3M4.2 3.4v6.4M7.8 3.4v6.4M3.6 9.8v1M8.4 9.8v1"/></svg>',
 };
 function render(){
   if(typeof syncPrepBtn === 'function') syncPrepBtn();
@@ -1922,14 +1974,14 @@ function render(){
       let z = k; while(z < S.length && side[z] === a) z++;
       const nxt = S[z] ? label(S[z]) : '';
       const ab = +s.alignBack || 0, aj = k - ab, alT = ab > 0 && aj >= 0 ? ` · ${s.before ? dur(+s.before) + ' ' : ''}${s.alignBegin ? (s.before ? 'nach Beginn von' : 'mit Beginn von') : 'nach'} ${label(S[aj])}` : '';
-      steps.push({si: k, k: label(s), m: m0, was: w0, ca: ca0, d: `läuft parallel${nxt ? ` (${nxt} richtet sich nach ${label(S[a])})` : ''}${alT}${s.stay ? ` · ${s.type === 'pause' ? 'Pause' : 'dauert'} ${ca(s.stayCa, dur(s.stay))}` : ''}`, ic: TICON[s.type] || '🔹', stop: true, par: true, info: (s.info || '').trim(), dotIcon: dotFor(s), note: ` (läuft parallel${s.stay ? `, ${ca(s.stayCa, dur(s.stay))}` : ''})`});
+      steps.push({si: k, k: label(s), m: m0, was: w0, ca: ca0, d: `läuft parallel${nxt ? ` (${nxt} richtet sich nach ${label(S[a])})` : ''}${alT}${s.stay ? ` · ${s.type === 'pause' ? 'Pause' : 'dauert'} ${ca(s.stayCa, dur(s.stay))}` : ''}`, ic: tIco(s) || '🔹', stop: true, par: true, info: (s.info || '').trim(), dotIcon: dotFor(s), note: ` (läuft parallel${s.stay ? `, ${ca(s.stayCa, dur(s.stay))}` : ''})`});
       if(s.stay) steps.push({k: 'Ende', m: m0 + s.stay, was: w0 + s.stay, ca: ca0 || s.stayCa, merge: true, endRow: true, noNote: true});
       return;
     }
     if(s.par && k){   // gleichzeitig mit dem Punkt davor: gleiche Startzeit, eigene Dauer, verschiebt nichts
       let j = k - 1; while(j > 0 && S[j].par) j--;
       const m0 = c.arr[j] + c.delay[j], w0 = c.plan.arr[j];
-      steps.push({si: k, k: label(s), m: m0, was: w0, ca: c.arrA[j], d: `gleichzeitig mit ${label(S[j])}${s.stay ? ` · ${s.type === 'pause' ? 'Pause' : 'dauert'} ${ca(s.stayCa, dur(s.stay))}` : ''}`, ic: TICON[s.type] || '🔹', stop: true, par: true, info: (s.info || '').trim(), dotIcon: dotFor(s), note: ` (gleichzeitig mit ${label(S[j])}${s.stay ? `, ${ca(s.stayCa, dur(s.stay))}` : ''})`});
+      steps.push({si: k, k: label(s), m: m0, was: w0, ca: c.arrA[j], d: `gleichzeitig mit ${label(S[j])}${s.stay ? ` · ${s.type === 'pause' ? 'Pause' : 'dauert'} ${ca(s.stayCa, dur(s.stay))}` : ''}`, ic: tIco(s) || '🔹', stop: true, par: true, info: (s.info || '').trim(), dotIcon: dotFor(s), note: ` (gleichzeitig mit ${label(S[j])}${s.stay ? `, ${ca(s.stayCa, dur(s.stay))}` : ''})`});
       if(s.stay) steps.push({k: 'Ende', m: m0 + s.stay, was: w0 + s.stay, ca: c.arrA[j] || s.stayCa, merge: true, endRow: true, noNote: true});
       return;
     }
@@ -1956,14 +2008,14 @@ function render(){
       const t = dd === da ? `${dur(dd)} Verspätung` : [`${depWord(s.type)} ${dd ? '+' + dur(dd) : 'pünktlich'}`, `Ankunft ${da ? '+' + dur(da) : 'pünktlich'}`].join(', ');
       parts.unshift(t); noteParts.push(`${dd === da ? t : 'Verspätung: ' + t}, geplant ${fmt(c.arr[k])} Uhr`);
     }
-    if(rideK){ parts.push(`Fahrt ${dur(rideK)}`); noteParts.push(`Ankunft ${fmt(c.arr[k] + c.adel[k] + rideK)} Uhr`); }
+    if(rideK){ parts.push(`Fahrt ${ca(s.arr2Ca && !s.knownR, dur(rideK))}`); noteParts.push(`Ankunft ${ca(s.arr2Ca && !s.knownR, fmt(c.arr[k] + c.adel[k] + rideK))} Uhr`); }
     if(s.stay && AT(s.type)){ parts.push(`dauert ${ca(s.stayCa, dur(s.stay))}${c.exact[k] ? ', Ende fest' : ''}`); noteParts.push(`${ca(s.stayCa, dur(s.stay))}${c.exact[k] ? ', Ende fest' : ''}`); }   // Notizen: nur die Dauer, ohne „dauert“
     else if(s.stay){ parts.push(`${ca(s.stayCa, dur(s.stay))} ${s.type === 'pause' ? 'Pause' : 'Aufenthalt'}${c.exact[k] ? ', Ende fest' : ''}`); noteParts.push(`${s.type === 'pause' ? 'Pause' : 'Aufenthalt'} ${ca(s.stayCa, dur(s.stay))}${c.exact[k] ? ', Ende fest' : ''}`); }
     else if(c.exact[k] && !A && s.type !== 'go'){ parts.push('Ende fest – direkt weiter'); }
     const wd = s.type === 'arrival' || (k && c.rideT[k-1]) ? 0 : c.gd[k] - (k === L0 ? c.losLate + (c.autoLos || 0) : 0) - (k ? c.ld[k-1] : 0);
     if(c.ld[k]){ const t = c.ld[k] > 0 ? `${dur(c.ld[k])} später ${A ? 'fertig' : 'los'}` : `${dur(-c.ld[k])} früher ${A ? 'fertig' : 'los'}`; parts.push(t); noteParts.push(t); }   // (nach Bus/Bahn: steht schon bei der Ankunft)
     const eff0 = c.early[k], arrRow0 = !A && eff0 > 0 && (s.early || c.goneOn[k]);   // eigene Zeile „Ankommen“: Weg-Verspätung steht dort
-    const wdT = wd ? (A ? `${dur(Math.abs(wd))} ${wd > 0 ? 'später' : 'früher'} begonnen` : wd > 0 ? `${dur(wd)} Verspätung unterwegs` : `${dur(-wd)} schneller unterwegs`) : '';
+    const wdT = wd ? (A ? `${dur(Math.abs(wd))} ${wd > 0 ? 'später' : 'früher'} begonnen` : s.type === 'go' ? `${dur(Math.abs(wd))} ${wd > 0 ? 'später' : 'früher'} los` : wd > 0 ? `${dur(wd)} Verspätung unterwegs` : `${dur(-wd)} schneller unterwegs`) : '';
     if(wd && !arrRow0){ parts.unshift(wdT); noteParts.push(wdT); }
     if(c.slack[k] > 0 && !A) parts.push( `${ca(c.slackA[k], dur(c.slack[k]))} Puffer`);
     if(k === last && s.stay && !A){ parts.push(`bis ${ca(c.leaveA[k], fmt(c.leave[k]))}`); noteParts.push(`bis ${ca(c.leaveA[k], fmt(c.leave[k]))} Uhr`); }
@@ -1977,14 +2029,14 @@ function render(){
     if(arrRow){
       const tr = DEP(s.type), fl = s.type === 'flight', what = tr ? depWord(s.type) : label(s);
       const why = whyText(s);
-      steps.push({bin: 'arr', si: k, binM: c.arr[k] - eff, k: fl ? 'Am Flughafen' : tr ? 'An der Haltestelle' : 'Ankommen', m: c.arr[k] - eff, was: c.plan.arr[k] - c.plan.early[k], ca: c.arrA[k], late: (c.arr[k] - eff) - (c.plan.arr[k] - c.plan.early[k]), d: `${wdT ? wdT + ' · ' : ''}${dur(eff)} vor ${what}${why ? ' · ' + why : ''}`, ic: fl ? '🛄' : tr ? '🚏' : '📍', dotIcon: tr ? '' : 'flag', note: ` (${wdT ? wdT + ', ' : ''}${dur(eff)} vor ${what}${why ? ' – ' + why : ''})`});
+      steps.push({bin: 'arr', si: k, binM: c.arr[k] - eff, k: fl ? 'Am Flughafen' : tr ? (s.type === 'depart' ? 'Am Abfahrtsort' : 'An der Haltestelle') : 'Ankommen', m: c.arr[k] - eff, was: c.plan.arr[k] - c.plan.early[k], ca: c.arrA[k], late: (c.arr[k] - eff) - (c.plan.arr[k] - c.plan.early[k]), d: `${wdT ? wdT + ' · ' : ''}${dur(eff)} vor ${what}${why ? ' · ' + why : ''}`, ic: fl ? '🛄' : s.type === 'depart' ? depEmo(s) : tr ? '🚏' : '📍', dotIcon: tr ? '' : 'flag', note: ` (${wdT ? wdT + ', ' : ''}${dur(eff)} vor ${what}${why ? ' – ' + why : ''})`});
     }
     const lb = c.lateAt[k], anc = c.rel && k === S.length - 1;
     const al = anc && c.relLate > 0 ? `Verspätung erwartet: voraussichtlich ${dur(c.relLate)} später da` : anc && c.relLate < 0 ? `voraussichtlich ${dur(-c.relLate)} früher da`
       : '';
     const tooLate = lb > 0 && !anc ? `${dur(lb)} zu spät` : '';
     const expA = lb > 0 && !anc ? c.arr[k] - c.early[k] + lb : undefined;
-    steps.push({bin: s.type === 'transit' && s.fixed ? (arrRow ? 'tr' : 'tr+') : s.type === 'prep' || arrRow ? '' : 'arr', canLeave: s.stay > 0 && !DEP(s.type) && s.type !== 'prep' && k < S.length - 1 && S[k+1].type !== 'prep', ride: rideK, si: k, binM: c.arr[k] - c.early[k] + (lb > 0 ? lb : 0), anchor: anc, al, expA, tooLate, k: label(s), m: c.arr[k] + c.delay[k], was: c.delay[k] ? c.arr[k] : c.plan.arr[k], late: (anc && c.relLate) || c.ld[k] || c.delay[k] || (rideK ? c.adel[k] : 0) || (arrRow || (s.fixed && toMin(s.time) !== null) ? 0 : wd), ca: c.arrA[k], depLab: DEP(s.type) && s.fixed ? depWord(s.type) : '', info: (s.info || '').trim(), d: parts.join(' · '), ic: s.type === 'termin' && arrRow ? '📅' : TICON[s.type], stop: s.type === 'stop' || s.type === 'custom' || s.type === 'task', fixed: s.fixed && toMin(s.time) !== null, dotIcon: dotFor(s, arrRow), note: noteParts.length ? ` (${noteParts.join(', ')})` : '', ...(losHere && k === L0 ? {go:true, dotIcon: A ? dotFor(s) || 'go' : s.type === 'go' || !TDOT[s.type] ? 'go' : TDOT[s.type], ic: s.type === 'go' ? '➡️' : TICON[s.type]} : {})});
+    steps.push({bin: DEP(s.type) && s.fixed ? (arrRow ? 'tr' : 'tr+') : s.type === 'prep' || arrRow ? '' : 'arr', canLeave: s.stay > 0 && !DEP(s.type) && s.type !== 'prep' && k < S.length - 1 && S[k+1].type !== 'prep', ride: rideK, si: k, binM: c.arr[k] - c.early[k] + (lb > 0 ? lb : 0), anchor: anc, al, expA, tooLate, k: label(s), m: c.arr[k] + c.delay[k], was: c.delay[k] ? c.arr[k] : c.plan.arr[k], late: (anc && c.relLate) || c.ld[k] || c.delay[k] || (rideK ? c.adel[k] : 0) || (arrRow || (s.fixed && toMin(s.time) !== null) ? 0 : wd), ca: c.arrA[k], depLab: DEP(s.type) && s.fixed && !label(s).startsWith(depWord(s.type)) ? depWord(s.type) : '', info: (s.info || '').trim(), d: parts.join(' · '), ic: s.type === 'termin' && arrRow ? '📅' : tIco(s), stop: s.type === 'stop' || s.type === 'custom' || s.type === 'task', fixed: s.fixed && toMin(s.time) !== null, dotIcon: dotFor(s, arrRow), note: noteParts.length ? ` (${noteParts.join(', ')})` : '', ...(losHere && k === L0 ? {go:true, dotIcon: A ? dotFor(s) || 'go' : s.type === 'go' || !TDOT[s.type] ? 'go' : TDOT[s.type], ic: s.type === 'go' ? '➡️' : tIco(s)} : {})});
     // Ablauf: Ende des Punkts als zweite Uhrzeit („bis …“)
     // Ablauf: beginnt der nächste Punkt früher (z. B. fester Zeitpunkt „Start −10“), endet dieser entsprechend früher
     let aEnd = c.arr[k] + s.stay + (c.ld[k] || 0);
@@ -1992,12 +2044,12 @@ function render(){
     if(A && s.stay > 0 && !rideK && !depStep) steps.push({k: 'Ende', m: aEnd, was: c.plan.arr[k] + s.stay, ca: c.kL && c.kL[k] ? false : c.arrA[k] || !!s.stayCa, merge: true, endRow: true, noNote: true});   // Ende der Dauer (nicht „spätestens weiter“)
     if(rideK){
       // Ankunft von Bus/Bahn: zweite Uhrzeit in der Zeile der Haltestelle („an …“)
-      steps.push({k:'Ankunft', m: c.arr[k] + c.adel[k] + rideK, was: c.arr[k] + rideK, ca: c.arrA[k], d: k < last && gapNext ? toNext : '', ic:'🛬', merge:true, rideArr:true, noNote:true});
+      steps.push({k:'Ankunft', m: c.arr[k] + c.adel[k] + rideK, was: c.arr[k] + rideK, ca: (c.arrA[k] || rideCa(S[k])) && !S[k].knownR, wca: c.plan.arrA[k] || rideCa(S[k]), d: k < last && gapNext ? toNext : '', ic:'🛬', merge:true, rideArr:true, noNote:true});
     }
     if(depStep){
       const latest = c.slack[k] > 0;
       const home = S[k+1].type === 'back';
-      steps.push({k: (home ? 'Rückweg' : 'Weiter') + (latest ? ' spätestens' : ''), m: c.leave[k], was: c.plan.leave[k], ca: c.leaveA[k], d: toNext, ic:'➡️', dotIcon:'go', merge:true, latest, note: ` (Weg ${ca(nextCa, dur(gapNext))})`});
+      steps.push({k: (home ? 'Rückweg' : 'Weiter') + (latest ? ' spätestens' : ''), m: c.leave[k], was: c.plan.leave[k], ca: c.leaveA[k], wca: c.plan.leaveA[k], d: toNext, ic:'➡️', dotIcon:'go', merge:true, latest, note: ` (Weg ${ca(nextCa, dur(gapNext))})`});
     }
   });
   // Ablauf: Punkte, die am Punkt danach hängen, können früher liegen als Punkte davor – auf der Startseite zeitlich einsortieren
@@ -2006,19 +2058,21 @@ function render(){
     gr.forEach((g, i) => { g.i = i; }); gr.sort((a, b) => (a[0].m - b[0].m) || (a.i - b.i)); steps = gr.flat();
   }
   { let cx = !!c.allCancel; steps.forEach(x => { if(x.go || x.ready || x.bin === 'los') cx = !!c.allCancel; else if(x.si !== undefined && !x.merge) cx = c.cancel[x.si]; else if(!x.merge) cx = !!c.allCancel; /* „Los“/„Vorbereiten“ entfallen nur, wenn alles entfällt */ if(cx || c.allCancel){ x.cancel = true; x.late = 0; x.tooLate = ''; } }); }   // entfällt: ganze Zeile samt „Ende“/„weiter“
-  if(AUTO){ const A0 = A, w = AUTO.kind === 'los' ? 'noch nicht los' : AUTO.kind === 'a' ? (A0 ? 'noch nicht gestartet' : 'noch nicht da') : (A0 ? 'noch nicht fertig' : 'noch nicht los');
-    const tgt = AUTO.kind === 'los' ? steps.find(x => x.bin === 'los') : AUTO.kind === 'a' ? steps.find(x => x.si === AUTO.k && x.bin === 'arr') : steps.find(x => x.si === AUTO.k && x.canLeave);
+  if(AUTO){ const A0 = A, w = AUTO.kind === 'los' ? 'noch nicht los' : AUTO.kind === 'a' ? (A0 ? (S[AUTO.k] && S[AUTO.k].type === 'end' ? 'noch nicht fertig' : 'noch nicht gestartet') : AUTO.k === c.lead && steps.some(x => x.go && x.si === AUTO.k && x.bin === 'arr') ? 'noch nicht los' : 'noch nicht da') : AUTO.kind === 'd' ? (S[AUTO.k] && S[AUTO.k].type === 'flight' ? 'noch nicht abgeflogen' : 'noch nicht abgefahren') : AUTO.kind === 'r' ? 'noch nicht angekommen' : (A0 ? 'noch nicht fertig' : 'noch nicht los');
+    const tgt = AUTO.kind === 'los' ? steps.find(x => x.bin === 'los') : AUTO.kind === 'a' ? steps.find(x => x.si === AUTO.k && (x.bin === 'arr' || x.bin === 'tr+')) : AUTO.kind === 'd' || AUTO.kind === 'r' ? steps.find(x => x.si === AUTO.k && (x.bin === 'tr' || x.bin === 'tr+')) : steps.find(x => x.si === AUTO.k && x.canLeave);
     if(tgt){ tgt.wait = w; tgt.late = 0; } }
   if(A) steps.forEach(s => { if(s.si !== undefined && isOrga(S, s.si)) s.orga = true; });
   steps.forEach(s => s.at = at(base, s.m));
   // Im Ablauf: „Weiter“ in die Zeile der Station davor legen (ein Punkt, zwei Uhrzeiten)
   // an jeder nicht festen Station: gesamte Abweichung vom ursprünglichen Plan (feste Termine: nur „zu spät“ bzw. später/früher los)
   if(!c.rel) steps.forEach(st => { if((!st.fixed || A) && !st.merge && !st.anchor && st.was !== undefined && st.m !== undefined && !st.wait) st.late = Math.round(st.m - st.was); });   // „noch nicht da“ steht statt der Minuten
+  // geplante Zeit war nur „ca.“ (auch wenn sie jetzt durch „Bin da“/Verspätung genau ist): keine alte Zeit, keine „+10 Min.“
+  steps.forEach(st => { if(st.si !== undefined && !st.merge && !st.fixed && !st.go && st.bin !== 'los' && c.plan.arrA[st.si]) st.wca = true; });
   const all = steps, view = [];
   for(const s of all){
     if(s.merge && view.length){
       const p = view[view.length-1];
-      Object.assign(p, {m2: s.m, was2: s.was, at2: s.at, latest: s.latest, ca2: s.ca, rideArr: !!s.rideArr});
+      Object.assign(p, {m2: s.m, was2: s.was, at2: s.at, latest: s.latest, ca2: s.ca, wca2: !!s.wca, rideArr: !!s.rideArr});
       p.d = [p.d, s.rideArr || s.endRow ? '' : `${s.k.startsWith('Rückweg') ? 'Rückweg' : 'weiter'} ${s.latest ? 'spätestens ' : 'um '}${ca(s.ca, fmt(s.m))}`, s.d].filter(Boolean).join(' · ');
     } else view.push({...s});
   }
@@ -2082,7 +2136,8 @@ function render(){
   // beim Drucken immer das volle Datum zeigen (aus „Heute“ wird „Heute, Montag, 23.11.2026“)
   $('printDate').textContent = !c.rel && !state.rep && !state.date && word ? `, ${dLong(base)}` : '';
 
-  $('plan').innerHTML = steps.map((s, i) => { const nt = !!s.anchor; return `<li class="${s.cancel ? 'cancel ' : ''}${s.fixed ? 'fixed' : ''}${s.fixed && s.ca ? ' approx' : ''}${s.prepStep || s.orga ? ' ready' : ''}${nt ? ' notime' : ''}" data-i="${i}"><span class="tc">${s.depLab ? `<span class="tlab">${s.depLab}</span>` : ''}${!nt && s.was !== undefined && s.was !== s.m ? `<s class="was">${fmtD(s.was)}</s>` : ''}<time${!nt && s.was !== undefined && s.was !== s.m ? ` class="moved${s.m < s.was ? ' earlier' : ''}"` : ''}>${s.dotIcon ? `<span class="pdot ico" data-ic="${s.dotIcon}">${DOT_ICONS[s.dotIcon]}</span>` : `<span class="pdot${s.stop ? ' small' : ''}"></span>`}${nt ? '' : `<span class="tv${s.ca && !s.fixed ? ' approx' : ''}">${s.ca ? '<span class="ca-s">ca.</span>' : ''}${fmtD(s.m)}</span>`}</time>${relWord(s.m) && !nt ? `<span class="rv">${relWord(s.m)}</span>` : ''}${s.expA !== undefined ? `<span class="exp">erwartet<b>${fmtD(s.expA)}</b></span>` : ''}${s.m2 !== undefined ? `<span class="t2">${s.rideArr ? 'Ankunft' : 'bis'}${s.latest ? ' max' : ''}${s.ca2 ? ' ca.' : ''} ${s.was2 !== undefined && s.was2 !== s.m2 ? `<s>${fmtD(s.was2)}</s> <b class="moved${s.m2 < s.was2 ? ' earlier' : ''}">` : '<b>'}${fmtD(s.m2)}</b></span>` : ''}</span><div><span class="k">${esc(s.k)}${dayNote(s.m)}${s.cancel ? '<span class="lateb cancb">entfällt</span>' : ''}${s.tooLate ? `<span class="lateb">${esc(s.tooLate)}</span>` : ''}${s.wait ? `<span class="lateb waitb">${esc(s.wait)}</span>` : ''}${s.late ? `<span class="lateb${s.late < 0 ? ' earlyb' : ''}">${s.late > 0 ? '+' : '−'}${Math.abs(s.late)} Min.</span>` : ''}</span>${s.al ? `<span class="al">${esc(s.al)}</span>` : ''}${s.d ? `<span class="d">${esc(relText(s.d))}</span>` : ''}${s.info ? `<span class="in">${esc(s.info)}</span>` : ''}${binMode && !relMode && !s.cancel && (s.bin || s.canLeave) ? binButtons(s, i) : ''}${binMode ? delayCtl(s, s.si !== undefined && s.bin !== 'los' && steps.findIndex(x => x.si === s.si && x.bin !== 'los') === i, s.si !== undefined && s.bin !== 'los' && !s.merge && steps.reduce((m, x, j) => x.si === s.si && x.bin !== 'los' && !x.merge ? j : m, -1) === i) : ''}</div><span class="cd"></span></li>`; }).join('');
+  // „ca.“-Zeiten: keine alte Uhrzeit und keine „+10 Min.“ – war ja nur ungefähr; die neue Zeit bleibt rot (nur in der Anzeige)
+  $('plan').innerHTML = steps.map((s0, i) => { const s = s0.ca || s0.ca2 || s0.wca || s0.wca2 ? {...s0, ...(s0.ca || s0.wca ? {noWas: true, late: 0} : {}), ...(s0.ca2 || s0.wca2 ? {noWas2: true} : {})} : s0; const nt = !!s.anchor; return `<li class="${s.cancel ? 'cancel ' : ''}${s.fixed ? 'fixed' : ''}${s.fixed && s.ca ? ' approx' : ''}${s.prepStep || s.orga ? ' ready' : ''}${nt ? ' notime' : ''}" data-i="${i}"><span class="tc">${s.depLab ? `<span class="tlab">${s.depLab}</span>` : ''}${!nt && !s.noWas && s.was !== undefined && s.was !== s.m ? `<s class="was">${fmtD(s.was)}</s>` : ''}<time${!nt && s.was !== undefined && s.was !== s.m ? ` class="moved${s.m < s.was ? ' earlier' : ''}"` : ''}>${s.dotIcon ? `<span class="pdot ico" data-ic="${s.dotIcon}">${DOT_ICONS[s.dotIcon]}</span>` : `<span class="pdot${s.stop ? ' small' : ''}"></span>`}${nt ? '' : `<span class="tv${s.ca && !s.fixed ? ' approx' : ''}">${s.ca ? '<span class="ca-s">ca.</span>' : ''}${fmtD(s.m)}</span>`}</time>${relWord(s.m) && !nt ? `<span class="rv">${relWord(s.m)}</span>` : ''}${s.expA !== undefined ? `<span class="exp">erwartet<b>${fmtD(s.expA)}</b></span>` : ''}${s.m2 !== undefined ? `<span class="t2">${s.rideArr ? 'Ankunft' : 'bis'}${s.latest ? ' max' : ''}${s.ca2 ? ' ca.' : ''} ${s.was2 !== undefined && s.was2 !== s.m2 ? `${s.noWas2 ? '' : `<s>${fmtD(s.was2)}</s> `}<b class="moved${s.m2 < s.was2 ? ' earlier' : ''}">` : '<b>'}${fmtD(s.m2)}</b></span>` : ''}</span><div><span class="k">${esc(s.k)}${dayNote(s.m)}${s.cancel ? '<span class="lateb cancb">entfällt</span>' : ''}${s.tooLate ? `<span class="lateb">${esc(s.tooLate)}</span>` : ''}${s.wait ? `<span class="lateb waitb">${esc(s.wait)}</span>` : ''}${s.late ? `<span class="lateb${s.late < 0 ? ' earlyb' : ''}">${s.late > 0 ? '+' : '−'}${Math.abs(s.late)} Min.</span>` : ''}</span>${s.al ? `<span class="al">${esc(s.al)}</span>` : ''}${s.d ? `<span class="d">${esc(relText(s.d))}</span>` : ''}${s.info ? `<span class="in">${esc(s.info)}</span>` : ''}${binMode && !relMode && !s.cancel && (s.bin || s.canLeave) ? binButtons(s, i) : ''}${binMode ? delayCtl(s, s.si !== undefined && s.bin !== 'los' && steps.findIndex(x => x.si === s.si && x.bin !== 'los') === i, s.si !== undefined && s.bin !== 'los' && !s.merge && steps.reduce((m, x, j) => x.si === s.si && x.bin !== 'los' && !x.merge ? j : m, -1) === i) : ''}</div><span class="cd"></span></li>`; }).join('');
 
   if(!edited){
     const lines = [];
@@ -2155,7 +2210,7 @@ function renderSplit(c, S, hidden){
   let cur = 0;
   const add = (cls, min, what, ic, ph, hide) => { if(min > 0){ seg.push({cls, min, what, ic, ph, hide: !!hide, t: cur}); cur += min; } };   // ph: Phase einer Verspätung (Farbe der Schraffur)
   const lead = c.lead, stayCls = s => s.type === 'pause' ? 'c-pause' : s.type === 'aprep' || s.type === 'prep' ? 'c-prep' : s.type === 'way' ? 'c-drive' : 'c-stay';
-  cur = lead ? c.arr[0] : c.arr[0] - (c.early[0] || 0) - c.gap[0];
+  cur = lead ? c.arr[0] : A && c.plan ? Math.min(c.arr[0], c.plan.arr[0]) - (c.early[0] || 0) - c.gap[0] : c.arr[0] - (c.early[0] || 0) - c.gap[0];   // Ablauf: später begonnen am ersten Punkt sichtbar (ab der geplanten Zeit)
   const t0 = cur;
   let ord = S.map((x, k) => k);   // hängende Punkte (früher als Punkte davor) zeitlich einsortieren
   if(A && c.held && c.held.some(Boolean)){ ord = ord.filter(k => !c.held[k]);
@@ -2172,7 +2227,7 @@ function renderSplit(c, S, hidden){
     const prevPh = seg.length ? seg[seg.length - 1].cls : 'c-drive';
     const w = s.type === 'arrival' ? 0 : c.gd[k] || 0;
     const wd = s.type === 'arrival' || A ? 0 : Math.max(-240, Math.min(240, +s.wdelay || 0)), dep = w - wd;   // dep: später/früher los, wd: unterwegs (im Ablauf verschiebt alles den Beginn)
-    const g = c.gapE ? c.gapE[k] : c.gap[k], arrive = c.arr[k] - (c.early[k] || 0) + (s.fixed && toMin(s.time) !== null ? Math.max(0, c.lateAt[k] || 0) : 0);
+    const g = c.gapE ? c.gapE[k] : c.gap[k], arrive = c.arr[k] - (c.early[k] || 0) + (s.fixed && toMin(s.time) !== null ? Math.max(0, c.lateAt[k] || 0) : 0) + (s.type === 'arrival' && k && DEP(S[k-1].type) && !A ? Math.max(0, c.delay[k-1] || 0) : 0);   // feste Ankunft nach verspätetem Abflug: entsprechend später
     const afterTransit = k && DEP(S[k-1].type);
     let j = k; while(j < S.length - 1 && state.stations[j].par) j++;   // gleichzeitige Punkte zählen nicht
     // 1) zwischen Ende davor und Aufbruch: später los (schraffiert), sonst Luft (Puffer)
@@ -2180,20 +2235,23 @@ function renderSplit(c, S, hidden){
     let travel = g + Math.min(0, wd);
     const travelStart = arrive - travel - Math.max(0, wd);
     const before = travelStart - cur;
-    if(afterTransit){ const dd = Math.min(Math.max(0, c.delay[k-1] || 0), Math.max(0, before)); add('c-late', dd, `Verspätung ${depWord(S[k-1].type)} ${label(S[k-1])}`, '', 'c-stay'); add('c-buf', before - dd, 'Puffer'); }
+    if(afterTransit){ const dd = Math.min(Math.max(0, c.delay[k-1] || 0), Math.max(0, before)); add('c-late', dd, `Verspätung ${label(S[k-1]).startsWith(depWord(S[k-1].type)) ? label(S[k-1]) : depWord(S[k-1].type) + ' ' + label(S[k-1])}`, '', 'c-stay'); add('c-buf', before - dd, 'Puffer'); }
     else {
       const late = Math.min(Math.max(0, dep), Math.max(0, before));
       add('c-buf', before - late, A ? `frei vor ${label(S[j])}` : k ? `Puffer bei ${label(S[k-1])}` : 'Puffer');
-      add('c-late', late, A ? (k ? `${label(S[k-1])} später fertig` : 'Später begonnen') : k === lead ? 'Später losgekommen' : `Später los bei ${label(S[k-1])}`, '', prevPh);
+      add('c-late', late, A ? (+s.wdelay > 0 || !k ? `${label(s)} später begonnen` : `${label(S[k-1])} später fertig`) : k === lead ? 'Später losgekommen' : `Später los bei ${label(S[k-1])}`, '', prevPh);
     }
     // 2) unterwegs: Fahrt, Weg, Puffer für den Weg, Verspätung unterwegs
     let ride = k && c.rideT[k-1] ? c.rideT[k-1] : c.ride[k] ? g : 0, bf = c.buf[k] || 0, walk = g - ride - bf;
     if(wd < 0){ let r = -wd; const cut = x => { const d = Math.min(x, r); r -= d; return x - d; }; bf = cut(bf); walk = cut(walk); ride = cut(ride); }
-    const ic = k && DEP(S[k-1].type) ? (S[k-1].type === 'flight' ? 'plane' : 'bus') : '';
+    const ic = k && DEP(S[k-1].type) ? (dotFor(S[k-1]) || (S[k-1].type === 'flight' ? 'plane' : 'bus')) : '';   // gleiches Symbol wie im Fortschrittsbalken (z. B. Schiff)
     add('c-ride', ride, `${k && S[k-1].type === 'flight' ? 'Flug' : 'Fahrt'} bis ${goal(s)}`, ic);
+    const lateRide = ride > 0 && !A;   // nach Bus/Bahn/Schiff: spätere Ankunft direkt hinter der Fahrt (vor dem Weg)
+    if(lateRide) add('c-late', Math.max(0, wd), `Spätere Ankunft (${k && S[k-1].type === 'flight' ? 'Flug' : 'Fahrt'})`, '', 'c-ride');
     add(A ? 'c-buf' : 'c-drive', walk, A ? `Abstand vor ${label(S[j])}` : s.type === 'back' ? 'Rückweg' : `Weg bis ${goal(s)}`);
     add('c-buf', bf, `Puffer für den Weg bis ${goal(s)}`);
-    add('c-late', Math.max(0, wd), `Verspätung ${A ? 'vor' : 'auf dem Weg zu'} ${label(S[j])}`, '', A ? prevPh : ride && !walk ? 'c-ride' : 'c-drive');
+    if(s.type === 'arrival' && !A && ride) add('c-late', Math.max(0, +s.wdelay || 0), `Spätere Ankunft (${k && S[k-1].type === 'flight' ? 'Flug' : 'Fahrt'})`, '', 'c-ride');   // feste Ankunft später
+    if(!lateRide) add('c-late', Math.max(0, wd), s.type === 'go' && !A ? 'Später losgekommen' : `Verspätung ${A ? 'vor' : 'auf dem Weg zu'} ${label(S[j])}`, '', A ? prevPh : ride && !walk ? 'c-ride' : 'c-drive');
     // früher dran: grüner Rahmen ab der Ankunft, so lange wie man früher ist
     const gain = Math.max(0, -dep) + Math.max(0, -wd);
     if(gain) frames.push({t: cur, min: gain, what: `${dur(gain)} früher ${A ? 'dran' : 'da'} bei ${label(S[j])}`});
@@ -2204,7 +2262,7 @@ function renderSplit(c, S, hidden){
     add('c-stay', want, `Zeit vor Ort (${whyText(s) ? whyText(s) + ' – ' : ''}vor ${label(s)})`);
     // 4) Aufenthalt / Programmpunkt (bei Verspätung zu einem festen Termin kürzer – das Ende bleibt)
     let stv = s.stay; if(cur > c.arr[k]){ stv = Math.max(0, stv - (cur - c.arr[k])); }
-    add(stayCls(s), stv, AT(s.type) || s.type === 'pause' || s.type === 'prep' ? label(s) : `Aufenthalt ${label(s)}`, dotFor(s), '', own);
+    add(stayCls(s), stv, AT(s.type) || s.type === 'pause' || s.type === 'prep' ? label(s) : `Aufenthalt ${label(s)}`, dotFor(s, !A && c.early[k] > 0 && (s.early || c.goneOn[k])), '', own);   // wie die Zeile der Station (mit „Ankommen“ davor: Kalender)
   });
   const vis = seg.filter(x => !x.hide);   // ausgeblendete Vorbereitung/Orga verschwinden ganz
   // freie Zeit/Puffer, die nur zu ausgeblendeter Vorbereitung/Orga am Anfang bzw. Ende gehört, fällt mit weg
@@ -2237,7 +2295,7 @@ function renderSplit(c, S, hidden){
   fitSplit();
   placeSplit();
   const sum = cls => vis.filter(x => x.cls === cls).reduce((a, x) => a + x.min, 0), fsum = frames.reduce((a, f) => a + f.min, 0);
-  $('sleg').innerHTML = [['c-prep', A ? 'Orga' : 'Vorbereitung'],['c-drive','Weg'],['c-ride', S.some(x => x.type === 'flight') && !S.some(x => x.type === 'transit') ? 'Flug' : 'Fahrt'],['c-stay', A ? 'Programm' : 'Vor Ort'],['c-buf','Puffer'],['c-pause','Pause'],['c-late','Verspätung']]
+  $('sleg').innerHTML = [['c-prep', A ? 'Orga' : 'Vorbereitung'],['c-drive','Weg'],['c-ride', S.some(x => x.type === 'flight') && !S.some(x => TRS(x.type)) ? 'Flug' : 'Fahrt'],['c-stay', A ? 'Programm' : 'Vor Ort'],['c-buf','Puffer'],['c-pause','Pause'],['c-late','Verspätung']]
     .filter(([cls]) => sum(cls)).map(([cls, name]) => `<span class="${cls}">${name} ${dur(sum(cls))}</span>`).join('') + (fsum ? `<span class="c-early">früher dran ${dur(fsum)}</span>` : '');
   $('stotal').textContent = `Gesamtzeit ${dur(total)}`;
   splitNow();
@@ -2269,7 +2327,7 @@ function splitNow(){
 /* Countdown und Fortschrittsbalken – läuft jede halbe Minute */
 function tick(){
   const now = Date.now();
-  if((state.losReq || state.stations.some(x => rA(x) || rL(x))) && now - autoT > 30000){ autoT = now; render(); return; }   // Rückmeldung verlangt: alle 30 s neu rechnen
+  if((state.losReq || state.stations.some(x => rA(x) || rL(x) || rD(x) || rR(x))) && now - autoT > 30000){ autoT = now; render(); return; }   // Rückmeldung verlangt: alle 30 s neu rechnen
   miniSync();
   splitNow();
   if(steps.length && !am() && prepHidden !== (prepOver() && !prepPeek)){ render(); return; }   // Vorbereitung gerade vorbei
@@ -2337,7 +2395,7 @@ setInterval(tick, 30000);
 /* Verspätungen einstellen: den roten Punkt an die Stelle ziehen, an der man gerade ist.
    Die Stelle legt den Stand absolut fest: alles ab dieser Stelle wird neu berechnet (frühere Einträge danach fallen weg),
    davor bleibt, wie es ist. Während des Ziehens zeigt der Plan schon das Ergebnis. */
-const DRAG_KEYS = ['losLate', 'losKnown'], DRAG_SK = ['wdelay', 'delay', 'knownA', 'knownL'];
+const DRAG_KEYS = ['losLate', 'losKnown'], DRAG_SK = ['wdelay', 'delay', 'knownA', 'knownL', 'knownD', 'knownR'];
 const dragSnap = () => ({g: DRAG_KEYS.map(k => state[k]), s: state.stations.map(x => DRAG_SK.map(k => x[k]))});
 const dragRestore = o => { DRAG_KEYS.forEach((k, i) => { state[k] = o.g[i]; }); state.stations.forEach((x, i) => DRAG_SK.forEach((k, j) => { x[k] = o.s[i][j]; })); };
 function dragClear(key, L0){   // alles ab Ereignis „key“ zurücksetzen; davor liegende verlangte Rückmeldungen gelten als erledigt
@@ -2345,7 +2403,8 @@ function dragClear(key, L0){   // alles ab Ereignis „key“ zurücksetzen; dav
   if(2 * L0 >= key){ state.losLate = 0; state.losKnown = false; } else if(state.losReq) state.losKnown = true;
   S.forEach((x, j) => {
     if(2 * j + 1 >= key){ x.wdelay = 0; x.knownA = false; } else if(rA(x)) x.knownA = true;
-    if(2 * j + 2 >= key){ x.delay = 0; x.knownL = false; } else if(rL(x)) x.knownL = true;
+    if(2 * j + 3 >= key) x.knownR = false; else if(rR(x)) x.knownR = true;   // Ankunft der Fahrt = Ankunft bei der nächsten Station
+    if(2 * j + 2 >= key){ x.delay = 0; x.knownL = false; x.knownD = false; } else { if(rL(x)) x.knownL = true; if(rD(x)) x.knownD = true; }
   });
 }
 const dragYs = () => { const fr = $('flow').getBoundingClientRect().top; return [...document.querySelectorAll('#plan li')].map(li => { const d = li.querySelector('.pdot') || li.querySelector('time'), r = d.getBoundingClientRect(); return r.top - fr + r.height / 2; }); };
@@ -2551,6 +2610,7 @@ $('stations').addEventListener('change', e => {
   else if(f === 'untilDay'){ o.s.untilDay = +e.target.value || 0; syncUntil(o.s); }
   else if(f === 'untilCa'){ o.s.untilCa = e.target.checked; syncUntil(o.s); }
   else if(f === 'afterCa' || f === 'stayCa' || f === 'timeCa' || f === 'beforeCa') o.s[f] = e.target.checked;
+  else if(f === 'arr2Ca'){ o.s.arr2Ca = e.target.checked; o.el.querySelectorAll('input[data-f=arr2Ca]').forEach(x => { x.checked = o.s.arr2Ca; }); }   // ein „ca.“ für Ankunft und Fahrzeit
   else if(f === 'exact') o.s.exact = e.target.checked;
   else if(f === 'par'){ o.s.par = e.target.checked; renderStations(); }
   else if(f === 'snap'){
@@ -2564,6 +2624,7 @@ $('stations').addEventListener('change', e => {
     openIdx = to; renderStations();
   }
   else if(f === 'buf') o.s.buf = e.target.value;
+  else if(f === 'rdur'){ o.s.rdur = +e.target.value || 0; if(o.s.rdur){ o.s.arr2 = ''; const a = o.el.querySelector('input[data-f=arr2]'); if(a) a.value = ''; } }   // Fahrzeit ersetzt die Ankunftszeit
   else if(f === 'delay'){ o.s.delay = +e.target.value; e.target.closest('.dl').classList.toggle('on', !!o.s.delay); }
   else if(f === 'fixed'){
     o.s.fixed = e.target.checked;
@@ -2586,7 +2647,7 @@ $('stations').addEventListener('input', e => {
   else if(f === 'until'){ const had = useUntil(o.s); o.s.until = e.target.value;
     if(!had && toMin(o.s.until) !== null && toMin(o.s.time) !== null && (+o.s.untilDay || 0) <= (+o.s.day || 0)) o.s.untilDay = clamp((+o.s.day || 0) + (toMin(o.s.until) <= toMin(o.s.time) ? 1 : 0), -7, 7);   // selbst gewählten Tag behalten   // Ende vor Beginn → nächster Tag
     syncUntil(o.s); if(had !== useUntil(o.s)) renderStations(); else update(); }
-  else if(f === 'arr2'){ o.s.arr2 = e.target.value; update(); }
+  else if(f === 'arr2'){ o.s.arr2 = e.target.value; if(toMin(o.s.arr2) !== null && o.s.rdur){ o.s.rdur = 0; const r = o.el.querySelector('select[data-f=rdur]'); if(r) r.value = '0'; } update(); }   // Ankunft ersetzt die Fahrzeit
 });
 
 $('note').addEventListener('input', () => { edited = true; });
@@ -2603,15 +2664,15 @@ const TPL_KEY = 'zeitplan-vorlagen';
 // aufgeklappt oder zu – merkt sich der Browser
 try { $('tplDet').open = localStorage.getItem('tpTplOpen') === '1'; } catch(e) {}
 $('tplDet').addEventListener('toggle', () => { try { localStorage.setItem('tpTplOpen', $('tplDet').open ? '1' : '0'); } catch(e) {} });
-const TPL_FIELDS = ['title','route','link','linkName','rep','repDays','showPrep','mode','stations'];   // ohne Datum
+const TPL_FIELDS = ['title','route','link','linkName','rep','repDays','showPrep','mode','stations','liveId'];   // liveId: Live-Übertragung später wieder aufrufen   // ohne Datum
 const loadTpls = () => { try { const t = JSON.parse(localStorage.getItem(TPL_KEY) || '[]'); return Array.isArray(t) ? t : []; } catch(e) { return []; } };
 const saveTpls = t => { try { localStorage.setItem(TPL_KEY, JSON.stringify(t)); return true; } catch(e) { return false; } };
 function renderTpls(){
   { const n = loadTpls().length; $('tplCount').textContent = n ? `(${n})` : ''; }
   const t = loadTpls();
-  $('tplList').innerHTML = t.map((x, i) => `<span class="tpl"><button type="button" class="use" data-i="${i}" title="Vorlage laden">${esc(x.name)}</button><button type="button" class="over" data-i="${i}" title="Mit den aktuellen Einstellungen überschreiben" aria-label="Vorlage ${esc(x.name)} mit den aktuellen Einstellungen überschreiben"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h11l3 3v13H5z"/><path d="M8 4v5h7V4"/><path d="M8 20v-6h8v6"/></svg></button><button type="button" class="del" data-i="${i}" aria-label="Vorlage ${esc(x.name)} löschen">✕</button></span>`).join('');
+  $('tplList').innerHTML = t.map((x, i) => `<span class="tpl"><button type="button" class="use" data-i="${i}" title="Laden">${esc(x.name)}</button><button type="button" class="over" data-i="${i}" title="Mit den aktuellen Einstellungen überschreiben" aria-label="${esc(x.name)} mit den aktuellen Einstellungen überschreiben"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h11l3 3v13H5z"/><path d="M8 4v5h7V4"/><path d="M8 20v-6h8v6"/></svg></button><button type="button" class="shr" data-i="${i}" title="Link teilen – das andere Gerät darf auch Verspätungen eintragen" aria-label="${esc(x.name)} teilen – das andere Gerät darf auch Verspätungen eintragen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7.5 7.5 12 3l4.5 4.5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg></button><button type="button" class="del" data-i="${i}" aria-label="${esc(x.name)} löschen">✕</button></span>`).join('');
   $('tplEmpty').classList.toggle('hide', t.length > 0);
-  if(!$('tplName').value) $('tplName').placeholder = state.title.trim() ? `Name der Vorlage, z. B. ${state.title.trim()}` : 'Name der Vorlage';
+  if(!$('tplName').value) $('tplName').placeholder = state.title.trim() ? `Name, z. B. ${state.title.trim()}` : 'Name';
 }
 const tplMsg = text => { $('tplMsg').textContent = text; $('tplMsg').classList.toggle('hide', !text); };
 function showUndo(text){
@@ -2621,11 +2682,11 @@ function showUndo(text){
 }
 $('tplSave').addEventListener('click', () => {
   const name = ($('tplName').value.trim() || state.title.trim()).slice(0, 40);
-  if(!name){ tplMsg('Bitte einen Namen für die Vorlage eingeben.'); $('tplName').focus(); return; }
+  if(!name){ tplMsg('Bitte einen Namen zum Speichern eingeben.'); $('tplName').focus(); return; }
   const data = {}; TPL_FIELDS.forEach(f => data[f] = JSON.parse(JSON.stringify(state[f])));
   const t = loadTpls(), i = t.findIndex(x => x.name.toLowerCase() === name.toLowerCase());
-  if(i >= 0) t[i] = {name, data}; else { if(t.length >= 20){ tplMsg('Es sind höchstens 20 Vorlagen möglich – bitte erst eine löschen.'); return; } t.push({name, data}); }
-  tplMsg(saveTpls(t) ? (i >= 0 ? `Vorlage „${name}“ aktualisiert.` : `Vorlage „${name}“ gespeichert.`) : 'Speichern ist in diesem Browser nicht möglich.');
+  if(i >= 0) t[i] = {name, data}; else { if(t.length >= 20){ tplMsg('Es sind höchstens 20 gespeicherte Pläne möglich – bitte erst einen löschen.'); return; } t.push({name, data}); }
+  tplMsg(saveTpls(t) ? (i >= 0 ? `„${name}“ aktualisiert.` : `„${name}“ gespeichert.`) + (state.liveId ? ' Die Live-Übertragung ist mit gespeichert.' : '') : 'Speichern ist in diesem Browser nicht möglich.');
   $('tplName').value = ''; renderTpls();
 });
 $('tplName').addEventListener('keydown', e => { if(e.key === 'Enter'){ e.preventDefault(); $('tplSave').click(); } });
@@ -2638,13 +2699,14 @@ $('tplList').addEventListener('click', e => {
     t[+b.dataset.i] = {name: x.name, data};
     if(!saveTpls(t)){ tplMsg('Speichern ist in diesem Browser nicht möglich.'); return; }
     tplMsg('');
-    toast(`Vorlage „${x.name}“ mit den aktuellen Einstellungen überschrieben.`, 'Rückgängig', () => {
+    toast(`„${x.name}“ mit den aktuellen Einstellungen überschrieben.`, 'Rückgängig', () => {
       const u = loadTpls(), j = u.findIndex(y => y.name === x.name); if(j >= 0){ u[j] = {name: x.name, data: old}; saveTpls(u); renderTpls(); }
     });
     return;
   }
+  if(b.classList.contains('shr')){ tplShare(t, +b.dataset.i); return; }
   if(b.classList.contains('del')){
-    t.splice(+b.dataset.i, 1); saveTpls(t); renderTpls(); tplMsg(`Vorlage „${x.name}“ gelöscht.`);
+    t.splice(+b.dataset.i, 1); saveTpls(t); renderTpls(); tplMsg(`„${x.name}“ gelöscht.`);
     return;
   }
   undoState = JSON.stringify(state);
@@ -2655,11 +2717,34 @@ $('tplList').addEventListener('click', e => {
   state.stations = (state.stations || []).map(s => station(s));
   normalize(); edited = false; calOpen = false; tplMsg('');
   if(location.hash) history.replaceState(null, '', location.pathname + location.search);
-  state.liveId = ''; liveConnect();
+  state.liveId = /^[a-z0-9]{8,32}$/.test(x.data.liveId || '') ? x.data.liveId : ''; liveConnect();
   syncUI(); update(); sheet.scrollTop = 0;
-  showUndo(`Vorlage „${x.name}“ geladen.`);
+  showUndo(`„${x.name}“ geladen.${state.liveId ? ' Live-Übertragung wieder aktiv.' : ''}`);
 });
 
+// gespeicherten Plan als Link teilen: mit Live-Kennung und „edit=1“ – das andere Gerät darf dann auch Verspätungen eintragen
+async function tplShare(t, i){
+  const x = t[i]; if(!x) return;
+  let id = x.data.liveId;
+  if(!/^[a-z0-9]{8,32}$/.test(id || '')){   // noch keine Live-Übertragung: neue Kennung anlegen und mit speichern
+    const r = new Uint8Array(12); crypto.getRandomValues(r);
+    id = [...r].map(v => 'abcdefghijkmnpqrstuvwxyz23456789'[v % 32]).join('');
+    x.data.liveId = id; saveTpls(t);
+    try { localStorage.setItem('tpLiveOwn', JSON.stringify([...liveOwned(), id].slice(-20))); } catch(e){}
+  }
+  const keep = {...state};   // Plan nur kurz einsetzen, um den Link zu bauen – danach alles wie vorher
+  let code = '';
+  try { TPL_FIELDS.forEach(f => { if(f in x.data) state[f] = JSON.parse(JSON.stringify(x.data[f])); }); state.mode = x.data.mode || ''; state.stations = (state.stations || []).map(s => station(s)); normalize(); code = encode(); }
+  finally { Object.keys(state).forEach(k => { if(!(k in keep)) delete state[k]; }); Object.assign(state, keep); }
+  const url = `${APP_URL}#${code}?live=${id}&edit=1`;
+  const text = `${x.name} – Zeitplan zum gemeinsamen Eintragen: Über diesen Link siehst du die Verspätungen live und kannst selbst welche eintragen.`;
+  if(navigator.share){
+    try { await navigator.share({title: x.name, text, url}); tplMsg(''); return; }
+    catch(e){ if(e.name === 'AbortError') return; }
+  }
+  try { await navigator.clipboard.writeText(`${text}\n${url}`); tplMsg(`Link zu „${x.name}“ kopiert – wer ihn öffnet, kann Verspätungen mit eintragen.`); }
+  catch(e){ tplMsg('Link: ' + url); }
+}
 function loadPlan(plan, msg){
   undoState = JSON.stringify(state);
   Object.assign(state, plan);
@@ -2691,7 +2776,7 @@ $('undoBtn').addEventListener('click', () => {
 
 function loadFrom(text, msgEl){
   if(decode(text)){
-    normalize(); { const lm = String(text).match(/[?&]live=([a-z0-9]{8,32})/i); state.liveId = lm ? lm[1].toLowerCase() : ''; } liveConnect(); edited = false; calView = null; calOpen = false; syncUI(); render();
+    normalize(); state.liveId = liveFromLink(text); liveConnect(); edited = false; calView = null; calOpen = false; syncUI(); render();
     if(msgEl) msgEl.textContent = 'Plan geladen.';
     return true;
   }
@@ -2890,10 +2975,10 @@ const LIVE_HOST = 'https://ntfy.sh/';
 const liveTopic = id => 'zeitplaner-' + id;
 const liveOwned = () => { try { return JSON.parse(localStorage.getItem('tpLiveOwn') || '[]'); } catch(e){ return []; } };
 const isLiveOwner = () => !!state.liveId && liveOwned().includes(state.liveId);
-const livePayload = () => JSON.stringify({v: 1, n: state.stations.length, l: +state.losLate || 0, d: state.stations.map(s => +s.delay || 0), w: state.stations.map(s => +s.wdelay || 0), x: state.stations.map(s => s.cancel ? 1 : 0), r: state.stations.map(s => (rA(s) ? 1 : 0) + (s.knownA ? 2 : 0) + (s.knownL ? 4 : 0) + (rL(s) ? 8 : 0)), lq: (state.losReq ? 1 : 0) + (state.losKnown ? 2 : 0)});
-let liveSent = '', liveTimer = 0, liveES = null, liveAt = 0, liveErr = false, liveApplying = false, liveGot = false;
+const livePayload = () => JSON.stringify({v: 1, n: state.stations.length, l: +state.losLate || 0, d: state.stations.map(s => +s.delay || 0), w: state.stations.map(s => +s.wdelay || 0), x: state.stations.map(s => s.cancel ? 1 : 0), r: state.stations.map(s => (rA(s) ? 1 : 0) + (s.knownA ? 2 : 0) + (s.knownL ? 4 : 0) + (rL(s) ? 8 : 0) + (rD(s) ? 16 : 0) + (rR(s) ? 32 : 0) + (s.knownD ? 64 : 0) + (s.knownR ? 128 : 0)), lq: (state.losReq ? 1 : 0) + (state.losKnown ? 2 : 0)});
+let liveReady = true, liveSent = '', liveTimer = 0, liveES = null, liveAt = 0, liveErr = false, liveApplying = false, liveGot = false;
 function livePublish(force){
-  if(!isLiveOwner() || liveApplying) return;
+  if(!isLiveOwner() || liveApplying || (!liveReady && !force)) return;   // erst senden, wenn der bisherige Stand empfangen ist
   const p = livePayload(); if(!force && p === liveSent) return;
   clearTimeout(liveTimer);
   liveTimer = setTimeout(() => {
@@ -2907,24 +2992,29 @@ function liveApply(txt){
   if(!o || o.v !== 1 || o.n !== state.stations.length || !Array.isArray(o.d) || !Array.isArray(o.w)) return;
   liveApplying = true;
   state.losLate = +o.l || 0;
-  state.stations.forEach((s, i) => { s.delay = +o.d[i] || 0; s.wdelay = +o.w[i] || 0; if(Array.isArray(o.x)) s.cancel = !!o.x[i]; if(Array.isArray(o.r)){ const r = +o.r[i] || 0; delete s.req; s.reqA = !!(r & 1); s.reqL = !!(r & 8); s.knownA = !!(r & 2); s.knownL = !!(r & 4); } });
+  state.stations.forEach((s, i) => { s.delay = +o.d[i] || 0; s.wdelay = +o.w[i] || 0; if(Array.isArray(o.x)) s.cancel = !!o.x[i]; if(Array.isArray(o.r)){ const r = +o.r[i] || 0; delete s.req; s.reqA = !!(r & 1); s.reqL = !!(r & 8); s.knownA = !!(r & 2); s.knownL = !!(r & 4); s.reqD = !!(r & 16); s.reqR = !!(r & 32); s.knownD = !!(r & 64); s.knownR = !!(r & 128); } });
   if(o.lq !== undefined){ state.losReq = !!(o.lq & 1); state.losKnown = !!(o.lq & 2); }
   liveAt = Date.now(); liveGot = true;
   try { render(); if($('sheet').open) renderStations(); } finally { liveApplying = false; }
+  if(isLiveOwner()) liveSent = livePayload();   // nicht zurücksenden
   liveInfo();
 }
 function liveConnect(){
   if(liveES){ liveES.close(); liveES = null; }
-  liveGot = false; liveErr = false;
-  if(state.liveId && !isLiveOwner() && typeof EventSource !== 'undefined'){
+  liveGot = false; liveErr = false; liveReady = true;
+  if(state.liveId && typeof EventSource !== 'undefined'){   // auch eigene: ein zweites Gerät kann ebenfalls Verspätungen eintragen
     liveES = new EventSource(LIVE_HOST + liveTopic(state.liveId) + '/sse?since=12h');
     liveES.onmessage = e => { try { const m = JSON.parse(e.data); if(m.event === 'message' && m.message) liveApply(m.message); } catch(x){} };
-    liveES.onopen = () => { liveErr = false; liveInfo(); };
-    liveES.onerror = () => { liveErr = true; liveInfo(); };
+    if(isLiveOwner()){ liveReady = false; clearTimeout(liveTimer); }
+    const ready = () => { if(!liveReady){ liveReady = true; livePublish(); } };
+    liveES.onopen = () => { liveErr = false; liveInfo(); setTimeout(ready, 2500); };   // gespeicherte Meldungen kommen direkt nach dem Öffnen
+    setTimeout(ready, 15000);
+    liveES.onerror = () => { ready(); if(!isLiveOwner()){ liveErr = true; liveInfo(); } };   // beim Sender zeigt „Fehler“ nur Probleme beim Senden
   }
   liveInfo();
 }
 function liveInfo(){
+  syncRO();
   const el = $('liveInfo'); if(!el) return;
   if(!state.liveId){ el.hidden = true; return; }
   const own = isLiveOwner(), at = liveAt ? new Date(liveAt).toLocaleTimeString('de-DE', {hour:'2-digit', minute:'2-digit'}) : '';
@@ -2939,6 +3029,20 @@ document.addEventListener('click', e => {
   if(own){ try { localStorage.setItem('tpLiveOwn', JSON.stringify(liveOwned().filter(x => x !== state.liveId))); } catch(x){} }
   state.liveId = ''; save(); liveConnect();
   toast(own ? 'Live teilen beendet – Zuschauer sehen keine neuen Verspätungen mehr.' : 'Du folgst dem Plan nicht mehr live.');
+});
+// Live-Link eines anderen geöffnet (ohne Mitsende-Recht): nur ansehen – Einstellungen gesperrt, keine Verspätungen
+const liveFollower = () => !!state.liveId && !isLiveOwner();
+function syncRO(){
+  const ro = liveFollower(), body = document.querySelector('#sheet .sheetbody'); if(!body) return;
+  $('roInfo').hidden = !ro;
+  const keep = new Set([$('roInfo'), $('clipBtn'), $('tplDet'), $('openLink') && $('openLink').closest('.sec')]);
+  [...body.children].forEach(el => { const off = ro && !keep.has(el); el.inert = off; el.classList.toggle('ro-off', off); });
+  if(ro && typeof binMode !== 'undefined' && binMode){ binMode = false; syncBin(); render(); }
+}
+$('roCopy').addEventListener('click', () => {
+  state.liveId = ''; save(); liveConnect();
+  if(location.hash) history.replaceState(null, '', location.pathname + location.search + '#' + encode());
+  toast('Plan kopiert – du kannst ihn jetzt frei einstellen. Die Live-Verfolgung ist beendet.');
 });
 // Live-Kennung anlegen (falls noch keine eigene) und Übertragung starten
 function liveEnsure(){
@@ -2960,7 +3064,7 @@ $('liveBtn').addEventListener('click', async () => {
   try { await navigator.clipboard.writeText(`${text}\n${url}`); msg.textContent = 'Kurzinfo mit Live-Link kopiert.'; }
   catch(e){ msg.textContent = 'Live-Link: ' + url; }
 });
-document.addEventListener('visibilitychange', () => { if(!document.hidden && state.liveId && !isLiveOwner() && (!liveES || liveES.readyState === 2)) liveConnect(); });
+document.addEventListener('visibilitychange', () => { if(!document.hidden && state.liveId && (!liveES || liveES.readyState === 2)) liveConnect(); });
 setTimeout(liveConnect, 0);
 
 /* Vorbereitungen ein-/ausblenden (wird im Link gespeichert) */
@@ -3051,6 +3155,7 @@ function syncBin(){
   b.title = am() ? (binMode ? '„Gestartet“/„Fertig“ ausblenden' : 'Läuft: „Gestartet“ und „Fertig“ antippen') : binMode ? '„Bin da“ und Verspätungen ausblenden' : 'Unterwegs: „Bin da“ und Verspätungen'; b.setAttribute('aria-label', b.title);
 }
 $('binBtn').addEventListener('click', () => {
+  if(!binMode && liveFollower()){ toast('Live verfolgt – Verspätungen trägt nur die Person ein, die den Plan teilt. Zum selbst Eintragen in den Einstellungen „Plan kopieren“.'); return; }
   binMode = !binMode; syncBin(); render();
   if(binMode) toast(relMode ? `Ohne feste Uhrzeit gibt es kein „${am() ? 'Gestartet' : 'Bin da'}“.` : am() ? 'Tippe bei einem Punkt auf „Gestartet“ oder „Fertig“ oder stelle Verspätung bzw. früher dran direkt ein – die Zeiten danach passen sich an.' : 'Tippe unterwegs bei der Station auf „Bin da“ oder stelle Verspätung bzw. früher dran direkt ein – die Zeiten danach passen sich an.');
 });
@@ -3069,9 +3174,9 @@ function binButtons(s, i){
   const b = (act, txt) => `<button type="button" data-bin="${i}" data-how="${act}">${ICO_OK}${txt}</button>`;
   const A = am();
   if(s.canLeave && (s.bin === 'arr' || !s.bin)) return `<span class="bgrp">${s.bin === 'arr' ? b('arr', A ? 'Gestartet' : 'Bin da') : ''}${b('leave', A ? 'Fertig' : 'Bin los')}</span>`;   // Aufenthalt: ankommen und wieder los
-  const list = s.bin === 'los' ? [b('los', 'Bin los')] : s.bin === 'arr' ? [b('arr', A ? 'Gestartet' : 'Bin da')]
-    : [...(s.bin === 'tr+' ? [b('arr', 'Bin da')] : []), b('dep', 'Abgefahren'), ...(s.ride ? [b('arr2', 'Angekommen')] : [])];
-  return `<span class="bgrp">${list.join('')}</span>`;
+  const list = s.bin === 'los' ? [b('los', 'Bin los')] : s.bin === 'arr' ? [b('arr', A ? (state.stations[s.si] && state.stations[s.si].type === 'end' ? 'Fertig' : 'Gestartet') : s.go ? 'Bin los' : 'Bin da')]   // „Los“ an der ersten Station: „Bin los“
+    : [...(s.bin === 'tr+' ? [b('arr', 'Bin da')] : []), b('dep', depDone(state.stations[s.si] && state.stations[s.si].type)), ...(s.ride ? [b('arr2', 'Angekommen')] : [])];
+  return `<span class="bgrp${list.length > 2 ? ' b3' : ''}">${list.join('')}</span>`;
 }
 $('plan').addEventListener('click', e => {
   const b = e.target.closest('button[data-bin]'); if(!b) return;
@@ -3079,17 +3184,17 @@ $('plan').addEventListener('click', e => {
   const how = b.dataset.how, S = state.stations, s = S[st.si], c = lastPlan.c, k = st.si;
   if(how === 'dep' || how === 'arr2' || how === 'leave'){   // Haltestelle: Abfahrt/Ankunft · Aufenthalt: wieder los
     const cur = how === 'dep' ? c.arr[k] + c.delay[k] : how === 'leave' ? c.leave[k] : c.arr[k] + c.adel[k] + c.rideT[k];
-    const diff = Math.round((Date.now() - at(lastPlan.base, cur)) / 60000) + (AUTO && AUTO.k === k && AUTO.kind === 'l' && how === 'leave' ? AUTO.min : 0);   // automatisch angenommene Verspätung gehört dazu
+    const diff = Math.round((Date.now() - at(lastPlan.base, cur)) / 60000) + (AUTO && AUTO.k === k && ((AUTO.kind === 'l' && how === 'leave') || (AUTO.kind === 'd' && how === 'dep') || (AUTO.kind === 'r' && how === 'arr2')) ? AUTO.min : 0);   // automatisch angenommene Verspätung gehört dazu
     if(Math.abs(diff) > 360){ toast('Das geht nur am Tag des Termins, nah an der geplanten Zeit.'); return; }
     const tgt = how === 'dep' || how === 'leave' ? s : S[k+1]; if(!tgt){ toast('Danach fehlt noch eine Station.'); return; }
     const key = how === 'dep' || how === 'leave' ? 'delay' : 'wdelay', before = +tgt[key] || 0;
     tgt[key] = how === 'dep' ? Math.max(0, before + diff) : Math.max(-240, Math.min(240, before + diff));
-    const kWas = how === 'leave' ? !!s.knownL : how === 'arr2' ? !!tgt.knownA : null;   // jetzt genau bekannt: „ca.“ nur in der Anzeige weg
-    if(how === 'leave') s.knownL = true; else if(how === 'arr2') tgt.knownA = true;
+    const kWas = how === 'leave' ? !!s.knownL : how === 'arr2' ? !!s.knownR : !!s.knownD;   // jetzt genau bekannt: „ca.“ nur in der Anzeige weg
+    if(how === 'leave') s.knownL = true; else if(how === 'arr2') s.knownR = true; else s.knownD = true;   // Angekommen: Ankunft der Fahrt bekannt (der Weg danach bleibt ggf. „ca.“)
     renderStations(); update();
-    const what = how === 'dep' ? 'abgefahren' : how === 'leave' ? (am() ? 'fertig' : 'los') : 'angekommen';
+    const what = how === 'dep' ? (s.type === 'flight' ? 'abgeflogen' : 'abgefahren') : how === 'leave' ? (am() ? 'fertig' : 'los') : 'angekommen';
     toast(diff > 0 ? `${dur(diff)} später ${what} – Zeiten danach angepasst.` : diff < 0 ? `${dur(-diff)} früher ${what} – Zeiten danach angepasst.` : `Pünktlich ${what}.`,
-      'Rückgängig', () => { tgt[key] = before; if(how === 'leave') s.knownL = kWas; else if(how === 'arr2') tgt.knownA = kWas; renderStations(); update(); });
+      'Rückgängig', () => { tgt[key] = before; if(how === 'leave') s.knownL = kWas; else if(how === 'arr2') s.knownR = kWas; else s.knownD = kWas; renderStations(); update(); });
     return;
   }
   const planned = at(lastPlan.base, st.binM), diff = Math.round((Date.now() - planned) / 60000) + (AUTO && st.bin !== 'los' && AUTO.kind === 'a' && AUTO.k === st.si ? AUTO.min : 0);
@@ -3100,7 +3205,7 @@ $('plan').addEventListener('click', e => {
   const kWas = useLos ? !!state.losKnown : !!s.knownA;   // angekommen/los: „ca.“ nur in der Anzeige weg
   if(useLos) state.losKnown = true; else s.knownA = true;
   renderStations(); update();
-  const what = st.bin === 'los' ? 'los' : am() ? 'gestartet' : 'da';
+  const what = st.bin === 'los' || st.go ? 'los' : am() && s && s.type === 'end' ? 'fertig' : am() ? 'gestartet' : 'da';
   toast(diff > 0 ? `${dur(diff)} später ${what} als geplant – Zeiten danach angepasst.` : diff < 0 ? `${dur(-diff)} früher ${what} – Zeiten danach angepasst.` : `Pünktlich ${what}.`,
     'Rückgängig', () => { if(useLos){ state.losLate = before; state.losKnown = kWas; } else { s.wdelay = before; s.knownA = kWas; } renderStations(); update(); });
 });
@@ -3158,13 +3263,13 @@ function renderBoard(){
   const live = items.filter(x => !x.cx), cur = live.filter(x => x.stay > 0 && +x.at <= now && now < +x.et).pop(), nxt = live.find(x => +x.at > now);
   const allX = items.length && !live.length;
   const tm = (f, m) => `${f ? 'ca. ' : ''}${fmt(m)}`;
-  const was = (old, cur) => old !== cur ? `<s class="bwas">${fmt(old)}</s> ` : '';   // verschoben: alte Zeit klein, grau, durchgestrichen
+  const was = (old, cur, ca) => old !== cur && !ca ? `<s class="bwas">${fmt(old)}</s> ` : '';   // bei „ca.“ keine alte Zeit   // verschoben: alte Zeit klein, grau, durchgestrichen
   $('bdNow').innerHTML = [
     allX ? `<div class="bdbox now"><small>Hinweis</small><b>Entfällt</b><span>Alle Programmpunkte fallen aus.</span></div>` : '',
-    cur ? `<div class="bdbox now"><small>Jetzt</small><b>${esc(cur.name)}</b><span>bis ${was(cur.pe, cur.e)}${tm(cur.eA, cur.e)} Uhr</span></div>` : '',
-    nxt ? `<div class="bdbox"><small>Als Nächstes</small><b>${esc(nxt.name)}</b><span>${was(nxt.pa, nxt.a)}${tm(nxt.aA && !nxt.fx, nxt.a)} Uhr</span></div>` : ''
+    cur ? `<div class="bdbox now"><small>Jetzt</small><b>${esc(cur.name)}</b><span>bis ${was(cur.pe, cur.e, cur.eA)}${tm(cur.eA, cur.e)} Uhr</span></div>` : '',
+    nxt ? `<div class="bdbox"><small>Als Nächstes</small><b>${esc(nxt.name)}</b><span>${was(nxt.pa, nxt.a, nxt.aA && !nxt.fx)}${tm(nxt.aA && !nxt.fx, nxt.a)} Uhr</span></div>` : ''
   ].join('');
-  $('bdList').innerHTML = items.map(x => `<li class="${x.cx ? 'cx' : +x.et <= now && x.stay ? 'past' : x === cur ? 'cur' : ''}"><span class="btc"><span class="bt${x.fx ? ' fx' : ''}">${x.aA && !x.fx ? '<small class="bca">ca.</small>' : ''}${fmt(x.a)}</span>${x.pa !== x.a ? `<s class="bwas bold">${fmt(x.pa)}</s>` : ''}</span><span class="bn"><span class="bnt">${esc(x.name)}</span>${x.cx ? `<span class="bd">entfällt</span>` : x.stay && !x.end ? `<span class="bd">bis ${was(x.pe, x.e)}${tm(x.eA, x.e)} Uhr${x.desc ? ' · ' + esc(x.desc) : ''}</span>` : x.desc ? `<span class="bd">${esc(x.desc)}</span>` : ''}</span></li>`).join('')
+  $('bdList').innerHTML = items.map(x => `<li class="${x.cx ? 'cx' : +x.et <= now && x.stay ? 'past' : x === cur ? 'cur' : ''}"><span class="btc"><span class="bt${x.fx ? ' fx' : ''}">${x.aA && !x.fx ? '<small class="bca">ca.</small>' : ''}${fmt(x.a)}</span>${x.pa !== x.a && !(x.aA && !x.fx) ? `<s class="bwas bold">${fmt(x.pa)}</s>` : ''}</span><span class="bn"><span class="bnt">${esc(x.name)}</span>${x.cx ? `<span class="bd">entfällt</span>` : x.stay && !x.end ? `<span class="bd">bis ${was(x.pe, x.e, x.eA)}${tm(x.eA, x.e)} Uhr${x.desc ? ' · ' + esc(x.desc) : ''}</span>` : x.desc ? `<span class="bd">${esc(x.desc)}</span>` : ''}</span></li>`).join('')
     || '<li><span></span><span class="bn">Noch keine Programmpunkte.</span></li>';
 }
 let boardTimer = 0;
@@ -3230,8 +3335,9 @@ $('prepBtn').addEventListener('click', () => {
 });
 
 /* Version und Änderungen – bei jeder neuen Version hier UND in sw.js (CACHE) anpassen */
-const APP_VERSION = '8.17';   // größere Änderung: erste Zahl +1 (z. B. 3.9 → 4.0), kleine Änderung: zweite Zahl +1 (3.9 → 3.10)
+const APP_VERSION = '8.18';   // größere Änderung: erste Zahl +1 (z. B. 3.9 → 4.0), kleine Änderung: zweite Zahl +1 (3.9 → 3.10)
 const CHANGES = [
+  ['8.18', '05.12.2026', ['Neue Kategorie „Abfahrt“ (Reisebus, Fähre, Fahrgemeinschaft …): Ankunftszeit oder Fahrzeit, beides auch mit „ca.“, Symbol wählbar (Bus, Zug, Auto, Schiff, Fahrrad, zu Fuß, Flugzeug, Koffer …)', 'Nach der Ankunft von Bus, Bahn, Schiff oder Flug sowie nach „Ende fest“ rückt nur die nächste Station nach vorne – bis zur nächsten festen Uhrzeit wird die Zeit dort Puffer', '„Vorlagen“ heißen jetzt „Gespeichert“: speichert auch die Live-Übertragung; Teilen-Knopf für einen Link, über den ein weiteres Gerät Verspätungen mit eintragen darf', 'Live-Link nur ansehen: Einstellungen und Verspätungen gesperrt, „Plan kopieren“ macht ihn zum eigenen Plan', 'Rückmeldung genau bei den passenden Knöpfen, neu auch für „Abgefahren“, „Angekommen“ und „Abgeflogen“; neuer Knopf „Abgeflogen“', 'Verspätungseinstellungen stehen bei den passenden Knöpfen (Abfahrt/Ankunft bei der Fahrt, „Los“ bei „Bin los“)', '„ca.“-Zeiten: bei Verspätung keine alte Zeit und kein „+ Min.“, die neue Zeit bleibt rot', 'Übersichtsbalken: gleiche Symbole wie im Fortschrittsbalken, spätere Ankunft direkt hinter der Fahrt', 'Ablauf: „Fertig“ beim Ende, „Start“ auch beim ersten festen Punkt; diverse Fehler behoben']],
   ['8.17', '05.12.2026', ['„Ende fest“ wirkt nur noch bis zur nächsten Station: hat diese kein „Ende fest“, ist man dort früher da und die Abfahrt richtet sich wieder nach dem nächsten festen Zeitpunkt']],
   ['8.16', '04.12.2026', ['„⏳ Rückmeldung“ getrennt für „Bin da“ und „Bin los“ (im Ablauf „Gestartet“ und „Fertig“)', 'Neu: roten Punkt im Zeitstrahl dorthin ziehen, wo man gerade ist – die Verspätung wird daraus berechnet; es ändert sich nur der aktuelle und alle folgenden Punkte, das Ergebnis ist schon beim Ziehen zu sehen', 'Ablauf: später/früher begonnen beim ersten festen Punkt verschiebt jetzt auch alles danach', 'Fehlt eine Rückmeldung kurz nach Planende, springt der Plan nicht mehr auf den nächsten Tag']],
   ['8.15', '03.12.2026', ['„⏳ Rückmeldung“ gibt es jetzt auch bei Stationen mit „Ankommen“-Zeile (neben „✕ entfällt“)']],
