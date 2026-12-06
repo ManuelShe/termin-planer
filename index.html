@@ -117,6 +117,12 @@ h1{font:800 clamp(28px,4.6vw,44px)/1.05 "Red Hat Display",sans-serif;margin:0;te
 .cardhead{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;margin-bottom:6px}
 h2{font:600 22px/1.2 "Red Hat Display",sans-serif;margin:0}
 .summary{color:var(--muted);font-size:15px;margin:0 0 16px}
+.notesbox{margin:14px 0 4px;padding:12px 14px;border-radius:14px;background:light-dark(#f4f1ea,#26272b);font-size:15px;line-height:1.45;overflow-wrap:anywhere}
+.notesbox>:first-child{margin-top:0}.notesbox>:last-child{margin-bottom:0}
+.notesbox p{margin:0 0 .5em}.notesbox ul,.notesbox ol{margin:0 0 .5em;padding-left:1.3em}.notesbox h4{margin:.2em 0 .35em;font-size:16px}
+.notesbox a{color:inherit;text-decoration:underline}
+.ntools{display:flex;gap:6px;margin:0 0 6px}.ntools button{min-width:34px;height:30px;border-radius:9px;border:1.5px solid var(--line);background:transparent;color:inherit;font:inherit;font-size:14px;cursor:pointer}
+.notesin{min-height:76px;resize:vertical;font:inherit;line-height:1.4}
 /* kleine Kopfzeile beim Runterscrollen */
 .minihead{position:fixed;top:0;left:0;right:0;z-index:40;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:calc(8px + env(safe-area-inset-top)) max(5vw,16px) 8px;background:var(--red);color:#fff;box-shadow:0 2px 14px rgba(0,0,0,.25);transform:translateY(-110%);transition:transform .2s ease;pointer-events:none}
 .minihead.on{transform:none;pointer-events:auto}
@@ -314,6 +320,10 @@ body.binon .nowdot.dragging{cursor:grabbing;box-shadow:0 0 0 2px var(--red),0 0 
 .plan li.ready time{font-size:21px;color:light-dark(#7a7d86,#9a9da6)}
 .plan li.ready .t2,.plan li.ready .t2 b{color:light-dark(#7a7d86,#9a9da6)}   /* Vorbereitung/Orga: kleiner und grau */
 .plan li.ready.fixed time:not(.moved){color:var(--fix)}   /* feste Orga-Uhrzeit: dunkel auf Gelb, gut lesbar */
+/* Pause: Zeile kleiner und leicht grau – Symbol am Fortschrittsbalken bleibt gleich groß */
+.plan li.pse time{font-size:21px}.plan li.pse time:not(.moved){color:light-dark(#7a7d86,#9a9da6)}.plan li.pse.fixed time:not(.moved){color:var(--fix)}
+.plan li.pse .t2,.plan li.pse .t2 b:not(.moved){color:light-dark(#7a7d86,#9a9da6)}
+.plan li.pse .k{font-size:15px;font-weight:600;color:light-dark(#7a7d86,#9a9da6)}.plan li.pse .d{font-size:13px}
 .plan .cd{font-size:14px;line-height:1.3;font-weight:700;max-width:15em;justify-self:end;text-align:center;padding:4px 10px;border-radius:12px;background:var(--soft);color:var(--ink);overflow-wrap:break-word}
 .plan li.next .cd{background:var(--red);color:#fff}
 .plan li.done .cd{background:none;color:var(--muted);font-weight:500;padding-inline:0}
@@ -533,6 +543,7 @@ details.more summary{cursor:pointer;font-weight:700;min-height:44px;display:flex
 .tpl .del{width:36px;color:var(--muted);border-left:1.5px solid var(--line)}
 .tpl .del:hover{color:var(--red);background:var(--soft)}
 .tplsave{flex-wrap:nowrap}.tplsave .field{flex:1}
+input[type=url].field::placeholder{color:light-dark(#b3b5bb,#6c6f77);opacity:1}   /* Link-Felder: „https://...“ leicht grau */
 .exl{margin:10px 0 0}.exl .tpl{border-style:dashed}
 .wdays{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin-top:8px}
 .wdays button{min-height:44px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);font-weight:700;font-size:14px;cursor:pointer;padding:0}
@@ -574,7 +585,7 @@ details.more summary{cursor:pointer;font-weight:700;min-height:44px;display:flex
   #track,#dots,.snow{display:none!important}
   .sbar i.done{opacity:1}
   .plan li::before{content:"";position:absolute;left:-27px;top:0;bottom:-1px;border-left:8px solid #dcd8d0}
-  .plan li{--tc:23px}.plan li.ready{--tc:20px}
+  .plan li{--tc:23px}.plan li.ready,.plan li.pse{--tc:20px}
   .plan li:first-child::before{top:var(--tc)}
   .plan li:last-child::before{bottom:auto;height:var(--tc)}
   .plan li:only-child::before{display:none}
@@ -630,6 +641,7 @@ details.more summary{cursor:pointer;font-weight:700;min-height:44px;display:flex
     <div class="dragtip hide" id="dragTip" aria-live="polite"></div>
     <ol class="plan" id="plan"></ol>
    </div>
+   <div class="notesbox hide" id="notesBox"></div>
    <div class="split" id="split" aria-label="Aufteilung der Zeit">
     <div class="sbw"><div class="sbar" id="sbar"></div><div class="sfr" id="sfr" aria-hidden="true"></div><div class="sticks" id="sticks" aria-hidden="true"></div><span class="snow hide" id="snow" title="Jetzt"></span></div>
     <div class="saxis" id="saxis" aria-hidden="true"></div>
@@ -743,6 +755,7 @@ details.more summary{cursor:pointer;font-weight:700;min-height:44px;display:flex
    <input type="text" class="field" id="title" placeholder="z. B. Zahnarzt oder Elternabend" maxlength="60" autocomplete="off">
   </div>
 
+
   <fieldset class="sec">
    <legend>Datum <span class="opt">(optional)</span></legend>
    <div class="seg">
@@ -783,14 +796,19 @@ details.more summary{cursor:pointer;font-weight:700;min-height:44px;display:flex
    <p class="hint" id="stHint">Mindestens eine Station braucht eine feste Uhrzeit – alles andere rechnet die App davon aus. „Zeit bis hierhin“ ist die Wegzeit (zu Fuß, mit Rad, Auto, Bus …) bzw. der Abstand zur Station davor (bei der ersten Station ab „Los“). Für den Heimweg als letzte Station „Rückweg“ wählen. Bei „Haltestelle“ ist die feste Uhrzeit die Abfahrt von Bus oder Bahn, bei „Abfahrt“ die Abfahrt von Reisebus, Fähre oder Fahrgemeinschaft.</p>
   </div>
 
-
   <div class="sec">
-   <label class="lt" for="route">Link zur Route <span class="opt">(optional)</span></label>
-   <input type="url" class="field" id="route" placeholder="Aus der Karten-App über „Teilen“ kopieren" autocomplete="off" spellcheck="false" inputmode="url">
-   <label class="lt" for="link" style="margin-top:12px">Link für Infos <span class="opt">(optional)</span></label>
-   <input type="url" class="field" id="link" placeholder="z. B. Einladung, Spielplan, Webseite" autocomplete="off" spellcheck="false" inputmode="url">
+   <label class="lt" for="route">Link zur Route <span class="opt">(optional – aus der Karten-App über „Teilen“ kopieren)</span></label>
+   <input type="url" class="field" id="route" placeholder="https://..." autocomplete="off" spellcheck="false" inputmode="url">
+   <label class="lt" for="link" style="margin-top:12px">Link für Infos <span class="opt">(optional, z. B. Einladung, Spielplan, Webseite)</span></label>
+   <input type="url" class="field" id="link" placeholder="https://..." autocomplete="off" spellcheck="false" inputmode="url">
    <input type="text" class="field" id="linkName" placeholder="Wofür ist der Link? z. B. Einladung" maxlength="40" style="margin-top:6px">
    <p class="hint">Beide Links erscheinen beim Drucken auch als QR-Code.</p>
+   <label class="lt" for="notes" style="margin-top:12px">Informationen <span class="opt">(optional)</span></label>
+   <div class="ntools" role="toolbar" aria-label="Formatierung">
+    <button type="button" data-fmt="b" title="Fett (**Text**)"><b>F</b></button><button type="button" data-fmt="i" title="Kursiv (*Text*)"><i>K</i></button><button type="button" data-fmt="s" title="Durchgestrichen (~~Text~~)"><s>D</s></button><button type="button" data-fmt="h" title="Überschrift (# Text)">Ü</button><button type="button" data-fmt="ul" title="Aufzählung (- Text)">•</button><button type="button" data-fmt="ol" title="Nummerierte Liste (1. Text)">1.</button>
+   </div>
+   <textarea class="field notesin" id="notes" rows="3" maxlength="1000" placeholder="z. B. Treffpunkt, Mitbringen, Ansprechpartner …"></textarea>
+   <p class="hint">Erscheint unter dem Ablauf und im Text zum Kopieren. Formatierung: **fett**, *kursiv*, ~~durchgestrichen~~, # Überschrift, - Aufzählung, 1. Liste; Links werden erkannt.</p>
   </div>
 
   <div class="sec">
@@ -911,14 +929,14 @@ const TICON = {go:'➡️', prep:'⏰', dest:'🏁', arrive:'🏁', termin:'🏁
 const TDOT = {go:'go', termin:'flag', start:'play', back:'home', pickup:'person', dropoff:'drop', meet:'meet', transit:'bus', depart:'bus', flight:'plane', arrival:'land', pause:'cup', aprep:'check', mark:'cal', way:'car', end:'flag'};   // Symbol im Kreis des Fortschrittsbalkens
 // Mit einer Zeile „Ankommen“ davor bekommt diese die Flagge und der Termin selbst ein Kalender-Symbol; der Beginn hat immer das Play-Symbol
 /* wählbare Symbole: „Individuell“ alle, „Ankunft“ Pfeil auf Strich oder Zielflagge (Reihenfolge = Nummer im Link, nicht umsortieren) */
-const ICON_KEYS = ['', 'flag', 'land', 'go', 'cal', 'play', 'bus', 'plane', 'cup', 'person', 'drop', 'meet', 'home', 'star', 'cart', 'ball', 'book', 'heart', 'pin', 'check', 'tools', 'cook', 'food', 'mic', 'music', 'party', 'camera', 'gift', 'car', 'dot', 'train', 'ship', 'bike', 'walk', 'bag'];
-const ICON_NAME = {'':'kleiner Punkt', flag:'Zielflagge', land:'Pfeil auf Strich', go:'Pfeil', cal:'Kalender', play:'Start', bus:'Bus', plane:'Flugzeug', cup:'Tasse', person:'Person', drop:'Winken', meet:'Treffen', home:'Haus', star:'Stern', cart:'Einkaufen', ball:'Sport', book:'Buch', heart:'Herz', pin:'Ort', check:'Haken', tools:'Werkzeug', cook:'Kochen', food:'Essen', mic:'Mikrofon', music:'Musik', party:'Feier', camera:'Foto', gift:'Geschenk', car:'Auto', dot:'kleiner Punkt', train:'Zug', ship:'Schiff/Fähre', bike:'Fahrrad', walk:'zu Fuß', bag:'Koffer'};
-const AICONS = ['dot', 'check', 'cart', 'tools', 'cook', 'food', 'cup', 'meet', 'person', 'mic', 'music', 'party', 'camera', 'gift', 'star', 'heart', 'play', 'cal', 'flag', 'car', 'home', 'pin', 'book', 'ball'];
+const ICON_KEYS = ['', 'flag', 'land', 'go', 'cal', 'play', 'bus', 'plane', 'cup', 'person', 'drop', 'meet', 'home', 'star', 'cart', 'ball', 'book', 'heart', 'pin', 'check', 'tools', 'cook', 'food', 'mic', 'music', 'party', 'camera', 'gift', 'car', 'dot', 'train', 'ship', 'bike', 'walk', 'bag', 'glass', 'church', 'cake', 'hanger', 'shower', 'bed', 'rings', 'balloon', 'clock', 'shirt', 'tree'];   // neue Symbole nur hinten anfügen (Nummer steht im Link)
+const ICON_NAME = {'':'kleiner Punkt', flag:'Zielflagge', land:'Pfeil auf Strich', go:'Pfeil', cal:'Kalender', play:'Start', bus:'Bus', plane:'Flugzeug', cup:'Tasse', person:'Person', drop:'Winken', meet:'Treffen', home:'Haus', star:'Stern', cart:'Einkaufen', ball:'Sport', book:'Buch', heart:'Herz', pin:'Ort', check:'Haken', tools:'Werkzeug', cook:'Kochen', food:'Essen', mic:'Mikrofon', music:'Musik', party:'Feier', camera:'Foto', gift:'Geschenk', car:'Auto', dot:'kleiner Punkt', train:'Zug', ship:'Schiff/Fähre', bike:'Fahrrad', walk:'zu Fuß', bag:'Koffer', glass:'Sektglas', church:'Kirche', cake:'Kuchen', hanger:'Kleiderbügel', shower:'Dusche', bed:'Bett', rings:'Ringe', balloon:'Luftballon', clock:'Uhr', shirt:'Kleidung', tree:'Baum/Natur'};
+const AICONS = ['dot', 'check', 'cart', 'tools', 'cook', 'food', 'cake', 'cup', 'glass', 'meet', 'person', 'mic', 'music', 'party', 'balloon', 'camera', 'gift', 'rings', 'church', 'star', 'heart', 'play', 'cal', 'clock', 'flag', 'car', 'walk', 'home', 'pin', 'book', 'ball', 'tree', 'shower', 'shirt', 'hanger', 'bed'];
 const ADEF = {depart:'bus', aprep:'check', task:'dot', mark:'cal', way:'car', end:'flag', pause:'cup'};   // voreingestelltes Symbol im Ablauf
 const defIcon = t => t === 'arrival' ? 'land' : ADEF[t] || '';
 const DEPICONS = ['bus', 'train', 'car', 'ship', 'bike', 'walk', 'plane', 'bag', 'meet', 'person', 'go', 'pin', 'flag', 'home'];   // Symbole für „Abfahrt“
-const ICON_EMO = {bus:'🚌', train:'🚆', car:'🚗', ship:'⛴️', bike:'🚲', walk:'🚶', plane:'✈️', bag:'🧳', meet:'🤝', person:'🙋', go:'➡️', pin:'📍', flag:'🏁', home:'🏠'};
-const tIco = s => s.type === 'depart' ? depEmo(s) : TICON[s.type];
+const ICON_EMO = {bus:'🚌', train:'🚆', car:'🚗', ship:'⛴️', bike:'🚲', walk:'🚶', plane:'✈️', bag:'🧳', meet:'🤝', person:'🙋', go:'➡️', pin:'📍', flag:'🏁', home:'🏠', land:'🛬', cal:'📅', play:'▶️', cup:'☕', drop:'👋', star:'⭐', cart:'🛒', ball:'⚽', book:'📖', heart:'❤️', check:'✅', tools:'🔧', cook:'🍳', food:'🍽️', mic:'🎤', music:'🎵', party:'🎉', camera:'📷', gift:'🎁', glass:'🥂', church:'⛪', cake:'🎂', hanger:'🧥', shower:'🚿', bed:'🛏️', rings:'💍', balloon:'🎈', clock:'🕒', shirt:'👕', tree:'🌳'};   // Symbole im Text zum Kopieren
+const tIco = s => s.type === 'depart' ? depEmo(s) : (ownIcon(s) && ICON_EMO[ownIcon(s)]) || TICON[s.type];   // gewähltes Symbol auch im Text
 const depEmo = s => ICON_EMO[ownIcon(s) || 'bus'] || '🚌';   // Abfahrt: Emoji passend zum gewählten Symbol
 const iconChoices = t => t === 'custom' ? ICON_KEYS : t === 'depart' ? DEPICONS : t === 'arrival' ? ['land', 'flag'] : AT(t) || (t === 'pause' && am()) ? AICONS : null;
 const ownIcon = s => { const ch = iconChoices(s.type); return ch && ch.includes(s.icon) && s.icon !== defIcon(s.type) ? s.icon : null; };
@@ -981,6 +999,31 @@ const clamp = (v,a,b) => Math.min(b, Math.max(a, v));
 const iso = d => `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
 const fromIso = s => { const [y,m,d] = s.split('-').map(Number); return new Date(y, m-1, d); };
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+// Informationen: einfache Formatierung (**fett**, *kursiv*, ~~durch~~, # Überschrift, - Liste, 1. Liste, Links) – erst escapen, dann formatieren
+function mdLite(src){
+  const inl = t => esc(t)
+    .replace(/(https?:\/\/[^\s<]+[^\s<.,;:!?)])/g, '<a href="$1" target="_blank" rel="noopener noreferrer">$1</a>')
+    .replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/__(.+?)__/g, '<b>$1</b>')
+    .replace(/~~(.+?)~~/g, '<s>$1</s>')
+    .replace(/(^|[^*\w])\*(?!\s)(.+?)\*(?!\w)/g, '$1<i>$2</i>').replace(/(^|[^_\w])_(?!\s)(.+?)_(?!\w)/g, '$1<i>$2</i>');
+  const out = []; let list = null, para = [];
+  const flush = () => { if(para.length){ out.push(`<p>${para.join('<br>')}</p>`); para = []; } if(list){ out.push(`<${list.t}>${list.items.map(x => `<li>${x}</li>`).join('')}</${list.t}>`); list = null; } };
+  String(src || '').split(/\r?\n/).forEach(line => {
+    let m;
+    if(!line.trim()){ flush(); return; }
+    if((m = line.match(/^\s*#{1,3}\s+(.*)$/))){ flush(); out.push(`<h4>${inl(m[1])}</h4>`); return; }
+    if((m = line.match(/^\s*[-*•]\s+(.*)$/)) || (m = line.match(/^\s*\d+[.)]\s+(.*)$/))){
+      const t = /^\s*\d/.test(line) ? 'ol' : 'ul';
+      if(para.length || (list && list.t !== t)) flush();
+      if(!list) list = {t, items: []};
+      list.items.push(inl(m[1])); return;
+    }
+    if(list) flush();
+    para.push(inl(line));
+  });
+  flush();
+  return out.join('');
+}
 const WDL = ['Sonntag','Montag','Dienstag','Mittwoch','Donnerstag','Freitag','Samstag'];
 const MON = ['Januar','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'];
 const dLong = d => `${WDL[d.getDay()]}, ${pad(d.getDate())}.${pad(d.getMonth()+1)}.${d.getFullYear()}`;
@@ -1013,7 +1056,7 @@ const PREP_IDEAS = ['Aufstehen','Fertig machen','Anziehen','Duschen','Frühstüc
 const ideaList = s => (s.desc || '').split(',').map(x => x.trim()).filter(Boolean);
 const nextHour = () => { const d = new Date(); return pad((d.getHours() + 2) % 24) + ':00'; };
 const vMin = num => num > 0 && num <= 240 ? num : num > 1000 && num <= 1240 ? 1000 - num : 0;   // Link-Wert → Minuten (negativ = früher)
-const freshPlan = (mode = '') => mode === 'a' ? exPlan('leer') : ({date:'', title:'', route:'', link:'', linkName:'', rep:'', repDays:0, showPrep:true, losLate:0, mode:'',
+const freshPlan = (mode = '') => mode === 'a' ? exPlan('leer') : ({date:'', title:'', notes:'', route:'', link:'', linkName:'', rep:'', repDays:0, showPrep:true, losLate:0, mode:'',
   stations:[station({type:'prep', stay:15}), station({type:'termin', fixed:true, time:nextHour(), after:30})]});
 /* Beispiele für den Ablauf – bewusst allgemein gehalten */
 const EXAMPLES = {
@@ -1031,7 +1074,7 @@ const EXAMPLES = {
     {type:'pause', desc:'', stay:15}, {type:'task', desc:'Programmteil 2', stay:45, stayCa:true, icon:'star'},
     {type:'task', desc:'Abschluss', stay:10, icon:'mic'}, {type:'aprep', desc:'Abbau', stay:45, icon:'tools'}, {type:'end', desc:'Ende'}]]
 };
-const exPlan = key => ({date:'', title: EXAMPLES[key][1], route:'', link:'', linkName:'', rep:'', repDays:0, showPrep:true, losLate:0, mode:'a', stations: EXAMPLES[key][2]().map(o => station(o))});
+const exPlan = key => ({date:'', title: EXAMPLES[key][1], notes:'', route:'', link:'', linkName:'', rep:'', repDays:0, showPrep:true, losLate:0, mode:'a', stations: EXAMPLES[key][2]().map(o => station(o))});
 
 /* Alte Einstellungen (vor den Stationen) umwandeln */
 function migrate(L){
@@ -1135,15 +1178,15 @@ function encode(){
   if(RC[state.rep]){ t.push('w' + RC[state.rep]); if(state.rep === 'w' && state.repDays) t.push('k' + state.repDays); }
   if(state.icons) t.push('i1');
   if(state.route || state.link) t.push('r' + ((state.route ? 1 : 0) | (state.link ? 2 : 0)));   // 1 Route, 2 Info-Link
-  if(state.stations.some(s => s.early && s.whyx && s.whyx.trim())) t.push('t1');
+  { const tw = (state.stations.some(s => s.early && s.whyx && s.whyx.trim()) ? 1 : 0) + ((state.notes || '').trim() ? 2 : 0); if(tw) t.push('t' + tw); }   // 1 eigene Gründe, 2 Informationen
   if(state.stations.some(s => s.info && s.info.trim())) t.push('l1');
   const code = t.join('');
   const enc = x => encodeURIComponent(String(x).trim()).replace(/[.!'()*~_-]/g, c => '%' + c.charCodeAt(0).toString(16).toUpperCase());
   // eigene Gründe: hinter den Beschreibungen, angezeigt durch t1 (dann stehen alle Beschreibungen vollständig davor)
   const ownWhy = state.stations.some(s => s.early && s.whyx && s.whyx.trim());
   const ownInfo = state.stations.some(s => s.info && s.info.trim());
-  const extra = [state.title, ...(state.route ? [state.route] : []), ...(state.link ? [state.link, state.linkName || ''] : []), ...state.stations.map(s => s.desc), ...(ownWhy ? state.stations.map(s => s.early ? s.whyx || '' : '') : []), ...(ownInfo ? state.stations.map(s => s.info || '') : [])];
-  const keep = (state.route ? 2 : 1) + (state.link ? 2 : 0) + (ownWhy ? state.stations.length : 0) + (ownInfo ? state.stations.length : 0);
+  const extra = [state.title, ...(state.route ? [state.route] : []), ...(state.link ? [state.link, state.linkName || ''] : []), ...state.stations.map(s => s.desc), ...(ownWhy ? state.stations.map(s => s.early ? s.whyx || '' : '') : []), ...(ownInfo ? state.stations.map(s => s.info || '') : []), ...((state.notes || '').trim() ? [state.notes.trim()] : [])];
+  const keep = (state.route ? 2 : 1) + (state.link ? 2 : 0) + (ownWhy ? state.stations.length : 0) + (ownInfo ? state.stations.length : 0) + ((state.notes || '').trim() ? state.stations.length + 1 : 0);   // mit Informationen: alles bis dahin behalten
   while(extra.length > keep && !String(extra[extra.length-1]).trim()) extra.pop();
   return extra.some(x => String(x).trim()) ? code + '.' + extra.map(enc).join('.') : code;
 }
@@ -1152,8 +1195,8 @@ function decode(text){
   const m = text.match(/(?<![a-z])zt((?:-?[a-z]\d+)+)/i);
   if(!m) return false;
   const toks = [...m[1].toLowerCase().replace(/-/g,'').matchAll(/([a-z])(\d+)/g)].map(x => [x[1], x[2], parseInt(x[2], 10)]);
-  const n = {date:'', title:'', route:'', link:'', linkName:'', icons:false, buffer:'', rep:'', repDays:0, losLate:0, mode:''};
-  let hasRoute = false, hasLink = false, hasOwnWhy = false, hasInfo = false, S = [];
+  const n = {date:'', title:'', notes:'', route:'', link:'', linkName:'', icons:false, buffer:'', rep:'', repDays:0, losLate:0, mode:''};
+  let hasRoute = false, hasLink = false, hasOwnWhy = false, hasInfo = false, hasNotes = false, S = [];
   const common = (k, v, num) => {
     if(k === 'p' && num >= 0 && num <= 600) n.prep = v;   // ältere Links: Vorbereitungszeit
     else if(k === 'm'){ n.showPrep = v !== '0' && v !== '3'; if(v === '2' || v === '3') n.mode = 'a'; }
@@ -1163,7 +1206,7 @@ function decode(text){
     else if(k === 'd' && /^20\d\d(0[1-9]|1[0-2])(0[1-9]|[12]\d|3[01])$/.test(v)) n.date = `${v.slice(0,4)}-${v.slice(4,6)}-${v.slice(6)}`;
     else if(k === 'i') n.icons = v === '1';
     else if(k === 'r' && num >= 1 && num <= 3){ hasRoute = !!(num & 1); hasLink = !!(num & 2); }
-    else if(k === 't') hasOwnWhy = v === '1';
+    else if(k === 't' && num >= 1 && num <= 3){ hasOwnWhy = !!(num & 1); hasNotes = !!(num & 2); }
     else if(k === 'l') hasInfo = v === '1';
     else if(k === 'g' && num > 0 && num <= 120) n.buffer = 'm' + num;
     else if(k === 'h' && num > 0 && num <= 200) n.buffer = 'p' + num;
@@ -1220,6 +1263,7 @@ function decode(text){
     segs.slice(0, S.length).forEach((d, i) => { S[i].desc = d.slice(0, 40); });
     if(hasOwnWhy) segs.slice(S.length, 2 * S.length).forEach((d, i) => { S[i].whyx = d.slice(0, 40); });
     if(hasInfo){ const o = (hasOwnWhy ? 2 : 1) * S.length; segs.slice(o, o + S.length).forEach((d, i) => { S[i].info = d.slice(0, 120); }); }
+    if(hasNotes) n.notes = (segs[(1 + (hasOwnWhy ? 1 : 0) + (hasInfo ? 1 : 0)) * S.length] || '').slice(0, 1000);
   }
   n.stations = S;
   Object.assign(state, n);
@@ -1864,6 +1908,7 @@ function syncUI(){
   syncMode();
   if(typeof renderTpls === 'function') renderTpls();
   $('title').value = state.title;
+  $('notes').value = state.notes || '';
   $('route').value = state.route;
   $('link').value = state.link || ''; $('linkName').value = state.linkName || '';
   $('icons').checked = state.icons;
@@ -1902,15 +1947,27 @@ const DOT_ICONS = {
   party: '<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.3 10.7 3.6 3.9l4.5 4.5z"/><path d="M6.2 4.6c.4-1.2 1.3-1.9 2.6-2M7.4 5.8c1-.5 2.1-.5 3.2.1"/><circle cx="6" cy="1.6" r=".55" fill="currentColor" stroke="none"/><circle cx="10.3" cy="3.6" r=".55" fill="currentColor" stroke="none"/><circle cx="9.6" cy="8.2" r=".55" fill="currentColor" stroke="none"/></svg>',
   camera: '<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.2 4.1a1 1 0 0 1 1-1h1.5l.9-1.3h2.8l.9 1.3h1.5a1 1 0 0 1 1 1v5a1 1 0 0 1-1 1H2.2a1 1 0 0 1-1-1z"/><circle cx="6" cy="6.5" r="1.8"/></svg>',
   gift: '<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="1.3" y="4" width="9.4" height="2.4" rx=".5"/><path d="M2.3 6.4v4.1h7.4V6.4M6 4v6.5M6 4C5 2.1 3 1.6 3 2.9 3 3.7 4.4 4 6 4zm0 0c1-1.9 3-2.4 3-1.1C9 3.7 7.6 4 6 4z"/></svg>',
-  car: '<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.4 8.4V6.2l1.2-2.7a1 1 0 0 1 .9-.6h5a1 1 0 0 1 .9.6l1.2 2.7v2.2z"/><path d="M1.4 6.2h9.2"/><circle cx="3.5" cy="9.3" r=".9" fill="currentColor"/><circle cx="8.5" cy="9.3" r=".9" fill="currentColor"/></svg>',
+  car: '<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.1 8.7H1.4a.4.4 0 0 1-.4-.4V6.8c0-.5.3-.9.8-1l1.1-.3 1.4-1.9a1 1 0 0 1 .8-.4h2.8a1 1 0 0 1 .8.4l1.5 1.9.6.1c.5.1.9.5.9 1v1.7a.4.4 0 0 1-.4.4h-.6M4.1 8.7h3.8"/><path d="M3.1 5.5h6.2M6.1 3.3v2.2"/><circle cx="3.1" cy="8.8" r="1.05"/><circle cx="8.9" cy="8.8" r="1.05"/></svg>',
   train: '<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.4" y="1.1" width="7.2" height="7.6" rx="1.8"/><path d="M2.4 5h7.2M4.3 8.7l-1.5 2.2M7.7 8.7l1.5 2.2"/><circle cx="4.3" cy="6.9" r=".5" fill="currentColor"/><circle cx="7.7" cy="6.9" r=".5" fill="currentColor"/></svg>',
   ship: '<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.2 6.6h9.6L9.2 9.6H2.8z"/><path d="M3.2 6.6V4.3h5.2v2.3M5 4.3V2.2h1.8v2.1"/><path d="M1 11.2c.8-.5 1.6-.5 2.5 0s1.7.5 2.5 0 1.7-.5 2.5 0 1.7.5 2.5 0" stroke-width="1"/></svg>',
   bike: '<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="2.8" cy="8.2" r="2"/><circle cx="9.2" cy="8.2" r="2"/><path d="M2.8 8.2 4.8 4.4h3.4l1 3.8M4.8 4.4l1.6 3.8 1.8-3.8M4 3h1.8M8.2 4.4 7.8 2.6h1.2"/></svg>',
   walk: '<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6.6" cy="1.9" r="1.1"/><path d="M6.3 3.9 5.4 7.2l-1.9 3.6M5.4 7.2l1.9 1.5.6 2.1M6 4.4 4 5.6v1.5M6.2 4.2 7.6 6l1.7.5"/></svg>',
   bag: '<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.2" y="3.4" width="7.6" height="6.4" rx="1.2"/><path d="M4.6 3.4V2.1h2.8v1.3M4.2 3.4v6.4M7.8 3.4v6.4M3.6 9.8v1M8.4 9.8v1"/></svg>',
+  glass: '<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.3 1.2h3.4l-.3 3.9a1.4 1.4 0 0 1-2.8 0z"/><path d="M4.15 3.3h3.7M6 6.5v3.9M4.2 10.8h3.6"/></svg>',
+  church: '<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 .7v2.6M5 1.7h2"/><path d="M3 11V6.4l3-3 3 3V11"/><path d="M5.1 11V9a.9.9 0 0 1 1.8 0v2M1.4 11h9.2"/></svg>',
+  cake: '<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6.4" width="8" height="4.6" rx=".6"/><path d="M2 8.3c1 .7 2 .7 3 0s2-.7 3 0 1.5.6 2 0M4.2 6.4V4.6M7.8 6.4V4.6"/><circle cx="4.2" cy="3.4" r=".55" fill="currentColor" stroke="none"/><circle cx="7.8" cy="3.4" r=".55" fill="currentColor" stroke="none"/></svg>',
+  hanger: '<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.9 2.9a1.1 1.1 0 1 1 1.1 1.1v1"/><path d="M6 5 1.3 8.5a.6.6 0 0 0 .4 1.1h8.6a.6.6 0 0 0 .4-1.1z"/></svg>',
+  shower: '<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 11V3.5a2 2 0 0 1 2-2h.6a2 2 0 0 1 2 2V4"/><path d="M4.6 6a2 2 0 0 1 4 0z"/><path d="M5.2 7.6l-.4 1M6.6 7.6v1M8 7.6l.4 1M5 9.8l-.3.8M8.2 9.8l.3.8"/></svg>',
+  bed: '<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.2 2.8v8.2M10.8 8v3M1.2 8.4h9.6"/><path d="M5.4 8.4V6h4.2a1.2 1.2 0 0 1 1.2 1.2v1.2"/><rect x="2.4" y="5.6" width="2.2" height="1.6" rx=".6"/></svg>',
+  rings: '<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="4.3" cy="7.3" r="2.7"/><circle cx="7.7" cy="7.3" r="2.7"/><path d="M6.9 2.6 7.7 1.6l.8 1-.8.8z"/></svg>',
+  balloon: '<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="6" cy="4.7" rx="3.1" ry="3.6"/><path d="M5.5 8.6h1M6 8.7c-.9 1 .9 1.4 0 2.6"/></svg>',
+  clock: '<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="4.8"/><path d="M6 3.3V6l1.9 1.2"/></svg>',
+  shirt: '<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.3 1.5 1.3 3.1l1 2.4 1.2-.5v5.8h5V5l1.2.5 1-2.4-3-1.6a1.7 1.7 0 0 1-3.4 0z"/></svg>',
+  tree: '<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 1.1 2.8 5.6h1.5L2.4 8.7h7.2L7.7 5.6h1.5z"/><path d="M6 8.7v2.3"/></svg>',
 };
 function render(){
   if(typeof syncPrepBtn === 'function') syncPrepBtn();
+  { const nt = (state.notes || '').trim(), nb = $('notesBox'); nb.classList.toggle('hide', !nt); if(nb.dataset.src !== nt){ nb.innerHTML = nt ? mdLite(nt) : ''; nb.dataset.src = nt; } }   // Informationen unter dem Ablauf
   AUTO = null; let c = compute();
   { const au = autoCheck(c); if(au){ AUTO = au; c = compute(); } }
   updatePreview(c);
@@ -2185,7 +2242,7 @@ function render(){
   $('printDate').textContent = !c.rel && !state.rep && !state.date && word ? `, ${dLong(base)}` : '';
 
   // „ca.“-Zeiten: keine alte Uhrzeit und keine „+10 Min.“ – war ja nur ungefähr; die neue Zeit bleibt rot (nur in der Anzeige)
-  $('plan').innerHTML = steps.map((s0, i) => { const s = s0; const nt = !!s.anchor; return `<li class="${s.cancel ? 'cancel ' : ''}${s.fixed ? 'fixed' : ''}${s.fixed && s.ca ? ' approx' : ''}${s.prepStep || s.orga ? ' ready' : ''}${nt ? ' notime' : ''}" data-i="${i}"><span class="tc">${s.depLab ? `<span class="tlab">${s.depLab}</span>` : ''}${!nt && !s.noWas && s.was !== undefined && s.was !== s.m ? `<s class="was">${fmtD(s.was)}</s>` : ''}<time${!nt && s.was !== undefined && s.was !== s.m ? ` class="moved${s.m < s.was ? ' earlier' : ''}"` : ''}>${s.dotIcon ? `<span class="pdot ico" data-ic="${s.dotIcon}">${DOT_ICONS[s.dotIcon]}</span>` : `<span class="pdot${s.stop ? ' small' : ''}"></span>`}${nt ? '' : `<span class="tv${s.ca && !s.fixed ? ' approx' : ''}">${s.ca ? '<span class="ca-s">ca.</span>' : ''}${fmtD(s.m)}</span>`}</time>${relWord(s.m) && !nt ? `<span class="rv">${relWord(s.m)}</span>` : ''}${s.expA !== undefined ? `<span class="exp">erwartet<b>${fmtD(s.expA)}</b></span>` : ''}${s.m2 !== undefined ? `<span class="t2">${s.rideArr ? 'Ankunft' : 'bis'}${s.latest ? ' max' : ''}${s.ca2 ? ' ca.' : ''} ${s.was2 !== undefined && s.was2 !== s.m2 ? `${s.noWas2 ? '' : `<s>${fmtD(s.was2)}</s> `}<b class="moved${s.m2 < s.was2 ? ' earlier' : ''}">` : '<b>'}${fmtD(s.m2)}</b></span>` : ''}</span><div><span class="k">${esc(s.k)}${dayNote(s.m)}${s.cancel ? '<span class="lateb cancb">entfällt</span>' : ''}${s.tooLate ? `<span class="lateb">${esc(s.tooLate)}</span>` : ''}${s.wait ? `<span class="lateb waitb">${esc(s.wait)}</span>` : ''}${s.late ? `<span class="lateb${s.late < 0 ? ' earlyb' : ''}">${s.late > 0 ? '+' : '−'}${Math.abs(s.late)} Min.</span>` : ''}</span>${s.al ? `<span class="al">${esc(s.al)}</span>` : ''}${s.d ? `<span class="d">${esc(relText(s.d))}</span>` : ''}${s.info ? `<span class="in">${esc(s.info)}</span>` : ''}${binMode && !relMode && !s.cancel && (s.bin || s.canLeave) ? binButtons(s, i) : ''}${binMode ? delayCtl(s, s.si !== undefined && s.bin !== 'los' && steps.findIndex(x => x.si === s.si && x.bin !== 'los') === i, s.si !== undefined && s.bin !== 'los' && !s.merge && steps.reduce((m, x, j) => x.si === s.si && x.bin !== 'los' && !x.merge ? j : m, -1) === i) : ''}</div><span class="cd"></span></li>`; }).join('');
+  $('plan').innerHTML = steps.map((s0, i) => { const s = s0; const nt = !!s.anchor; return `<li class="${s.cancel ? 'cancel ' : ''}${s.fixed ? 'fixed' : ''}${s.fixed && s.ca ? ' approx' : ''}${s.prepStep || s.orga ? ' ready' : ''}${s.si !== undefined && state.stations[s.si] && state.stations[s.si].type === 'pause' ? ' pse' : ''}${nt ? ' notime' : ''}" data-i="${i}"><span class="tc">${s.depLab ? `<span class="tlab">${s.depLab}</span>` : ''}${!nt && !s.noWas && s.was !== undefined && s.was !== s.m ? `<s class="was">${fmtD(s.was)}</s>` : ''}<time${!nt && s.was !== undefined && s.was !== s.m ? ` class="moved${s.m < s.was ? ' earlier' : ''}"` : ''}>${s.dotIcon ? `<span class="pdot ico" data-ic="${s.dotIcon}">${DOT_ICONS[s.dotIcon]}</span>` : `<span class="pdot${s.stop ? ' small' : ''}"></span>`}${nt ? '' : `<span class="tv${s.ca && !s.fixed ? ' approx' : ''}">${s.ca ? '<span class="ca-s">ca.</span>' : ''}${fmtD(s.m)}</span>`}</time>${relWord(s.m) && !nt ? `<span class="rv">${relWord(s.m)}</span>` : ''}${s.expA !== undefined ? `<span class="exp">erwartet<b>${fmtD(s.expA)}</b></span>` : ''}${s.m2 !== undefined ? `<span class="t2">${s.rideArr ? 'Ankunft' : 'bis'}${s.latest ? ' max' : ''}${s.ca2 ? ' ca.' : ''} ${s.was2 !== undefined && s.was2 !== s.m2 ? `${s.noWas2 ? '' : `<s>${fmtD(s.was2)}</s> `}<b class="moved${s.m2 < s.was2 ? ' earlier' : ''}">` : '<b>'}${fmtD(s.m2)}</b></span>` : ''}</span><div><span class="k">${esc(s.k)}${dayNote(s.m)}${s.cancel ? '<span class="lateb cancb">entfällt</span>' : ''}${s.tooLate ? `<span class="lateb">${esc(s.tooLate)}</span>` : ''}${s.wait ? `<span class="lateb waitb">${esc(s.wait)}</span>` : ''}${s.late ? `<span class="lateb${s.late < 0 ? ' earlyb' : ''}">${s.late > 0 ? '+' : '−'}${Math.abs(s.late)} Min.</span>` : ''}</span>${s.al ? `<span class="al">${esc(s.al)}</span>` : ''}${s.d ? `<span class="d">${esc(relText(s.d))}</span>` : ''}${s.info ? `<span class="in">${esc(s.info)}</span>` : ''}${binMode && !relMode && !s.cancel && (s.bin || s.canLeave) ? binButtons(s, i) : ''}${binMode ? delayCtl(s, s.si !== undefined && s.bin !== 'los' && steps.findIndex(x => x.si === s.si && x.bin !== 'los') === i, s.si !== undefined && s.bin !== 'los' && !s.merge && steps.reduce((m, x, j) => x.si === s.si && x.bin !== 'los' && !x.merge ? j : m, -1) === i) : ''}</div><span class="cd"></span></li>`; }).join('');
 
   if(!edited){
     const lines = [];
@@ -2222,6 +2279,7 @@ function render(){
       lines.push(relText(`${state.icons ? s.ic + ' ' : ''}${s.k}: ${when}${note}`));
       if(s.info) lines.push(`   ${s.info}`);
     }
+    if((state.notes || '').trim()) lines.push('', ...state.notes.trim().split(/\r?\n/));   // Informationen aus den Einstellungen
     const ic = x => state.icons ? x + ' ' : '';
     if(state.route) lines.push('', `${ic('🗺️')}Route: ${state.route}`);
     if(state.link) lines.push(...(state.route ? [] : ['']), `${ic('ℹ️')}${(state.linkName || '').trim() || 'Infos'}: ${state.link}`);
@@ -2544,6 +2602,21 @@ const ro = new ResizeObserver(() => tick()); ro.observe($('flow'));
 /* ---------- Eingaben ---------- */
 const update = () => { edited = false; $('copyMsg').textContent = ''; render(); };
 $('title').addEventListener('input', e => { state.title = e.target.value; update(); });
+$('notes').addEventListener('input', e => { state.notes = e.target.value.slice(0, 1000); update(); });
+// Formatierungs-Knöpfe: Auswahl einrahmen bzw. Zeilen mit Zeichen beginnen
+document.querySelector('.ntools').addEventListener('click', e => {
+  const b = e.target.closest('button[data-fmt]'); if(!b) return;
+  const t = $('notes'), f = b.dataset.fmt, v = t.value, a = t.selectionStart, z = t.selectionEnd;
+  if(f === 'b' || f === 'i' || f === 's'){
+    const m = {b: '**', i: '*', s: '~~'}[f], sel = v.slice(a, z) || 'Text';
+    t.value = v.slice(0, a) + m + sel + m + v.slice(z); t.setSelectionRange(a + m.length, a + m.length + sel.length);
+  } else {
+    const ls = v.lastIndexOf('\n', a - 1) + 1, le = v.indexOf('\n', z) < 0 ? v.length : v.indexOf('\n', z);
+    let n = 0; const out = v.slice(ls, le).split('\n').map(l => { const c = l.replace(/^(#{1,3} |[-*•] |\d+\. )/, ''); n++; return (f === 'h' ? '# ' : f === 'ul' ? '- ' : n + '. ') + c; }).join('\n');
+    t.value = v.slice(0, ls) + out + v.slice(le); t.setSelectionRange(ls, ls + out.length);
+  }
+  t.focus(); state.notes = t.value.slice(0, 1000); update();
+});
 $('route').addEventListener('input', e => { state.route = cleanRoute(e.target.value); update(); });
 $('link').addEventListener('input', e => { state.link = cleanRoute(e.target.value); update(); });
 $('link').addEventListener('blur', () => { $('link').value = state.link || ''; });
@@ -2718,7 +2791,7 @@ const TPL_KEY = 'zeitplan-vorlagen';
 // aufgeklappt oder zu – merkt sich der Browser
 try { $('tplDet').open = localStorage.getItem('tpTplOpen') === '1'; } catch(e) {}
 $('tplDet').addEventListener('toggle', () => { try { localStorage.setItem('tpTplOpen', $('tplDet').open ? '1' : '0'); } catch(e) {} });
-const TPL_FIELDS = ['title','route','link','linkName','rep','repDays','showPrep','mode','stations','liveId'];   // liveId: Live-Übertragung später wieder aufrufen   // ohne Datum
+const TPL_FIELDS = ['title','notes','route','link','linkName','rep','repDays','showPrep','mode','stations','liveId'];   // liveId: Live-Übertragung später wieder aufrufen   // ohne Datum
 const loadTpls = () => { try { const t = JSON.parse(localStorage.getItem(TPL_KEY) || '[]'); return Array.isArray(t) ? t : []; } catch(e) { return []; } };
 const saveTpls = t => { try { localStorage.setItem(TPL_KEY, JSON.stringify(t)); return true; } catch(e) { return false; } };
 function renderTpls(){
@@ -3391,8 +3464,9 @@ $('prepBtn').addEventListener('click', () => {
 });
 
 /* Version und Änderungen – bei jeder neuen Version hier UND in sw.js (CACHE) anpassen */
-const APP_VERSION = '8.19';   // größere Änderung: erste Zahl +1 (z. B. 3.9 → 4.0), kleine Änderung: zweite Zahl +1 (3.9 → 3.10)
+const APP_VERSION = '8.20';   // größere Änderung: erste Zahl +1 (z. B. 3.9 → 4.0), kleine Änderung: zweite Zahl +1 (3.9 → 3.10)
 const CHANGES = [
+  ['8.20', '06.12.2026', ['Neues Feld „Informationen“ (unter „Link für Infos“) mit Formatierung: fett, kursiv, durchgestrichen, Überschrift, Listen, Links – erscheint unter dem Ablauf, im Text zum Kopieren und im geteilten Link', 'Neue Symbole: Sektglas, Kirche, Kuchen, Kleiderbügel, Dusche, Bett, Ringe, Luftballon, Uhr, Kleidung, Baum; neues Auto', 'Gewählte Symbole erscheinen als Emoji im Text zum Kopieren', 'Pause im Ablauf kleiner und grau', 'Link-Felder zeigen „https://...“ als Platzhalter']],
   ['8.19', '05.12.2026', ['Verspätungen bei „ca.“-Zeiten: bei eigener „ca.“-Zeit nur die neue Uhrzeit; bei Zeiten, die nur durch frühere „ca.“-Zeiten ungefähr sind, nur die Verspätung seit der letzten „ca.“-Zeit (auch im Badge und im Aushang)', 'Ankunft von Bus/Schiff wird getrennt vom Weg danach gespeichert – „Bin da“ zählt nur noch den Weg', 'Neue Auswahl „pünktlich“ bei allen Verspätungen (Zeit gilt dann als bekannt)']],
   ['8.18', '05.12.2026', ['Neue Kategorie „Abfahrt“ (Reisebus, Fähre, Fahrgemeinschaft …): Ankunftszeit oder Fahrzeit, beides auch mit „ca.“, Symbol wählbar (Bus, Zug, Auto, Schiff, Fahrrad, zu Fuß, Flugzeug, Koffer …)', 'Nach der Ankunft von Bus, Bahn, Schiff oder Flug sowie nach „Ende fest“ rückt nur die nächste Station nach vorne – bis zur nächsten festen Uhrzeit wird die Zeit dort Puffer', '„Vorlagen“ heißen jetzt „Gespeichert“: speichert auch die Live-Übertragung; Teilen-Knopf für einen Link, über den ein weiteres Gerät Verspätungen mit eintragen darf', 'Live-Link nur ansehen: Einstellungen und Verspätungen gesperrt, „Plan kopieren“ macht ihn zum eigenen Plan', 'Rückmeldung genau bei den passenden Knöpfen, neu auch für „Abgefahren“, „Angekommen“ und „Abgeflogen“; neuer Knopf „Abgeflogen“', 'Verspätungseinstellungen stehen bei den passenden Knöpfen (Abfahrt/Ankunft bei der Fahrt, „Los“ bei „Bin los“)', '„ca.“-Zeiten: bei Verspätung keine alte Zeit und kein „+ Min.“, die neue Zeit bleibt rot', 'Übersichtsbalken: gleiche Symbole wie im Fortschrittsbalken, spätere Ankunft direkt hinter der Fahrt', 'Ablauf: „Fertig“ beim Ende, „Start“ auch beim ersten festen Punkt; diverse Fehler behoben']],
   ['8.17', '05.12.2026', ['„Ende fest“ wirkt nur noch bis zur nächsten Station: hat diese kein „Ende fest“, ist man dort früher da und die Abfahrt richtet sich wieder nach dem nächsten festen Zeitpunkt']],
