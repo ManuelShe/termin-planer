@@ -571,7 +571,11 @@ input[type=url].field::placeholder{color:light-dark(#b3b5bb,#6c6f77);opacity:1} 
   body{background:#fff;color:#1d1f26;font-size:12pt}
   .band{padding:0 0 6mm}
   .top{background:none;color:#1d1f26;border-bottom:2px solid #e5483b;margin-bottom:6mm}
-  .top .in{grid-template-areas:"info times";grid-template-columns:minmax(0,1fr) auto}
+  .top .in,.top .in:has(#readyBox:not(.hide)){grid-template-areas:"info qr" "times qr"!important;grid-template-columns:minmax(0,1fr) auto!important}   /* QR-Code oben rechts */
+  .top .times{justify-content:flex-start}
+  .hqr.printonly{display:flex!important;grid-area:qr;flex-direction:column;align-items:center;gap:1mm;margin:0;align-self:start}
+  .hqr:empty{display:none!important}
+  .hqr svg{width:24mm;height:24mm}.hqr figcaption{font-size:7pt;color:#555;text-align:center;white-space:nowrap}
   .hbtns,.notecard,.routebtn,.warn+.flow .nowdot,#nowdot,.fill,.plan .cd,.dep .cd,dialog{display:none!important}
   .dep b{font-size:34pt}.dep.ready b{font-size:24pt;color:#55585f}
   .dep b span{color:#e5483b}
@@ -593,6 +597,12 @@ input[type=url].field::placeholder{color:light-dark(#b3b5bb,#6c6f77);opacity:1} 
   .split{break-inside:avoid}
   .plan li::before,.pdot,.sbar i,.sticks i,.sfr i,.sleg span::before,.dot,.plan li.fixed time,.plan li.fixed time .tv,.plan time.moved,.lateb{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 }
+/* breites Papier (z. B. A4 hoch): Zeiten in der Mitte der Kopfzeile, eine Zeile spart Platz */
+@media print and (min-width:160mm){
+  .top .in,.top .in:has(#readyBox:not(.hide)){grid-template-areas:"info times qr"!important;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)!important;align-items:center}
+  .top .times{justify-content:center}
+  .hqr.printonly{justify-self:end;align-self:center!important}
+}
 </style>
 </head>
 <body>
@@ -604,6 +614,7 @@ input[type=url].field::placeholder{color:light-dark(#b3b5bb,#6c6f77);opacity:1} 
    <p class="ttl hide" id="titleLine"></p>
    <p class="when"><span id="whenLine">Heute</span><span class="printonly" id="printDate"></span></p>
   </div>
+  <figure class="hqr printonly" id="hqr" aria-hidden="true"></figure>
   <div class="hbtns">
   <div class="pill">
   <button type="button" class="setbtn" id="openSet" aria-haspopup="dialog" aria-label="Einstellungen" title="Einstellungen">
@@ -1987,6 +1998,8 @@ function render(){
     $('qrs').innerHTML = qi.map(([t, u]) => { try { return `<figure>${QR.svg(u)}<figcaption><b>${esc(t)}</b><span>${esc(u.length > 60 ? u.slice(0, 57) + '…' : u)}</span></figcaption></figure>`; } catch(e){ return ''; } }).join('');
   }
   if(state.route) $('routeLink').href = state.route;
+  { const u = APP_URL ? `${APP_URL}#${encode()}` : '';   // Druck: QR-Code oben rechts – öffnet diesen Plan in der App
+    if($('hqr').dataset.k !== u){ $('hqr').dataset.k = u; try { $('hqr').innerHTML = u ? `${QR.svg(u)}<figcaption>In der App öffnen</figcaption>` : ''; } catch(e){ $('hqr').innerHTML = ''; } } }
 
   const S = state.stations;
   const warn = [];
@@ -3465,8 +3478,9 @@ $('prepBtn').addEventListener('click', () => {
 });
 
 /* Version und Änderungen – bei jeder neuen Version hier UND in sw.js (CACHE) anpassen */
-const APP_VERSION = '8.21';   // größere Änderung: erste Zahl +1 (z. B. 3.9 → 4.0), kleine Änderung: zweite Zahl +1 (3.9 → 3.10)
+const APP_VERSION = '8.22';   // größere Änderung: erste Zahl +1 (z. B. 3.9 → 4.0), kleine Änderung: zweite Zahl +1 (3.9 → 3.10)
 const CHANGES = [
+  ['8.22', '06.12.2026', ['Druckversion: QR-Code „In der App öffnen“ oben rechts in der Kopfzeile', 'Druckversion: Zeiten in der Mitte der Kopfzeile, wenn das Papier breit genug ist (z. B. A4)']],
   ['8.21', '06.12.2026', ['Neues Symbol „Eheringe“ (zwei ineinandergreifende Ringe)']],
   ['8.20', '06.12.2026', ['Neues Feld „Informationen“ (unter „Link für Infos“) mit Formatierung: fett, kursiv, durchgestrichen, Überschrift, Listen, Links – erscheint unter dem Ablauf, im Text zum Kopieren und im geteilten Link', 'Neue Symbole: Sektglas, Kirche, Kuchen, Kleiderbügel, Dusche, Bett, Ringe, Luftballon, Uhr, Kleidung, Baum; neues Auto', 'Gewählte Symbole erscheinen als Emoji im Text zum Kopieren', 'Pause im Ablauf kleiner und grau', 'Link-Felder zeigen „https://...“ als Platzhalter']],
   ['8.19', '05.12.2026', ['Verspätungen bei „ca.“-Zeiten: bei eigener „ca.“-Zeit nur die neue Uhrzeit; bei Zeiten, die nur durch frühere „ca.“-Zeiten ungefähr sind, nur die Verspätung seit der letzten „ca.“-Zeit (auch im Badge und im Aushang)', 'Ankunft von Bus/Schiff wird getrennt vom Weg danach gespeichert – „Bin da“ zählt nur noch den Weg', 'Neue Auswahl „pünktlich“ bei allen Verspätungen (Zeit gilt dann als bekannt)']],
