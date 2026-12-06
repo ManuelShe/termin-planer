@@ -121,6 +121,10 @@ h2{font:600 22px/1.2 "Red Hat Display",sans-serif;margin:0}
 .notesbox>:first-child{margin-top:0}.notesbox>:last-child{margin-bottom:0}
 .notesbox p{margin:0 0 .5em}.notesbox ul,.notesbox ol{margin:0 0 .5em;padding-left:1.3em}.notesbox h4{margin:.2em 0 .35em;font-size:16px}
 .notesbox a{color:inherit;text-decoration:underline}
+.newtag{display:inline-block;margin-left:6px;padding:0 6px;border-radius:8px;font-size:11px;font-weight:800;line-height:1.5;vertical-align:2px;background:light-dark(#dbe9ff,#20365a);color:light-dark(#1d4fa8,#a9c8ff)}   /* nachträglich hinzugekommen (Live) */
+.plan s.bw{display:block;font-size:12px;font-weight:600;color:light-dark(#9a9ca3,#7d8089);text-align:right;line-height:1.2}   /* alte Zeit vor dem Hinzufügen von Stationen */
+.plan .t2 s.bw{display:inline;font-size:inherit;margin-right:3px}
+.chgtag{float:right;margin:0 0 4px 8px;padding:0 6px;border-radius:8px;font-size:11px;font-weight:800;line-height:1.5;background:light-dark(#dbe9ff,#20365a);color:light-dark(#1d4fa8,#a9c8ff)}
 .ntools{display:flex;gap:6px;margin:0 0 6px}.ntools button{min-width:34px;height:30px;border-radius:9px;border:1.5px solid var(--line);background:transparent;color:inherit;font:inherit;font-size:14px;cursor:pointer}
 .notesin{min-height:76px;resize:vertical;font:inherit;line-height:1.4}
 /* kleine Kopfzeile beim Runterscrollen */
@@ -573,9 +577,11 @@ input[type=url].field::placeholder{color:light-dark(#b3b5bb,#6c6f77);opacity:1} 
   .top{background:none;color:#1d1f26;border-bottom:2px solid #e5483b;margin-bottom:6mm}
   .top .in,.top .in:has(#readyBox:not(.hide)){grid-template-areas:"info qr" "times qr"!important;grid-template-columns:minmax(0,1fr) auto!important}   /* QR-Code oben rechts */
   .top .times{justify-content:flex-start}
-  .hqr.printonly{display:flex!important;grid-area:qr;flex-direction:column;align-items:center;gap:1mm;margin:0;align-self:start}
+  .hqr.printonly{display:flex!important;grid-area:qr;gap:3mm;margin:0;align-self:start}
+  .hqr figure{display:flex;flex-direction:column;align-items:center;gap:1mm;margin:0}
   .hqr:empty{display:none!important}
-  .hqr svg{width:24mm;height:24mm}.hqr figcaption{font-size:7pt;color:#555;text-align:center;white-space:nowrap}
+  .ninfo{display:flex;gap:6mm;align-items:flex-start;break-inside:avoid}.ninfo .notesbox{flex:1;min-width:0}.ninfo .qrs{margin-top:14px;flex-direction:column;gap:3mm}.ninfo .notesbox.hide+.qrs{flex-direction:row}
+  .hqr svg{width:24mm;height:24mm}.hqr figcaption{font-size:7pt;color:#555;text-align:center;white-space:nowrap;max-width:26mm;overflow:hidden;text-overflow:ellipsis}
   .hbtns,.notecard,.routebtn,.warn+.flow .nowdot,#nowdot,.fill,.plan .cd,.dep .cd,dialog{display:none!important}
   .dep b{font-size:34pt}.dep.ready b{font-size:24pt;color:#55585f}
   .dep b span{color:#e5483b}
@@ -603,6 +609,29 @@ input[type=url].field::placeholder{color:light-dark(#b3b5bb,#6c6f77);opacity:1} 
   .top .times{justify-content:center}
   .hqr.printonly{justify-self:end;align-self:center!important}
 }
+/* Druck kompakt: nur wenn normal nicht alles auf eine Seite passt, kompakt aber schon (Klasse html.pcompact, siehe beforeprint) */
+@media print{
+ html.pcompact body{font-size:10pt}
+ html.pcompact .band{padding:0 0 3mm}html.pcompact .top{margin-bottom:3mm}
+ html.pcompact h1{font-size:20pt}html.pcompact .ttl{margin:1mm 0 0;font-size:11pt}html.pcompact .when{margin:1mm 0 0;font-size:9pt}
+ html.pcompact .dep small{font-size:8pt}html.pcompact .dep b{font-size:24pt!important}html.pcompact .dep.ready b{font-size:18pt!important}
+ html.pcompact .hqr svg{width:22mm;height:22mm}html.pcompact .hqr figure+figure svg{width:17mm;height:17mm}html.pcompact .hqr figcaption{font-size:6pt}
+ html.pcompact .grid{gap:0}html.pcompact .card{padding:0}
+ html.pcompact .cardhead{margin-bottom:1mm}html.pcompact #h-plan{font-size:12pt}html.pcompact .summary{font-size:8.5pt;margin:0 0 2mm}
+ html.pcompact .notesbox{margin:2mm 0 0;padding:2mm 3mm;font-size:9pt;line-height:1.3;border:1px solid #ddd;background:none}html.pcompact .notesbox h4{font-size:10pt}
+ html.pcompact .plan{column-gap:10px}
+ html.pcompact .plan li{padding:2px 0;row-gap:0}
+ html.pcompact .plan time{font-size:15pt}html.pcompact .plan li.ready time,html.pcompact .plan li.pse time{font-size:12pt}
+ html.pcompact .plan .tc{flex-direction:row;align-items:baseline;justify-content:flex-end;gap:4px}   /* „bis …“ neben der Uhrzeit statt darunter */
+ html.pcompact .plan .t2{font-size:8pt;line-height:1.1;white-space:nowrap}
+ html.pcompact .plan .k{font-size:10pt;line-height:1.25;display:inline}html.pcompact .plan .d{font-size:8pt;line-height:1.25;display:inline;margin-left:5px}   /* Name und Beschreibung in einer Zeile */
+ html.pcompact .plan time{position:static}html.pcompact .plan li{position:relative}   /* Symbole am Balken bleiben an ihrer Stelle */
+ html.pcompact .plan li .lateb,html.pcompact .plan .tlab{font-size:7pt}
+ html.pcompact .plan li{--tc:12px}html.pcompact .plan li.ready,html.pcompact .plan li.pse{--tc:10px}
+ html.pcompact .pdot{width:12px;height:12px;border-width:2px;left:-29px}html.pcompact .pdot.ico{width:18px;height:18px;left:-32px}
+ html.pcompact .split{margin-top:3mm;padding-top:2mm}html.pcompact .sbar{height:12px}html.pcompact .saxis{font-size:8pt;height:11px;margin-top:2px}html.pcompact .sleg{font-size:8pt;margin-top:3px;gap:1px 10px}html.pcompact .stotal{font-size:8pt;margin-top:2px}
+ html.pcompact .qrs{margin-top:3mm;gap:8mm}html.pcompact .qrs svg{width:20mm;height:20mm}html.pcompact .qrs figcaption{font-size:9pt}
+}
 </style>
 </head>
 <body>
@@ -614,7 +643,7 @@ input[type=url].field::placeholder{color:light-dark(#b3b5bb,#6c6f77);opacity:1} 
    <p class="ttl hide" id="titleLine"></p>
    <p class="when"><span id="whenLine">Heute</span><span class="printonly" id="printDate"></span></p>
   </div>
-  <figure class="hqr printonly" id="hqr" aria-hidden="true"></figure>
+  <div class="hqr printonly" id="hqr" aria-hidden="true"></div>
   <div class="hbtns">
   <div class="pill">
   <button type="button" class="setbtn" id="openSet" aria-haspopup="dialog" aria-label="Einstellungen" title="Einstellungen">
@@ -652,14 +681,13 @@ input[type=url].field::placeholder{color:light-dark(#b3b5bb,#6c6f77);opacity:1} 
     <div class="dragtip hide" id="dragTip" aria-live="polite"></div>
     <ol class="plan" id="plan"></ol>
    </div>
-   <div class="notesbox hide" id="notesBox"></div>
    <div class="split" id="split" aria-label="Aufteilung der Zeit">
     <div class="sbw"><div class="sbar" id="sbar"></div><div class="sfr" id="sfr" aria-hidden="true"></div><div class="sticks" id="sticks" aria-hidden="true"></div><span class="snow hide" id="snow" title="Jetzt"></span></div>
     <div class="saxis" id="saxis" aria-hidden="true"></div>
     <div class="sleg" id="sleg"></div>
     <p class="stotal" id="stotal"></p>
    </div>
-   <div class="qrs printonly" id="qrs"></div>
+   <div class="ninfo"><div class="notesbox hide" id="notesBox"></div><div class="qrs printonly" id="qrs"></div></div>   <!-- Druck: QR-Codes für Route/Info neben den Informationen -->
   </section>
 
   <section class="card notecard" aria-labelledby="h-note">
@@ -738,6 +766,11 @@ input[type=url].field::placeholder{color:light-dark(#b3b5bb,#6c6f77);opacity:1} 
    <p><b>Live verfolgt – nur ansehen.</b> Diesen Plan stellt eine andere Person ein; Einstellungen und Verspätungen kannst du hier nicht ändern.</p>
    <p>Möchtest du selbst etwas ändern, kopiere den Plan. Die Kopie gehört dann dir – die Live-Verfolgung endet.</p>
    <button type="button" class="btn dark" id="roCopy">Plan kopieren</button>
+  </div>
+  <div class="roinfo" id="lockInfo" hidden>
+   <p><b>Live-Übertragung läuft – Einstellungen gesperrt.</b> Erlaubt sind nur: Stationen hinzufügen (sie werden als „neu“ markiert), Route, Info-Link und Informationen. Verspätungen trägst du wie gewohnt auf der Startseite ein.</p>
+   <p>Für andere Änderungen zuerst die Live-Übertragung beenden.</p>
+   <button type="button" class="btn dark" id="lockStop">Live-Übertragung beenden</button>
   </div>
   <button type="button" class="btn ghost clipbtn" id="clipBtn">📋 Plan aus Zwischenablage öffnen</button>
   <fieldset class="sec">
@@ -1608,6 +1641,7 @@ function renderStations(){
    </div>
    <div class="gap" data-g="${i+1}"${i === S.length - 1 ? ' hidden' : ''}><span class="gtxt"></span><span class="gright"><button type="button" class="ins" data-ins="${i+1}" aria-label="Station nach Station ${i+1} einfügen" title="Station hier einfügen">+</button></span></div>`).join('');
   $('addSt').classList.toggle('hide', S.length >= 20);
+  if(typeof syncRO === 'function') syncRO();
 }
 /* Haltestelle: Fahrtdauer, Ankunft und wie viel Luft bis zur nächsten festen Uhrzeit bleibt */
 function transitInfo(c, i){
@@ -1979,7 +2013,7 @@ const DOT_ICONS = {
 };
 function render(){
   if(typeof syncPrepBtn === 'function') syncPrepBtn();
-  { const nt = (state.notes || '').trim(), nb = $('notesBox'); nb.classList.toggle('hide', !nt); if(nb.dataset.src !== nt){ nb.innerHTML = nt ? mdLite(nt) : ''; nb.dataset.src = nt; } }   // Informationen unter dem Ablauf
+  { const nt = (state.notes || '').trim(), nb = $('notesBox'); nb.classList.toggle('hide', !nt); const ch = liveInfoChg(), key = nt + (ch ? '\u0001' : ''); if(nb.dataset.src !== key){ nb.innerHTML = nt ? (ch ? '<span class="chgtag">geändert</span>' : '') + mdLite(nt) : ''; nb.dataset.src = key; } }   // Informationen unter dem Ablauf
   AUTO = null; let c = compute();
   { const au = autoCheck(c); if(au){ AUTO = au; c = compute(); } }
   updatePreview(c);
@@ -1990,7 +2024,7 @@ function render(){
   document.title = ttl ? `${ttl} – Zeitplaner` : 'Zeitplaner';
   $('routeLink').classList.toggle('hide', !state.route);
   $('infoLink').classList.toggle('hide', !state.link);
-  if(state.link){ $('infoLink').href = state.link; $('infoLinkTxt').textContent = (state.linkName || '').trim() || 'Infos öffnen'; }
+  if(state.link){ $('infoLink').href = state.link; $('infoLinkTxt').textContent = ((state.linkName || '').trim() || 'Infos öffnen') + (state.liveBase && (state.link !== state.liveBase.link || (state.linkName || '') !== state.liveBase.linkName) || (!state.liveBase && liveInfoChg()) ? ' (geändert)' : ''); }
   const qrKey = JSON.stringify([state.route, state.link || '', state.linkName || '']);
   if($('qrs').dataset.k !== qrKey){
     $('qrs').dataset.k = qrKey;
@@ -1998,8 +2032,9 @@ function render(){
     $('qrs').innerHTML = qi.map(([t, u]) => { try { return `<figure>${QR.svg(u)}<figcaption><b>${esc(t)}</b><span>${esc(u.length > 60 ? u.slice(0, 57) + '…' : u)}</span></figcaption></figure>`; } catch(e){ return ''; } }).join('');
   }
   if(state.route) $('routeLink').href = state.route;
-  { const u = APP_URL ? `${APP_URL}#${encode()}` : '';   // Druck: QR-Code oben rechts – öffnet diesen Plan in der App
-    if($('hqr').dataset.k !== u){ $('hqr').dataset.k = u; try { $('hqr').innerHTML = u ? `${QR.svg(u)}<figcaption>In der App öffnen</figcaption>` : ''; } catch(e){ $('hqr').innerHTML = ''; } } }
+  { const u = APP_URL ? `${APP_URL}#${encode()}` : '';   // Druck: QR-Code oben rechts – Plan in der App öffnen
+    const qs = [u && ['In der App öffnen', u]].filter(Boolean), k = JSON.stringify(qs);
+    if($('hqr').dataset.k !== k){ $('hqr').dataset.k = k; $('hqr').innerHTML = qs.map(([t, x]) => { try { return `<figure>${QR.svg(x)}<figcaption>${esc(t)}</figcaption></figure>`; } catch(e){ return ''; } }).join(''); } }
 
   const S = state.stations;
   const warn = [];
@@ -2120,20 +2155,20 @@ function render(){
       : '';
     const tooLate = lb > 0 && !anc ? `${dur(lb)} zu spät` : '';
     const expA = lb > 0 && !anc ? c.arr[k] - c.early[k] + lb : undefined;
-    steps.push({ev: 2 * k + 1, tf: cc => cc.arr[k] + cc.delay[k], own: ownA(k), pca: !!c.plan.arrA[k], bin: DEP(s.type) && s.fixed ? (arrRow ? 'tr' : 'tr+') : s.type === 'prep' || arrRow ? '' : 'arr', canLeave: s.stay > 0 && !DEP(s.type) && s.type !== 'prep' && k < S.length - 1 && S[k+1].type !== 'prep', ride: rideK, si: k, binM: c.arr[k] - c.early[k] + (lb > 0 ? lb : 0), anchor: anc, al, expA, tooLate, k: label(s), m: c.arr[k] + c.delay[k], was: c.delay[k] ? c.arr[k] : c.plan.arr[k], late: (anc && c.relLate) || c.ld[k] || c.delay[k] || (rideK && !rideCa(s) ? c.adel[k] : 0) || (arrRow || (s.fixed && toMin(s.time) !== null) ? 0 : wd), ca: c.arrA[k], depLab: DEP(s.type) && s.fixed && !label(s).startsWith(depWord(s.type)) ? depWord(s.type) : '', info: (s.info || '').trim(), d: parts.join(' · '), ic: s.type === 'termin' && arrRow ? '📅' : tIco(s), stop: s.type === 'stop' || s.type === 'custom' || s.type === 'task', fixed: s.fixed && toMin(s.time) !== null, dotIcon: dotFor(s, arrRow), note: noteParts.length ? ` (${noteParts.join(', ')})` : '', ...(losHere && k === L0 ? {go:true, dotIcon: A ? dotFor(s) || 'go' : s.type === 'go' || !TDOT[s.type] ? 'go' : TDOT[s.type], ic: s.type === 'go' ? '➡️' : tIco(s)} : {})});
+    steps.push({mainRow: true, ev: 2 * k + 1, tf: cc => cc.arr[k] + cc.delay[k], own: ownA(k), pca: !!c.plan.arrA[k], bin: DEP(s.type) && s.fixed ? (arrRow ? 'tr' : 'tr+') : s.type === 'prep' || arrRow ? '' : 'arr', canLeave: s.stay > 0 && !DEP(s.type) && s.type !== 'prep' && k < S.length - 1 && S[k+1].type !== 'prep', ride: rideK, si: k, binM: c.arr[k] - c.early[k] + (lb > 0 ? lb : 0), anchor: anc, al, expA, tooLate, k: label(s), m: c.arr[k] + c.delay[k], was: c.delay[k] ? c.arr[k] : c.plan.arr[k], late: (anc && c.relLate) || c.ld[k] || c.delay[k] || (rideK && !rideCa(s) ? c.adel[k] : 0) || (arrRow || (s.fixed && toMin(s.time) !== null) ? 0 : wd), ca: c.arrA[k], depLab: DEP(s.type) && s.fixed && !label(s).startsWith(depWord(s.type)) ? depWord(s.type) : '', info: (s.info || '').trim(), d: parts.join(' · '), ic: s.type === 'termin' && arrRow ? '📅' : tIco(s), stop: s.type === 'stop' || s.type === 'custom' || s.type === 'task', fixed: s.fixed && toMin(s.time) !== null, dotIcon: dotFor(s, arrRow), note: noteParts.length ? ` (${noteParts.join(', ')})` : '', ...(losHere && k === L0 ? {go:true, dotIcon: A ? dotFor(s) || 'go' : s.type === 'go' || !TDOT[s.type] ? 'go' : TDOT[s.type], ic: s.type === 'go' ? '➡️' : tIco(s)} : {})});
     // Ablauf: Ende des Punkts als zweite Uhrzeit („bis …“)
     // Ablauf: beginnt der nächste Punkt früher (z. B. fester Zeitpunkt „Start −10“), endet dieser entsprechend früher
     let aEnd = c.arr[k] + s.stay + (c.ld[k] || 0);
     if(A){ let nk = k + 1; while(nk < S.length && (S[nk].par || (c.held && c.held[nk]))) nk++; if(nk < S.length && c.arr[nk] - c.gap[nk] < aEnd && c.arr[nk] - c.gap[nk] >= c.arr[k]) aEnd = c.arr[nk] - c.gap[nk]; }
-    if(A && s.stay > 0 && !rideK && !depStep) steps.push({ev: 2 * k + 2, tf: cc => cc.arr[k] + s.stay + (cc.ld[k] || 0), own: ownL(k), pca: !!c.plan.arrA[k] || !!s.stayCa, k: 'Ende', m: aEnd, was: c.plan.arr[k] + s.stay, ca: c.kL && c.kL[k] ? false : c.arrA[k] || !!s.stayCa, merge: true, endRow: true, noNote: true});   // Ende der Dauer (nicht „spätestens weiter“)
+    if(A && s.stay > 0 && !rideK && !depStep) steps.push({si0: k, ev: 2 * k + 2, tf: cc => cc.arr[k] + s.stay + (cc.ld[k] || 0), own: ownL(k), pca: !!c.plan.arrA[k] || !!s.stayCa, k: 'Ende', m: aEnd, was: c.plan.arr[k] + s.stay, ca: c.kL && c.kL[k] ? false : c.arrA[k] || !!s.stayCa, merge: true, endRow: true, noNote: true});   // Ende der Dauer (nicht „spätestens weiter“)
     if(rideK){
       // Ankunft von Bus/Bahn: zweite Uhrzeit in der Zeile der Haltestelle („an …“)
-      steps.push({ev: 2 * k + 2.5, tf: cc => cc.arr[k] + cc.adel[k] + cc.rideT[k], own: rideCa(S[k]), pca: !!c.plan.arrA[k] || rideCa(S[k]), k:'Ankunft', m: c.arr[k] + c.adel[k] + rideK, was: c.arr[k] + rideK, ca: (c.arrA[k] || rideCa(S[k])) && !S[k].knownR, wca: c.plan.arrA[k] || rideCa(S[k]), d: k < last && gapNext ? toNext : '', ic:'🛬', merge:true, rideArr:true, noNote:true});
+      steps.push({si0: k, ev: 2 * k + 2.5, tf: cc => cc.arr[k] + cc.adel[k] + cc.rideT[k], own: rideCa(S[k]), pca: !!c.plan.arrA[k] || rideCa(S[k]), k:'Ankunft', m: c.arr[k] + c.adel[k] + rideK, was: c.arr[k] + rideK, ca: (c.arrA[k] || rideCa(S[k])) && !S[k].knownR, wca: c.plan.arrA[k] || rideCa(S[k]), d: k < last && gapNext ? toNext : '', ic:'🛬', merge:true, rideArr:true, noNote:true});
     }
     if(depStep){
       const latest = c.slack[k] > 0;
       const home = S[k+1].type === 'back';
-      steps.push({ev: 2 * k + 2, tf: cc => cc.leave[k], own: ownL(k), pca: !!c.plan.leaveA[k], k: (home ? 'Rückweg' : 'Weiter') + (latest ? ' spätestens' : ''), m: c.leave[k], was: c.plan.leave[k], ca: c.leaveA[k], wca: c.plan.leaveA[k], d: toNext, ic:'➡️', dotIcon:'go', merge:true, latest, note: ` (Weg ${ca(nextCa, dur(gapNext))})`});
+      steps.push({si0: k, ev: 2 * k + 2, tf: cc => cc.leave[k], own: ownL(k), pca: !!c.plan.leaveA[k], k: (home ? 'Rückweg' : 'Weiter') + (latest ? ' spätestens' : ''), m: c.leave[k], was: c.plan.leave[k], ca: c.leaveA[k], wca: c.plan.leaveA[k], d: toNext, ic:'➡️', dotIcon:'go', merge:true, latest, note: ` (Weg ${ca(nextCa, dur(gapNext))})`});
     }
   });
   // Ablauf: Punkte, die am Punkt danach hängen, können früher liegen als Punkte davor – auf der Startseite zeitlich einsortieren
@@ -2181,11 +2216,18 @@ function render(){
       else { st.was = st.m - sh; st.late = sh; }
     });
   }
+  // Live: Zeiten, die sich durch nachträglich hinzugefügte Stationen verschoben haben – alte Zeit klein, grau, durchgestrichen
+  { const bc = liveBaseC();
+    if(bc && !c.rel){
+      const pc = {...c.plan, delay: S.map(() => 0), adel: S.map(() => 0), ld: S.map(() => 0), rideT: c.rideT};
+      steps.forEach(st => { const k = st.si !== undefined ? st.si : st.si0; if(st.ev === undefined || k === undefined || bc.arr[k] === undefined || st.anchor) return;
+        const o = Math.round(st.tf(bc)), nw = Math.round(st.tf(pc)); if(Number.isFinite(o) && o !== nw) st.bw = o; });
+    } }
   const all = steps, view = [];
   for(const s of all){
     if(s.merge && view.length){
       const p = view[view.length-1];
-      Object.assign(p, {m2: s.m, was2: s.was, at2: s.at, latest: s.latest, ca2: s.ca, noWas2: !!s.noWas, rideArr: !!s.rideArr});
+      Object.assign(p, {m2: s.m, was2: s.was, at2: s.at, latest: s.latest, ca2: s.ca, noWas2: !!s.noWas, bw2: s.bw, rideArr: !!s.rideArr});
       // Badge: Verspätung am Beginn – sonst die am Ende/„weiter“ (nach denselben ca.-Regeln)
       if(s.ev !== undefined && !s.rideArr && !p.wait && !c.rel){
         const ldk = p.si !== undefined ? c.ld[p.si] || 0 : 0, startLate = p.fixed && ldk && p.late === ldk ? 0 : (p.late || 0);
@@ -2256,7 +2298,7 @@ function render(){
   $('printDate').textContent = !c.rel && !state.rep && !state.date && word ? `, ${dLong(base)}` : '';
 
   // „ca.“-Zeiten: keine alte Uhrzeit und keine „+10 Min.“ – war ja nur ungefähr; die neue Zeit bleibt rot (nur in der Anzeige)
-  $('plan').innerHTML = steps.map((s0, i) => { const s = s0; const nt = !!s.anchor; return `<li class="${s.cancel ? 'cancel ' : ''}${s.fixed ? 'fixed' : ''}${s.fixed && s.ca ? ' approx' : ''}${s.prepStep || s.orga ? ' ready' : ''}${s.si !== undefined && state.stations[s.si] && state.stations[s.si].type === 'pause' ? ' pse' : ''}${nt ? ' notime' : ''}" data-i="${i}"><span class="tc">${s.depLab ? `<span class="tlab">${s.depLab}</span>` : ''}${!nt && !s.noWas && s.was !== undefined && s.was !== s.m ? `<s class="was">${fmtD(s.was)}</s>` : ''}<time${!nt && s.was !== undefined && s.was !== s.m ? ` class="moved${s.m < s.was ? ' earlier' : ''}"` : ''}>${s.dotIcon ? `<span class="pdot ico" data-ic="${s.dotIcon}">${DOT_ICONS[s.dotIcon]}</span>` : `<span class="pdot${s.stop ? ' small' : ''}"></span>`}${nt ? '' : `<span class="tv${s.ca && !s.fixed ? ' approx' : ''}">${s.ca ? '<span class="ca-s">ca.</span>' : ''}${fmtD(s.m)}</span>`}</time>${relWord(s.m) && !nt ? `<span class="rv">${relWord(s.m)}</span>` : ''}${s.expA !== undefined ? `<span class="exp">erwartet<b>${fmtD(s.expA)}</b></span>` : ''}${s.m2 !== undefined ? `<span class="t2">${s.rideArr ? 'Ankunft' : 'bis'}${s.latest ? ' max' : ''}${s.ca2 ? ' ca.' : ''} ${s.was2 !== undefined && s.was2 !== s.m2 ? `${s.noWas2 ? '' : `<s>${fmtD(s.was2)}</s> `}<b class="moved${s.m2 < s.was2 ? ' earlier' : ''}">` : '<b>'}${fmtD(s.m2)}</b></span>` : ''}</span><div><span class="k">${esc(s.k)}${dayNote(s.m)}${s.cancel ? '<span class="lateb cancb">entfällt</span>' : ''}${s.tooLate ? `<span class="lateb">${esc(s.tooLate)}</span>` : ''}${s.wait ? `<span class="lateb waitb">${esc(s.wait)}</span>` : ''}${s.late ? `<span class="lateb${s.late < 0 ? ' earlyb' : ''}">${s.late > 0 ? '+' : '−'}${Math.abs(s.late)} Min.</span>` : ''}</span>${s.al ? `<span class="al">${esc(s.al)}</span>` : ''}${s.d ? `<span class="d">${esc(relText(s.d))}</span>` : ''}${s.info ? `<span class="in">${esc(s.info)}</span>` : ''}${binMode && !relMode && !s.cancel && (s.bin || s.canLeave) ? binButtons(s, i) : ''}${binMode ? delayCtl(s, s.si !== undefined && s.bin !== 'los' && steps.findIndex(x => x.si === s.si && x.bin !== 'los') === i, s.si !== undefined && s.bin !== 'los' && !s.merge && steps.reduce((m, x, j) => x.si === s.si && x.bin !== 'los' && !x.merge ? j : m, -1) === i) : ''}</div><span class="cd"></span></li>`; }).join('');
+  $('plan').innerHTML = steps.map((s0, i) => { const s = s0; const nt = !!s.anchor; return `<li class="${s.cancel ? 'cancel ' : ''}${s.fixed ? 'fixed' : ''}${s.fixed && s.ca ? ' approx' : ''}${s.prepStep || s.orga ? ' ready' : ''}${s.si !== undefined && state.stations[s.si] && state.stations[s.si].type === 'pause' ? ' pse' : ''}${nt ? ' notime' : ''}" data-i="${i}"><span class="tc">${s.depLab ? `<span class="tlab">${s.depLab}</span>` : ''}${!nt && s.bw !== undefined ? `<s class="bw" title="Zeit vor dem Hinzufügen von Stationen">${fmtD(s.bw)}</s>` : ''}${!nt && !s.noWas && s.was !== undefined && s.was !== s.m ? `<s class="was">${fmtD(s.was)}</s>` : ''}<time${!nt && s.was !== undefined && s.was !== s.m ? ` class="moved${s.m < s.was ? ' earlier' : ''}"` : ''}>${s.dotIcon ? `<span class="pdot ico" data-ic="${s.dotIcon}">${DOT_ICONS[s.dotIcon]}</span>` : `<span class="pdot${s.stop ? ' small' : ''}"></span>`}${nt ? '' : `<span class="tv${s.ca && !s.fixed ? ' approx' : ''}">${s.ca ? '<span class="ca-s">ca.</span>' : ''}${fmtD(s.m)}</span>`}</time>${relWord(s.m) && !nt ? `<span class="rv">${relWord(s.m)}</span>` : ''}${s.expA !== undefined ? `<span class="exp">erwartet<b>${fmtD(s.expA)}</b></span>` : ''}${s.m2 !== undefined ? `<span class="t2">${s.rideArr ? 'Ankunft' : 'bis'}${s.latest ? ' max' : ''}${s.ca2 ? ' ca.' : ''} ${s.bw2 !== undefined ? `<s class="bw">${fmtD(s.bw2)}</s>` : ''}${s.was2 !== undefined && s.was2 !== s.m2 ? `${s.noWas2 ? '' : `<s>${fmtD(s.was2)}</s> `}<b class="moved${s.m2 < s.was2 ? ' earlier' : ''}">` : '<b>'}${fmtD(s.m2)}</b></span>` : ''}</span><div><span class="k">${esc(s.k)}${s.mainRow && state.liveId && S[s.si] && S[s.si].added ? '<span class="newtag" title="Nachträglich hinzugekommen">neu</span>' : ''}${dayNote(s.m)}${s.cancel ? '<span class="lateb cancb">entfällt</span>' : ''}${s.tooLate ? `<span class="lateb">${esc(s.tooLate)}</span>` : ''}${s.wait ? `<span class="lateb waitb">${esc(s.wait)}</span>` : ''}${s.late ? `<span class="lateb${s.late < 0 ? ' earlyb' : ''}">${s.late > 0 ? '+' : '−'}${Math.abs(s.late)} Min.</span>` : ''}</span>${s.al ? `<span class="al">${esc(s.al)}</span>` : ''}${s.d ? `<span class="d">${esc(relText(s.d))}</span>` : ''}${s.info ? `<span class="in">${esc(s.info)}</span>` : ''}${binMode && !relMode && !s.cancel && (s.bin || s.canLeave) ? binButtons(s, i) : ''}${binMode ? delayCtl(s, s.si !== undefined && s.bin !== 'los' && steps.findIndex(x => x.si === s.si && x.bin !== 'los') === i, s.si !== undefined && s.bin !== 'los' && !s.merge && steps.reduce((m, x, j) => x.si === s.si && x.bin !== 'los' && !x.merge ? j : m, -1) === i) : ''}</div><span class="cd"></span></li>`; }).join('');
 
   if(!edited){
     const lines = [];
@@ -2667,6 +2709,7 @@ $('addSt').addEventListener('click', () => {
   const S = state.stations;
   if(am()) S.push(S.length ? station({type:'task', stay:30}) : station({type:'mark', fixed:true, time:nextHour()}));
   else S.push(S.length ? station({type:'stop', after:15, stay:10}) : station({type:'termin', fixed:true, time:nextHour(), after:30}));
+  if(liveLock()) Object.assign(S[S.length - 1], {added: true, lid: newLid()});   // während der Live-Übertragung: als „neu“ markieren
   openIdx = S.length - 1;
   renderStations(); update();
   const cards = $('stations').querySelectorAll('.st'); cards[cards.length-1].scrollIntoView({block:'nearest'});
@@ -2679,6 +2722,7 @@ $('stations').addEventListener('click', e => {
     if(at > 0 && !am()) nw.after = 15;
     typeDefaults(nw);
     if(am() && +ins.dataset.free > 0){ nw.snap = 'p'; nw.stay = Math.min(nw.stay || 30, +ins.dataset.free); if(snapDef(nw) === 'p') nw.snap = ''; }   // in die freie Zeit: beginnt direkt nach dem Punkt davor
+    if(liveLock()) Object.assign(nw, {added: true, lid: newLid()});
     state.stations.splice(at, 0, nw);
     openIdx = at; renderStations(); update();
     const card = $('stations').querySelector(`.st[data-i="${at}"]`); if(card) card.scrollIntoView({block:'nearest'});
@@ -3116,7 +3160,10 @@ const LIVE_HOST = 'https://ntfy.sh/';
 const liveTopic = id => 'zeitplaner-' + id;
 const liveOwned = () => { try { return JSON.parse(localStorage.getItem('tpLiveOwn') || '[]'); } catch(e){ return []; } };
 const isLiveOwner = () => !!state.liveId && liveOwned().includes(state.liveId);
-const livePayload = () => JSON.stringify({v: 1, n: state.stations.length, l: +state.losLate || 0, d: state.stations.map(s => +s.delay || 0), w: state.stations.map(s => +s.wdelay || 0), rd: state.stations.map(s => +s.rdelay || 0), x: state.stations.map(s => s.cancel ? 1 : 0), r: state.stations.map(s => (rA(s) ? 1 : 0) + (s.knownA ? 2 : 0) + (s.knownL ? 4 : 0) + (rL(s) ? 8 : 0) + (rD(s) ? 16 : 0) + (rR(s) ? 32 : 0) + (s.knownD ? 64 : 0) + (s.knownR ? 128 : 0)), lq: (state.losReq ? 1 : 0) + (state.losKnown ? 2 : 0)});
+const livePayload = () => { const b = liveBaseC(), rnd = x => x === undefined || x === null || !Number.isFinite(x) ? null : Math.round(x * 10) / 10;
+  return JSON.stringify({v: 1, p: encode(), id: state.stations.map(s => s.lid || ''), ad: state.stations.map(s => s.added ? 1 : 0), ic: liveInfoChg() ? 1 : 0,
+    bp: b ? Object.fromEntries(BK.map(k => [k, b[k].map(rnd)])) : null,
+    n: state.stations.length, l: +state.losLate || 0, d: state.stations.map(s => +s.delay || 0), w: state.stations.map(s => +s.wdelay || 0), rd: state.stations.map(s => +s.rdelay || 0), x: state.stations.map(s => s.cancel ? 1 : 0), r: state.stations.map(s => (rA(s) ? 1 : 0) + (s.knownA ? 2 : 0) + (s.knownL ? 4 : 0) + (rL(s) ? 8 : 0) + (rD(s) ? 16 : 0) + (rR(s) ? 32 : 0) + (s.knownD ? 64 : 0) + (s.knownR ? 128 : 0)), lq: (state.losReq ? 1 : 0) + (state.losKnown ? 2 : 0)}); };
 let liveReady = true, liveSent = '', liveTimer = 0, liveES = null, liveAt = 0, liveErr = false, liveApplying = false, liveGot = false;
 function livePublish(force){
   if(!isLiveOwner() || liveApplying || (!liveReady && !force)) return;   // erst senden, wenn der bisherige Stand empfangen ist
@@ -3130,6 +3177,12 @@ function livePublish(force){
 }
 function liveApply(txt){
   let o; try { o = JSON.parse(txt); } catch(e){ return; }
+  if(o && o.v === 1 && typeof o.p === 'string' && o.p !== encode()){   // Plan geändert (neue Stationen, Route, Infos): übernehmen
+    const id = state.liveId, base = state.liveBase;
+    if(decode(o.p)){ normalize(); state.liveId = id; if(base) state.liveBase = base; }
+  }
+  if(o && Array.isArray(o.id)) state.stations.forEach((s, i) => { if(o.id[i]) s.lid = o.id[i]; s.added = !!(o.ad && o.ad[i]); });
+  if(o && o.v === 1) state.liveView = {bp: o.bp || null, ic: +o.ic || 0};
   if(!o || o.v !== 1 || o.n !== state.stations.length || !Array.isArray(o.d) || !Array.isArray(o.w)) return;
   liveApplying = true;
   state.losLate = +o.l || 0;
@@ -3168,20 +3221,43 @@ document.addEventListener('click', e => {
   if(!e.target.closest('#liveStop')) return;
   const own = isLiveOwner();
   if(own){ try { localStorage.setItem('tpLiveOwn', JSON.stringify(liveOwned().filter(x => x !== state.liveId))); } catch(x){} }
-  state.liveId = ''; save(); liveConnect();
+  state.liveId = ''; liveEnd(); save(); liveConnect(); update();
   toast(own ? 'Live teilen beendet – Zuschauer sehen keine neuen Verspätungen mehr.' : 'Du folgst dem Plan nicht mehr live.');
 });
 // Live-Link eines anderen geöffnet (ohne Mitsende-Recht): nur ansehen – Einstellungen gesperrt, keine Verspätungen
 const liveFollower = () => !!state.liveId && !isLiveOwner();
+function liveLock(){ return !!state.liveId && isLiveOwner(); }   // eigene Live-Übertragung läuft: Einstellungen gesperrt (bis auf Hinzufügen, Route, Infos)
+function newLid(){ return Math.random().toString(36).slice(2, 10); }
+// Stand beim Start der Live-Übertragung: geplante Zeiten (ohne Verspätung) je Station und Infos – für „alte Zeit“ und „geändert“
+function liveSnap(){
+  const c = compute(), P = c.plan || c, st = {};
+  state.stations.forEach((x, k) => { if(!x.lid) x.lid = newLid(); delete x.added;
+    st[x.lid] = {arr: P.arr[k], leave: P.leave[k], early: P.early[k], delay: 0, adel: 0, rideT: c.rideT[k] || 0, ld: 0}; });   // geplant, ohne Verspätung
+  state.liveBase = {st, notes: state.notes || '', link: state.link || '', linkName: state.linkName || ''};
+}
+var BK = ['arr', 'leave', 'early', 'delay', 'adel', 'rideT', 'ld'];
+function liveBaseC(){   // Grundlage für die alten Zeiten, Index wie die aktuellen Stationen
+  if(!state.liveId) return null;
+  if(state.liveBase && state.liveBase.st){ const o = {}; BK.forEach(key => { o[key] = state.stations.map(x => { const b = x.lid && state.liveBase.st[x.lid]; return b ? b[key] : undefined; }); }); return o; }
+  const v = state.liveView && state.liveView.bp; if(!v || !Array.isArray(v.arr) || v.arr.length !== state.stations.length) return null;
+  const o = {}; BK.forEach(key => { o[key] = (v[key] || []).map(x => x === null ? undefined : x); }); return o;
+}
+function liveInfoChg(){ return !!state.liveId && (state.liveBase ? (state.notes || '') !== state.liveBase.notes || (state.link || '') !== state.liveBase.link || (state.linkName || '') !== state.liveBase.linkName : !!(state.liveView && state.liveView.ic)); }
+function liveEnd(){ delete state.liveBase; delete state.liveView; state.stations.forEach(x => { delete x.added; delete x.lid; }); }
 function syncRO(){
-  const ro = liveFollower(), body = document.querySelector('#sheet .sheetbody'); if(!body) return;
-  $('roInfo').hidden = !ro;
-  const keep = new Set([$('roInfo'), $('clipBtn'), $('tplDet'), $('openLink') && $('openLink').closest('.sec')]);
-  [...body.children].forEach(el => { const off = ro && !keep.has(el); el.inert = off; el.classList.toggle('ro-off', off); });
+  const ro = liveFollower(), lk = liveLock(), body = document.querySelector('#sheet .sheetbody'); if(!body) return;
+  if(lk && !state.liveBase) liveSnap();
+  $('roInfo').hidden = !ro; $('lockInfo').hidden = !lk;
+  const keep = lk ? new Set([$('lockInfo'), $('route').closest('.sec'), $('stations').closest('.sec')])
+                  : new Set([$('roInfo'), $('clipBtn'), $('tplDet'), $('openLink') && $('openLink').closest('.sec')]);
+  [...body.children].forEach(el => { const off = (ro || lk) && !keep.has(el); el.inert = off; el.classList.toggle('ro-off', off); });
+  // bei laufender Übertragung: vorhandene Stationen gesperrt, neue (nachträglich hinzugefügte) bleiben bearbeitbar
+  $('stations').querySelectorAll('.st').forEach(el => { const x = state.stations[+el.dataset.i], off = lk && !(x && x.added); el.inert = off; el.classList.toggle('ro-off', off); });
   if(ro && typeof binMode !== 'undefined' && binMode){ binMode = false; syncBin(); render(); }
 }
+$('lockStop').addEventListener('click', () => { const b = $('liveStop'); if(b) b.click(); });
 $('roCopy').addEventListener('click', () => {
-  state.liveId = ''; save(); liveConnect();
+  state.liveId = ''; liveEnd(); save(); liveConnect(); update();
   if(location.hash) history.replaceState(null, '', location.pathname + location.search + '#' + encode());
   toast('Plan kopiert – du kannst ihn jetzt frei einstellen. Die Live-Verfolgung ist beendet.');
 });
@@ -3191,7 +3267,7 @@ function liveEnsure(){
     const r = new Uint8Array(12); crypto.getRandomValues(r);
     state.liveId = [...r].map(x => 'abcdefghijkmnpqrstuvwxyz23456789'[x % 32]).join('');
     try { localStorage.setItem('tpLiveOwn', JSON.stringify([...liveOwned(), state.liveId].slice(-20))); } catch(x){}
-    save(); liveConnect(); livePublish(true);
+    liveSnap(); save(); liveConnect(); livePublish(true);
   }
 }
 $('liveBtn').addEventListener('click', async () => {
@@ -3429,6 +3505,40 @@ $('bdPrint').addEventListener('click', () => {
 function syncBdWake(){ const b = $('bdWake'); b.hidden = !('wakeLock' in navigator); b.setAttribute('aria-pressed', !!(keepOn && wake)); b.textContent = keepOn && wake ? 'Display bleibt an' : 'Display anlassen'; }
 $('bdWake').addEventListener('click', async () => { $('startBtn').click(); setTimeout(syncBdWake, 300); });
 
+/* Druck: kompakt nur, wenn normal nicht alles auf eine Seite passt, kompakt aber schon.
+   Gemessen wird in einem unsichtbaren Rahmen mit Seitenbreite (A4 hoch, 14 mm Rand) und den Druckregeln. */
+function printHeights(){
+  const W = 182, rules = [];
+  for(const sh of document.styleSheets){ let rs; try { rs = sh.cssRules; } catch(e){ continue; }
+    for(const r of rs) if(r.media && /\bprint\b/.test(r.media.mediaText)){
+      const mt = r.media.mediaText.replace(/\bprint\b(\s+and\s+)?/, '').trim(), inner = [...r.cssRules].map(x => x.cssText).join('\n');
+      rules.push(mt ? `@media ${mt}{${inner}}` : inner);
+    } }
+  const f = document.createElement('iframe');
+  f.setAttribute('sandbox', 'allow-same-origin'); f.setAttribute('aria-hidden', 'true');
+  f.style.cssText = `position:absolute;left:-10000px;top:0;width:${W}mm;height:50px;border:0;visibility:hidden`;
+  document.body.appendChild(f);
+  try {
+    const d = f.contentDocument, html = document.documentElement.outerHTML.replace(/<script[\s\S]*?<\/script>/gi, '');
+    d.open(); d.write('<!DOCTYPE html>' + html); d.close();
+    d.documentElement.classList.remove('pcompact', 'pboard');
+    d.querySelectorAll('dialog[open]').forEach(x => x.removeAttribute('open'));
+    const st = d.createElement('style'); st.textContent = rules.join('\n'); d.head.appendChild(st);
+    const mm = px => px * 25.4 / 96, h = () => mm(d.documentElement.scrollHeight);
+    const normal = h(); d.documentElement.classList.add('pcompact'); const compact = h();
+    return {normal, compact};
+  } catch(e){ return null; }
+  finally { f.remove(); }
+}
+function printPrep(){
+  const R = document.documentElement; if(R.classList.contains('pboard')) return;
+  R.classList.remove('pcompact');
+  const m = printHeights(), H = 262;   // Seitenhöhe A4 ohne Rand, etwas Reserve (auch für US-Letter)
+  if(m && m.normal > H && m.compact <= H) R.classList.add('pcompact');
+}
+window.addEventListener('beforeprint', printPrep);
+window.addEventListener('afterprint', () => document.documentElement.classList.remove('pcompact'));
+
 /* Kleine Kopfzeile: erscheint, sobald die großen Zeiten oben aus dem Bild gescrollt sind */
 function miniSync(){
   const t = $('titleLine'), ttl = t && !t.classList.contains('hide') ? t.textContent.trim() : '';
@@ -3478,8 +3588,9 @@ $('prepBtn').addEventListener('click', () => {
 });
 
 /* Version und Änderungen – bei jeder neuen Version hier UND in sw.js (CACHE) anpassen */
-const APP_VERSION = '8.22';   // größere Änderung: erste Zahl +1 (z. B. 3.9 → 4.0), kleine Änderung: zweite Zahl +1 (3.9 → 3.10)
+const APP_VERSION = '8.23';   // größere Änderung: erste Zahl +1 (z. B. 3.9 → 4.0), kleine Änderung: zweite Zahl +1 (3.9 → 3.10)
 const CHANGES = [
+  ['8.23', '06.12.2026', ['Druck: automatisch kompakt, wenn es sonst nicht auf eine Seite passt (kompakt aber schon); QR-Codes für Route und Info neben den Informationen', 'Live-Übertragung: Einstellungen gesperrt – erlaubt bleiben Verspätungen, neue Stationen (markiert mit „neu“), Route, Info-Link und Informationen (markiert mit „geändert“)', 'Live: durch neue Stationen verschobene Zeiten zeigen die alte Zeit klein, grau und durchgestrichen; Änderungen werden mit übertragen']],
   ['8.22', '06.12.2026', ['Druckversion: QR-Code „In der App öffnen“ oben rechts in der Kopfzeile', 'Druckversion: Zeiten in der Mitte der Kopfzeile, wenn das Papier breit genug ist (z. B. A4)']],
   ['8.21', '06.12.2026', ['Neues Symbol „Eheringe“ (zwei ineinandergreifende Ringe)']],
   ['8.20', '06.12.2026', ['Neues Feld „Informationen“ (unter „Link für Infos“) mit Formatierung: fett, kursiv, durchgestrichen, Überschrift, Listen, Links – erscheint unter dem Ablauf, im Text zum Kopieren und im geteilten Link', 'Neue Symbole: Sektglas, Kirche, Kuchen, Kleiderbügel, Dusche, Bett, Ringe, Luftballon, Uhr, Kleidung, Baum; neues Auto', 'Gewählte Symbole erscheinen als Emoji im Text zum Kopieren', 'Pause im Ablauf kleiner und grau', 'Link-Felder zeigen „https://...“ als Platzhalter']],
