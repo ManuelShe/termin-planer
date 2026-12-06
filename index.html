@@ -609,7 +609,35 @@ input[type=url].field::placeholder{color:light-dark(#b3b5bb,#6c6f77);opacity:1} 
   .top .times{justify-content:center}
   .hqr.printonly{justify-self:end;align-self:center!important}
 }
-/* Druck kompakt: nur wenn normal nicht alles auf eine Seite passt, kompakt aber schon (Klasse html.pcompact, siehe beforeprint) */
+/* Druck in Stufen: html.pc1 (leicht) · html.pc2 (mittel) · html.pcompact (stark) – gewählt wird die schwächste Stufe mit den wenigsten Seiten (siehe beforeprint) */
+@media print{
+ html.pc1 body{font-size:11pt}
+ html.pc1 .band{padding:0 0 4mm}html.pc1 .top{margin-bottom:4mm}
+ html.pc1 .dep b{font-size:28pt!important}html.pc1 .dep.ready b{font-size:20pt!important}
+ html.pc1 .card{padding:0}html.pc1 .summary{margin:0 0 3mm}
+ html.pc1 .plan li{padding:4px 0}
+ html.pc1 .plan time{font-size:24px}html.pc1 .plan li.ready time,html.pc1 .plan li.pse time{font-size:18px}
+ html.pc1 .plan .k{font-size:14px}html.pc1 .plan .d{font-size:12px}
+ html.pc1 .plan li{--tc:18px}html.pc1 .plan li.ready,html.pc1 .plan li.pse{--tc:15px}
+ html.pc1 .split{margin-top:4mm;padding-top:3mm}html.pc1 .sleg{margin-top:5px;font-size:12px}
+ html.pc1 .notesbox{font-size:10.5pt;padding:3mm}html.pc1 .qrs svg{width:24mm;height:24mm}
+}
+@media print{
+ html.pc2 .plan li{padding:2px 0;row-gap:1px}
+ html.pc2 .plan time{font-size:20px}html.pc2 .plan li.ready time,html.pc2 .plan li.pse time{font-size:15px}
+ html.pc2 .plan .t2{font-size:10px;line-height:1.15}
+ html.pc2 .plan .k{font-size:13px;line-height:1.3;display:inline}html.pc2 .plan .d{font-size:11px;line-height:1.3;display:inline;margin-left:6px}   /* Name und Beschreibung in einer Zeile */
+ html.pc2 .plan li{--tc:15px}html.pc2 .plan li.ready,html.pc2 .plan li.pse{--tc:12px}
+ html.pc2 .dep b{font-size:26pt!important}html.pc2 h1{font-size:22pt}
+ html.pc2 .notesbox{font-size:10pt;line-height:1.35}html.pc2 .qrs svg{width:22mm;height:22mm}
+}
+@media print{   /* Stufe 2b: wie mittel, „bis …“ neben der Uhrzeit */
+ html.pc2b .plan .tc{flex-direction:row;align-items:baseline;justify-content:flex-end;gap:8px}html.pc2b .plan .tv,html.pc2b .plan li.fixed time .tv{margin-right:0}
+ html.pc2b .plan .t2{white-space:nowrap}html.pc2b .plan li.fixed time{margin:1px 0}
+ html.pc2b .plan time{position:static}html.pc2b .plan li{position:relative}   /* Symbole am Balken bleiben an ihrer Stelle */
+ html.pc2b .pdot{width:12px;height:12px;border-width:2px;left:-29px}html.pc2b .pdot.ico{width:20px;height:20px;left:-33px}
+}
+/* Stufe 3 (stark) */
 @media print{
  html.pcompact body{font-size:10pt}
  html.pcompact .band{padding:0 0 3mm}html.pcompact .top{margin-bottom:3mm}
@@ -622,7 +650,7 @@ input[type=url].field::placeholder{color:light-dark(#b3b5bb,#6c6f77);opacity:1} 
  html.pcompact .plan{column-gap:10px}
  html.pcompact .plan li{padding:2px 0;row-gap:0}
  html.pcompact .plan time{font-size:15pt}html.pcompact .plan li.ready time,html.pcompact .plan li.pse time{font-size:12pt}
- html.pcompact .plan .tc{flex-direction:row;align-items:baseline;justify-content:flex-end;gap:4px}   /* „bis …“ neben der Uhrzeit statt darunter */
+ html.pcompact .plan .tc{flex-direction:row;align-items:baseline;justify-content:flex-end;gap:8px}html.pcompact .plan .tv,html.pcompact .plan li.fixed time .tv{margin-right:0}html.pcompact .plan{column-gap:14px}   /* „bis …“ neben der Uhrzeit statt darunter */
  html.pcompact .plan .t2{font-size:8pt;line-height:1.1;white-space:nowrap}
  html.pcompact .plan .k{font-size:10pt;line-height:1.25;display:inline}html.pcompact .plan .d{font-size:8pt;line-height:1.25;display:inline;margin-left:5px}   /* Name und Beschreibung in einer Zeile */
  html.pcompact .plan time{position:static}html.pcompact .plan li{position:relative}   /* Symbole am Balken bleiben an ihrer Stelle */
@@ -3521,23 +3549,27 @@ function printHeights(){
   try {
     const d = f.contentDocument, html = document.documentElement.outerHTML.replace(/<script[\s\S]*?<\/script>/gi, '');
     d.open(); d.write('<!DOCTYPE html>' + html); d.close();
-    d.documentElement.classList.remove('pcompact', 'pboard');
+    d.documentElement.classList.remove('pcompact', 'pc1', 'pc2', 'pc2b', 'pboard');
     d.querySelectorAll('dialog[open]').forEach(x => x.removeAttribute('open'));
     const st = d.createElement('style'); st.textContent = rules.join('\n'); d.head.appendChild(st);
-    const mm = px => px * 25.4 / 96, h = () => mm(d.documentElement.scrollHeight);
-    const normal = h(); d.documentElement.classList.add('pcompact'); const compact = h();
-    return {normal, compact};
+    const mm = px => px * 25.4 / 96, h = () => mm(d.documentElement.scrollHeight), out = [h()];
+    for(const cl of PRINT_LEVELS){ d.documentElement.classList.add(cl); out.push(h()); }
+    return out;   // Höhe je Stufe: 0 normal, 1 leicht, 2 mittel, 3 mittel mit „bis“ daneben, 4 stark
   } catch(e){ return null; }
   finally { f.remove(); }
 }
+var PRINT_LEVELS = ['pc1', 'pc2', 'pc2b', 'pcompact'];
 function printPrep(){
   const R = document.documentElement; if(R.classList.contains('pboard')) return;
-  R.classList.remove('pcompact');
-  const m = printHeights(), H = 262;   // Seitenhöhe A4 ohne Rand, etwas Reserve (auch für US-Letter)
-  if(m && m.normal > H && m.compact <= H) R.classList.add('pcompact');
+  PRINT_LEVELS.forEach(cl => R.classList.remove(cl));
+  const m = printHeights(), H = 262; if(!m) return;   // Seitenhöhe A4 ohne Rand, etwas Reserve (auch für US-Letter)
+  // möglichst wenige Seiten – und dafür so wenig wie nötig verkleinern
+  const pages = m.map(h => Math.max(1, Math.ceil((h - 2) / H))), best = Math.min(...pages), lv = pages.indexOf(best);
+  PRINT_LEVELS.slice(0, lv).forEach(cl => R.classList.add(cl));
+  return {heights: m, level: lv};
 }
 window.addEventListener('beforeprint', printPrep);
-window.addEventListener('afterprint', () => document.documentElement.classList.remove('pcompact'));
+window.addEventListener('afterprint', () => PRINT_LEVELS.forEach(cl => document.documentElement.classList.remove(cl)));
 
 /* Kleine Kopfzeile: erscheint, sobald die großen Zeiten oben aus dem Bild gescrollt sind */
 function miniSync(){
@@ -3588,8 +3620,9 @@ $('prepBtn').addEventListener('click', () => {
 });
 
 /* Version und Änderungen – bei jeder neuen Version hier UND in sw.js (CACHE) anpassen */
-const APP_VERSION = '8.23';   // größere Änderung: erste Zahl +1 (z. B. 3.9 → 4.0), kleine Änderung: zweite Zahl +1 (3.9 → 3.10)
+const APP_VERSION = '8.24';   // größere Änderung: erste Zahl +1 (z. B. 3.9 → 4.0), kleine Änderung: zweite Zahl +1 (3.9 → 3.10)
 const CHANGES = [
+  ['8.24', '06.12.2026', ['Druck: Verkleinerung in vier Stufen – die schwächste Stufe mit den wenigsten Seiten wird gewählt', 'Druck: keine Überschneidung mehr zwischen Uhrzeit und „bis …“']],
   ['8.23', '06.12.2026', ['Druck: automatisch kompakt, wenn es sonst nicht auf eine Seite passt (kompakt aber schon); QR-Codes für Route und Info neben den Informationen', 'Live-Übertragung: Einstellungen gesperrt – erlaubt bleiben Verspätungen, neue Stationen (markiert mit „neu“), Route, Info-Link und Informationen (markiert mit „geändert“)', 'Live: durch neue Stationen verschobene Zeiten zeigen die alte Zeit klein, grau und durchgestrichen; Änderungen werden mit übertragen']],
   ['8.22', '06.12.2026', ['Druckversion: QR-Code „In der App öffnen“ oben rechts in der Kopfzeile', 'Druckversion: Zeiten in der Mitte der Kopfzeile, wenn das Papier breit genug ist (z. B. A4)']],
   ['8.21', '06.12.2026', ['Neues Symbol „Eheringe“ (zwei ineinandergreifende Ringe)']],
