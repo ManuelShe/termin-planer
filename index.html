@@ -121,6 +121,10 @@ h2{font:600 22px/1.2 "Red Hat Display",sans-serif;margin:0}
 .notesbox>:first-child{margin-top:0}.notesbox>:last-child{margin-bottom:0}
 .notesbox p{margin:0 0 .5em}.notesbox ul,.notesbox ol{margin:0 0 .5em;padding-left:1.3em}.notesbox h4{margin:.2em 0 .35em;font-size:16px}
 .notesbox a{color:inherit;text-decoration:underline}
+.ldtext{white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.4 inherit;background:light-dark(#f4f1ea,#26272b);border-radius:12px;padding:10px 12px;margin:8px 0;max-height:30vh;overflow:auto}
+.notesbox.imp{margin:4px 0 14px;background:light-dark(#fff3cd,#3a3214);border:2px solid light-dark(#e0b100,#c99a00)}
+.notesbox .imptag{display:block;font-size:12px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:light-dark(#8a5a00,#ffd23f);margin-bottom:4px}
+.st.lkfix .drag{visibility:hidden;pointer-events:none}   /* live: nur feste Uhrzeit änderbar – nicht verschieben */
 .newtag{display:inline-block;margin-left:6px;padding:0 6px;border-radius:8px;font-size:11px;font-weight:800;line-height:1.5;vertical-align:2px;background:light-dark(#dbe9ff,#20365a);color:light-dark(#1d4fa8,#a9c8ff)}   /* nachträglich hinzugekommen (Live) */
 .plan s.bw{display:block;font-size:12px;font-weight:600;color:light-dark(#9a9ca3,#7d8089);text-align:right;line-height:1.2}   /* alte Zeit vor dem Hinzufügen von Stationen */
 .plan .t2 s.bw{display:inline;font-size:inherit;margin-right:3px}
@@ -175,7 +179,7 @@ dialog.board::backdrop{background:var(--bg)}
 .bdbox b{display:block;margin-top:4px;font:800 clamp(28px,5vw,58px)/1.08 "Red Hat Display",sans-serif}
 .bdbox span{display:block;margin-top:6px;font-weight:700;font-size:clamp(17px,2.4vw,26px)}
 .bdlist{list-style:none;margin:0;padding:0;display:grid;gap:4px}
-.bdlist li{display:grid;grid-template-columns:clamp(84px,15vw,190px) 1fr;gap:6px clamp(14px,3vw,34px);align-items:baseline;padding:clamp(10px,1.6vh,16px) 0;border-bottom:1px solid var(--line)}
+.bdlist li{display:grid;grid-template-columns:clamp(104px,20vw,250px) 1fr;gap:6px clamp(14px,3vw,34px);align-items:baseline;padding:clamp(10px,1.6vh,16px) 0;border-bottom:1px solid var(--line)}
 .bdlist .bt{font:800 clamp(24px,4vw,46px)/1 "Red Hat Display",sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap}
 .bdlist .bt{justify-self:start}
 .bdlist .bca{font-size:.5em;margin-right:4px;vertical-align:.35em}
@@ -184,6 +188,8 @@ dialog.board::backdrop{background:var(--bg)}
 .bdlist .bwas.bold{font:700 clamp(15px,2vw,22px)/1 "Red Hat Display",sans-serif;font-variant-numeric:tabular-nums}
 .bdbox.now .bwas{color:inherit;opacity:.55}
 .bdlist .bt.fx{background:var(--fixBg);color:var(--fix);border-radius:12px;padding:2px 10px}
+.bdlist .bt.mv{color:var(--red)}.bdlist .bt.mv.early{color:var(--green)}.bdlist .bt.fx.mv{color:#b0241a}.bdlist .bt.fx.mv.early{color:#11622f}   /* verschoben: rot/grün wie im Ablauf */
+.bdlist .bt.fx.fxca{background:light-dark(#fff6d1,#3a3214);color:light-dark(#1d1f26,#ffe27a);border:2px dashed light-dark(#d9a800,#ffd23f);padding:0 8px}   /* feste Uhrzeit mit „ca.“: wie im Ablauf, auch im Dunkelmodus lesbar */   /* feste Uhrzeit mit „ca.“: wie im Ablauf */
 .bdlist .bn{font-weight:800;font-size:clamp(22px,3.4vw,40px);line-height:1.15}
 .bdlist .bd{display:block;color:var(--muted);font-weight:600;font-size:clamp(15px,2vw,22px);margin-top:3px}
 .bdlist li.past{opacity:.38}
@@ -194,9 +200,10 @@ dialog.board::backdrop{background:var(--bg)}
   html.pboard #boardPrint{display:block;color:#000}
   html.pboard #boardPrint h2{font:800 34pt/1.1 "Red Hat Display",sans-serif;margin:0 0 4pt}
   html.pboard #boardPrint .bddate{color:#444;font-size:15pt;margin:0 0 16pt}
-  html.pboard #boardPrint .bdlist li{grid-template-columns:30mm 1fr;break-inside:avoid;border-bottom:1px solid #bbb;opacity:1}
+  html.pboard #boardPrint .bdlist li{grid-template-columns:38mm 1fr;break-inside:avoid;border-bottom:1px solid #bbb;opacity:1}
   html.pboard #boardPrint .bt{font-size:24pt}
   html.pboard #boardPrint .bt.fx{background:#ffd23f;color:#000;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  html.pboard #boardPrint .bt.fx.fxca{background:#fff6d1;color:#000;border:2px dashed #d9a800}
   html.pboard #boardPrint .bn{font-size:22pt;color:#000}
   html.pboard #boardPrint .bd{color:#444;font-size:13pt}
   html.pboard #boardPrint .bwas{color:#777}
@@ -266,7 +273,7 @@ body.binon .nowdot.dragging{cursor:grabbing;box-shadow:0 0 0 2px var(--red),0 0 
 .exp b{display:block;font:800 17px/1.1 "Red Hat Display",sans-serif;font-variant-numeric:tabular-nums}
 .plan .al{display:block;overflow-wrap:break-word;margin:2px 0;color:var(--red);font-size:14px;font-weight:700}
 .rv{display:block;text-align:right;font:700 12px/1.2 "Red Hat Text",sans-serif;color:var(--muted);margin-top:2px}
-.plan li.notime .tc{position:absolute;left:0;top:14px;width:0}
+.plan li.notime .tc{position:absolute;left:0;top:14px;width:0}.plan li.notime .tc .t2{display:none}   /* Ziel ohne Uhrzeit: kein „bis …“ über dem Text */
 .plan li.notime time{height:24px}
 .plan li.notime > div{grid-column:1/3}
 .was{display:block;font:700 14px/1.1 "Red Hat Display",sans-serif;color:var(--muted);text-align:right;text-decoration-thickness:2px}
@@ -701,6 +708,7 @@ input[type=url].field::placeholder{color:light-dark(#b3b5bb,#6c6f77);opacity:1} 
    <a class="routebtn hide" id="routeLink" href="#" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="19" r="2.5"/><circle cx="18" cy="5" r="2.5"/><path d="M8.5 19H16a3.5 3.5 0 0 0 0-7H8a3.5 3.5 0 0 1 0-7h7.5"/></svg>Route öffnen</a>
    <a class="routebtn hide" id="infoLink" href="#" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.5h.01"/></svg><span id="infoLinkTxt">Infos</span></a>
    <p class="warn hide" id="warn"></p>
+   <div class="notesbox imp hide" id="notesTop" role="note"></div>   <!-- wichtige Informationen: oben -->
    <div class="flow" id="flow">
     <div class="track" id="track"></div>
     <div class="fill" id="fill"></div>
@@ -769,6 +777,15 @@ input[type=url].field::placeholder{color:light-dark(#b3b5bb,#6c6f77);opacity:1} 
 </dialog>
 <div id="boardPrint" aria-hidden="true"></div>
 
+<dialog class="popup" id="liveDemo" aria-labelledby="h-livedemo">
+ <h2 id="h-livedemo">Live teilen – Vorschau</h2>
+ <p>Hier in der Vorschau wird nichts wirklich übertragen. So sähe es aus: Diese Nachricht würde geteilt, und die Startseite zeigt oben „Live geteilt“.</p>
+ <pre class="ldtext" id="ldText"></pre>
+ <div class="qrbig" id="ldQr"></div>
+ <div class="qrmode" role="group" aria-label="Ansicht"><button type="button" data-ldv="s" aria-pressed="true">Als Sender</button><button type="button" data-ldv="f" aria-pressed="false">Als Zuschauer</button></div>
+ <p class="hint" id="ldHint">Als Sender: Einstellungen sind gesperrt (bis auf neue Punkte, Route, Infos), Verspätungen trägst du wie gewohnt ein.</p>
+ <div class="copy"><button type="button" class="btn ghost" id="ldClose">Zur Ansicht</button></div>
+</dialog>
 <dialog class="popup" id="qrDlg" aria-labelledby="h-qr">
  <h2 id="h-qr">QR-Code zum Zeitplan</h2>
  <div class="qrmode" role="group" aria-label="Art des QR-Codes"><button type="button" data-qr="n" aria-pressed="true">Zeitplan</button><button type="button" data-qr="l" aria-pressed="false">Live</button></div>
@@ -796,7 +813,7 @@ input[type=url].field::placeholder{color:light-dark(#b3b5bb,#6c6f77);opacity:1} 
    <button type="button" class="btn dark" id="roCopy">Plan kopieren</button>
   </div>
   <div class="roinfo" id="lockInfo" hidden>
-   <p><b>Live-Übertragung läuft – Einstellungen gesperrt.</b> Erlaubt sind nur: Stationen hinzufügen (sie werden als „neu“ markiert), Route, Info-Link und Informationen. Verspätungen trägst du wie gewohnt auf der Startseite ein.</p>
+   <p><b>Live-Übertragung läuft – Einstellungen gesperrt.</b> Erlaubt sind nur: Stationen hinzufügen (sie werden als „neu“ markiert), Route, Info-Link und Informationen – und, wenn der Plan ohne feste Uhrzeit gestartet ist, „Fest um“ mit Uhrzeit, solange es noch keine feste Uhrzeit gibt. Verspätungen trägst du wie gewohnt auf der Startseite ein.</p>
    <p>Für andere Änderungen zuerst die Live-Übertragung beenden.</p>
    <button type="button" class="btn dark" id="lockStop">Live-Übertragung beenden</button>
   </div>
@@ -880,6 +897,7 @@ input[type=url].field::placeholder{color:light-dark(#b3b5bb,#6c6f77);opacity:1} 
     <button type="button" data-fmt="b" title="Fett (**Text**)"><b>F</b></button><button type="button" data-fmt="i" title="Kursiv (*Text*)"><i>K</i></button><button type="button" data-fmt="s" title="Durchgestrichen (~~Text~~)"><s>D</s></button><button type="button" data-fmt="h" title="Überschrift (# Text)">Ü</button><button type="button" data-fmt="ul" title="Aufzählung (- Text)">•</button><button type="button" data-fmt="ol" title="Nummerierte Liste (1. Text)">1.</button>
    </div>
    <textarea class="field notesin" id="notes" rows="3" maxlength="1000" placeholder="z. B. Treffpunkt, Mitbringen, Ansprechpartner …"></textarea>
+   <label class="exact"><input type="checkbox" id="notesImp"><span><b>Wichtig</b> – oben über dem Ablauf anzeigen</span></label>
    <p class="hint">Erscheint unter dem Ablauf und im Text zum Kopieren. Formatierung: **fett**, *kursiv*, ~~durchgestrichen~~, # Überschrift, - Aufzählung, 1. Liste; Links werden erkannt.</p>
   </div>
 
@@ -1128,7 +1146,7 @@ const PREP_IDEAS = ['Aufstehen','Fertig machen','Anziehen','Duschen','Frühstüc
 const ideaList = s => (s.desc || '').split(',').map(x => x.trim()).filter(Boolean);
 const nextHour = () => { const d = new Date(); return pad((d.getHours() + 2) % 24) + ':00'; };
 const vMin = num => num > 0 && num <= 240 ? num : num > 1000 && num <= 1240 ? 1000 - num : 0;   // Link-Wert → Minuten (negativ = früher)
-const freshPlan = (mode = '') => mode === 'a' ? exPlan('leer') : ({date:'', title:'', notes:'', route:'', link:'', linkName:'', rep:'', repDays:0, showPrep:true, losLate:0, mode:'',
+const freshPlan = (mode = '') => mode === 'a' ? exPlan('leer') : ({date:'', title:'', notes:'', notesImp:false, route:'', link:'', linkName:'', rep:'', repDays:0, showPrep:true, losLate:0, mode:'',
   stations:[station({type:'prep', stay:15}), station({type:'termin', fixed:true, time:nextHour(), after:30})]});
 /* Beispiele für den Ablauf – bewusst allgemein gehalten */
 const EXAMPLES = {
@@ -1146,7 +1164,7 @@ const EXAMPLES = {
     {type:'pause', desc:'', stay:15}, {type:'task', desc:'Programmteil 2', stay:45, stayCa:true, icon:'star'},
     {type:'task', desc:'Abschluss', stay:10, icon:'mic'}, {type:'aprep', desc:'Abbau', stay:45, icon:'tools'}, {type:'end', desc:'Ende'}]]
 };
-const exPlan = key => ({date:'', title: EXAMPLES[key][1], notes:'', route:'', link:'', linkName:'', rep:'', repDays:0, showPrep:true, losLate:0, mode:'a', stations: EXAMPLES[key][2]().map(o => station(o))});
+const exPlan = key => ({date:'', title: EXAMPLES[key][1], notes:'', notesImp:false, route:'', link:'', linkName:'', rep:'', repDays:0, showPrep:true, losLate:0, mode:'a', stations: EXAMPLES[key][2]().map(o => station(o))});
 
 /* Alte Einstellungen (vor den Stationen) umwandeln */
 function migrate(L){
@@ -1225,6 +1243,7 @@ function encode(){
   if(state.losLate) t.push('v' + (state.losLate > 0 ? state.losLate : 1000 - state.losLate));   // vor der ersten Station: später (bzw. ab 1000: früher) losgekommen
   for(const s of state.stations){
     t.push('b' + TYPES.indexOf(s.type));
+    if(s.fixed && toMin(s.time) === null && !['mark','pickup','meet','arrival','flight','transit','depart'].includes(s.type)) t.push('u0');   // „Fest um“ ohne Uhrzeit
     if(s.fixed && toMin(s.time) !== null) t.push('u' + (!s.day ? '' : s.day >= 1 && s.day <= 6 ? String(s.day) : s.day === -1 ? '9' : String(50 + s.day)) + hm(s.time));   // vorne optional der Tag: 1–6 später, 9 = Vortag, sonst 50 + Tag (z. B. 47 = 3 Tage vorher)
     if(s.after) t.push('n' + s.after);
     if(s.before) t.push('q' + s.before);
@@ -1250,7 +1269,7 @@ function encode(){
   if(RC[state.rep]){ t.push('w' + RC[state.rep]); if(state.rep === 'w' && state.repDays) t.push('k' + state.repDays); }
   if(state.icons) t.push('i1');
   if(state.route || state.link) t.push('r' + ((state.route ? 1 : 0) | (state.link ? 2 : 0)));   // 1 Route, 2 Info-Link
-  { const tw = (state.stations.some(s => s.early && s.whyx && s.whyx.trim()) ? 1 : 0) + ((state.notes || '').trim() ? 2 : 0); if(tw) t.push('t' + tw); }   // 1 eigene Gründe, 2 Informationen
+  { const tw = (state.stations.some(s => s.early && s.whyx && s.whyx.trim()) ? 1 : 0) + ((state.notes || '').trim() ? 2 : 0) + ((state.notes || '').trim() && state.notesImp ? 4 : 0); if(tw) t.push('t' + tw); }   // 1 eigene Gründe, 2 Informationen, 4 wichtig
   if(state.stations.some(s => s.info && s.info.trim())) t.push('l1');
   const code = t.join('');
   const enc = x => encodeURIComponent(String(x).trim()).replace(/[.!'()*~_-]/g, c => '%' + c.charCodeAt(0).toString(16).toUpperCase());
@@ -1267,7 +1286,7 @@ function decode(text){
   const m = text.match(/(?<![a-z])zt((?:-?[a-z]\d+)+)/i);
   if(!m) return false;
   const toks = [...m[1].toLowerCase().replace(/-/g,'').matchAll(/([a-z])(\d+)/g)].map(x => [x[1], x[2], parseInt(x[2], 10)]);
-  const n = {date:'', title:'', notes:'', route:'', link:'', linkName:'', icons:false, buffer:'', rep:'', repDays:0, losLate:0, mode:''};
+  const n = {date:'', title:'', notes:'', notesImp:false, route:'', link:'', linkName:'', icons:false, buffer:'', rep:'', repDays:0, losLate:0, mode:''};
   let hasRoute = false, hasLink = false, hasOwnWhy = false, hasInfo = false, hasNotes = false, S = [];
   const common = (k, v, num) => {
     if(k === 'p' && num >= 0 && num <= 600) n.prep = v;   // ältere Links: Vorbereitungszeit
@@ -1278,7 +1297,7 @@ function decode(text){
     else if(k === 'd' && /^20\d\d(0[1-9]|1[0-2])(0[1-9]|[12]\d|3[01])$/.test(v)) n.date = `${v.slice(0,4)}-${v.slice(4,6)}-${v.slice(6)}`;
     else if(k === 'i') n.icons = v === '1';
     else if(k === 'r' && num >= 1 && num <= 3){ hasRoute = !!(num & 1); hasLink = !!(num & 2); }
-    else if(k === 't' && num >= 1 && num <= 3){ hasOwnWhy = !!(num & 1); hasNotes = !!(num & 2); }
+    else if(k === 't' && num >= 1 && num <= 7){ hasOwnWhy = !!(num & 1); hasNotes = !!(num & 2); n.notesImp = !!(num & 4); }
     else if(k === 'l') hasInfo = v === '1';
     else if(k === 'g' && num > 0 && num <= 120) n.buffer = 'm' + num;
     else if(k === 'h' && num > 0 && num <= 200) n.buffer = 'p' + num;
@@ -1291,6 +1310,7 @@ function decode(text){
       const last = S[S.length-1];
       if(k === 'b' && S.length < 20) S.push(station({type: TYPES[num] || 'stop'}));
       else if(!last){ if(k === 'v') n.losLate = vMin(num); continue; }
+      else if(k === 'u' && v === '0'){ last.fixed = true; last.time = ''; }
       else if(k === 'u' && HHMM.test(v)){ last.fixed = true; last.time = unhm(v); }
       else if(k === 'u' && /^[1-69]\d{4}$/.test(v) && HHMM.test(v.slice(1))){ last.fixed = true; last.time = unhm(v.slice(1)); last.day = v[0] === '9' ? -1 : +v[0]; }
       else if(k === 'u' && /^\d{6}$/.test(v) && HHMM.test(v.slice(2)) && Math.abs(+v.slice(0, 2) - 50) <= 7){ last.fixed = true; last.time = unhm(v.slice(2)); last.day = +v.slice(0, 2) - 50; }
@@ -1404,8 +1424,10 @@ function compute(){
   relMode = false;
   if(!n) return {err: 'Bitte eine Station hinzufügen.', prep: 0};
   // keine feste Uhrzeit: von der letzten Station aus rückwärts rechnen – die Übersicht zeigt dann „so viel vorher“
+  // „Fest um“ ohne Uhrzeit: dieser Punkt ist der Bezugspunkt – davor „… vorher“, danach „… danach“
   const rel = L < 0;
-  if(rel){ L = n - 1; fixed[L] = REL_ANCHOR; }
+  if(rel){ const A0 = S.findIndex(s => s.fixed && toMin(s.time) === null && s.type !== 'prep'); L = A0 >= 0 ? A0 : n - 1; fixed[L] = REL_ANCHOR; }
+  const relL = L;
   relMode = rel;
   // arr = Uhrzeit der Station, early = so viele Minuten vorher dort ankommen
   const early = S.map(s => s.early || 0);
@@ -1552,7 +1574,7 @@ function compute(){
   if(late0) lateAt[0] = late0;
   slack.forEach((sl, k) => { if(sl !== null && sl < 0){ let j = k + 1; while(j < n && fixed[j] === null) j++; if(j < n) lateAt[j] = Math.max(lateAt[j], -sl); } });
   const relLate = rel ? arr[n-1] - plan.arr[n-1] : 0;   // ohne feste Uhrzeit: so viel später an der letzten Station
-  return {S, autoLos: AUTO && AUTO.kind === 'los' ? AUTO.min : 0, allCancel, cancel: state.stations.map(s => allCancel || !!s.cancel), kL, kA, heldTo, held, gapE, rel, relLate, lateAt, prep, lead, gap, buf, ride, rideT, goneOn, delay, adel, gd, ld, losLate, exact, late0, plan, arr, leave, slack, early, depart, ready: lead ? plan.arr[0] : depart, readyA: lead ? arrA[0] : departA, arrA, leaveA, slackA, departA};
+  return {S, relL: rel ? relL : -1, autoLos: AUTO && AUTO.kind === 'los' ? AUTO.min : 0, allCancel, cancel: state.stations.map(s => allCancel || !!s.cancel), kL, kA, heldTo, held, gapE, rel, relLate, lateAt, prep, lead, gap, buf, ride, rideT, goneOn, delay, adel, gd, ld, losLate, exact, late0, plan, arr, leave, slack, early, depart, ready: lead ? plan.arr[0] : depart, readyA: lead ? arrA[0] : departA, arrA, leaveA, slackA, departA};
 }
 
 /* Tag, auf den sich der Plan bezieht */
@@ -1639,7 +1661,7 @@ function renderStations(){
     <span class="drag" title="Ziehen zum Verschieben" aria-hidden="true"><svg viewBox="0 0 14 20"><circle cx="4" cy="4" r="1.8"/><circle cx="10" cy="4" r="1.8"/><circle cx="4" cy="10" r="1.8"/><circle cx="10" cy="10" r="1.8"/><circle cx="4" cy="16" r="1.8"/><circle cx="10" cy="16" r="1.8"/></svg></span>
     <button type="button" class="stsum" data-act="toggle" aria-expanded="${i === openIdx}">
      <span class="sttime" title="Voraussichtliche Uhrzeit">--:--</span>
-     <span class="stmain"><b class="stname"></b><span class="stsub"></span></span>
+     <span class="stmain"><b class="stname">${esc(label(s))}</b><span class="stsub"></span></span>
      <span class="chev" aria-hidden="true">›</span>
     </button>
     <div class="stbody"${i === openIdx ? '' : ' hidden'}>
@@ -1904,15 +1926,16 @@ function updatePreview(c){
   const ln = c.arr.length - 1;
   $('preview').innerHTML = `${c.prep ? `<span>Vorbereiten <b>${ca(c.readyA, fmt(c.ready))}</b></span>` : ''}<span>${am() ? 'Start' : 'Los'} <b>${ca(c.departA, fmt(c.depart))}</b></span><span${state.stations[ln].fixed ? ' class="fx"' : ''}>${esc(label(state.stations[ln]))} <b>${ca(c.arrA[ln], fmt(c.arr[ln]))}</b></span>`;
   const mainOf = i => { while(i > 0 && state.stations[i].par) i--; return i; };   // gleichzeitig: beginnt mit dem Punkt davor
-  cards.forEach((el, i) => {
-    const iq = state.stations[i].par ? mainOf(i) : i, sdv = sideOf(state.stations);
+  const sdv = sideOf(state.stations);
+  cards.forEach(el => { const i = +el.dataset.i; if(!state.stations[i]) return; try {   // Index aus der Karte – ein Fehler bei einer Karte lässt die anderen nicht leer
+    const iq = state.stations[i].par ? mainOf(i) : i;
     el.querySelector('.sttime').textContent = sdv[i] >= 0 ? (c.arrA[sdv[i]] ? '≈' : '') + fmtD(sideStart(c, state.stations, sdv, i)) : relMode && c.arr[iq] === REL_ANCHOR ? 'Ziel' : (c.arrA[iq] ? '≈' : '') + fmtD(c.arr[iq]);
-    el.querySelector('.sttime').title = relMode && c.arr[i] < REL_ANCHOR ? `${fmtD(c.arr[i])} vor ${label(state.stations[state.stations.length-1])}` : '';
+    { const ai = c.arr.indexOf(REL_ANCHOR), an = label(state.stations[ai >= 0 ? ai : state.stations.length - 1]); el.querySelector('.sttime').title = relMode && c.arr[i] !== REL_ANCHOR ? `${fmtD(c.arr[i])} ${c.arr[i] < REL_ANCHOR ? 'vor' : 'nach'} ${an}` : ''; }
     el.querySelector('.stname').textContent = label(state.stations[i]);
     el.querySelector('.stsub').textContent = stSub(state.stations[i], i);
     const ti = el.querySelector('[data-tinfo]'); if(ti) ti.innerHTML = transitInfo(c, i);
     el.classList.toggle('fixed', !!state.stations[i].fixed);
-  });
+  } catch(e){ console.error(e); el.querySelector('.stname').textContent = label(state.stations[i]); } });
   const g0 = $('gap0') && $('gap0').querySelector('.gtxt'); if(g0) g0.textContent = am() && !c.lead && !c.gap[0] ? `Start ${ca(c.departA, fmt(c.depart + c.losLate))}` : c.lead ? `Start ${ca(c.readyA, fmt(c.ready))} mit der Vorbereitung` : `Los ${ca(c.departA, fmt(c.depart + c.losLate))} · ${c.gap[0] ? ca(state.stations[0].afterCa, dur(c.gap[0])) + ' Weg' + (c.buf[0] ? ` (inkl. ${dur(c.buf[0])} Puffer)` : '') : 'kein Abstand'}`;
   document.querySelectorAll('#stations .gap[data-g]').forEach(g => {
     const k = +g.dataset.g; if(k >= state.stations.length) return;
@@ -1982,6 +2005,7 @@ function syncUI(){
   if(typeof renderTpls === 'function') renderTpls();
   $('title').value = state.title;
   $('notes').value = state.notes || '';
+  $('notesImp').checked = !!state.notesImp;
   $('route').value = state.route;
   $('link').value = state.link || ''; $('linkName').value = state.linkName || '';
   $('icons').checked = state.icons;
@@ -2039,11 +2063,18 @@ const DOT_ICONS = {
   shirt: '<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.3 1.5 1.3 3.1l1 2.4 1.2-.5v5.8h5V5l1.2.5 1-2.4-3-1.6a1.7 1.7 0 0 1-3.4 0z"/></svg>',
   tree: '<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 1.1 2.8 5.6h1.5L2.4 8.7h7.2L7.7 5.6h1.5z"/><path d="M6 8.7v2.3"/></svg>',
 };
+// Fehler sichtbar machen (statt still leerer Ansicht) – höchstens einmal pro Minute
+let errShown = 0;
+window.addEventListener('error', e => { if(Date.now() - errShown < 60000) return; errShown = Date.now(); try { toast('Fehler in der App: ' + String(e.message || e.error || '').slice(0, 120) + ' – bitte melden'); } catch(x){} });
 function render(){
   if(typeof syncPrepBtn === 'function') syncPrepBtn();
-  { const nt = (state.notes || '').trim(), nb = $('notesBox'); nb.classList.toggle('hide', !nt); const ch = liveInfoChg(), key = nt + (ch ? '\u0001' : ''); if(nb.dataset.src !== key){ nb.innerHTML = nt ? (ch ? '<span class="chgtag">geändert</span>' : '') + mdLite(nt) : ''; nb.dataset.src = key; } }   // Informationen unter dem Ablauf
+  { const nt = (state.notes || '').trim(), imp = !!state.notesImp, ch = liveInfoChg(), key = nt + (ch ? '\u0001' : '') + (imp ? '\u0002' : '');   // wichtig: oben über dem Ablauf, sonst unten
+    const html = nt ? (ch ? '<span class="chgtag">geändert</span>' : '') + (imp ? '<span class="imptag">⚠️ Wichtig</span>' : '') + mdLite(nt) : '';
+    [['notesBox', !imp], ['notesTop', imp]].forEach(([id, on]) => { const nb = $(id); nb.classList.toggle('hide', !nt || !on); const k2 = on ? key : ''; if(nb.dataset.src !== k2){ nb.innerHTML = on ? html : ''; nb.dataset.src = k2; } }); }   // Informationen unter dem Ablauf
+  try { if(liveLock()) syncRO(); } catch(e){}   // Live: Sperren nach jeder Änderung neu (z. B. erste feste Uhrzeit gesetzt)
   AUTO = null; let c = compute();
   { const au = autoCheck(c); if(au){ AUTO = au; c = compute(); } }
+  const relIdx = c.rel ? (c.relL >= 0 ? c.relL : state.stations.length - 1) : -1;   // Bezugspunkt („Ziel“) ohne Uhrzeit
   updatePreview(c);
 
   const ttl = state.title.trim();
@@ -2148,7 +2179,7 @@ function render(){
     // eigene Zeile „Weiter“, wenn man dort Zeit verbringt und danach noch unterwegs ist
     // (nicht bei der Haltestelle: dort fährt der Bus zur festen Uhrzeit ab)
     const depStep = !A && k < last && gapNext > 0 && !DEP(s.type) && (s.stay > 0 || c.slack[k] > 0);
-    if(s.fixed && !DEP(s.type)) parts.push(s.type === 'arrival' ? 'Ankunft' : 'feste Uhrzeit');   // Abfahrt/Abflug steht schon über der Uhrzeit
+    if(s.fixed && !DEP(s.type)) parts.push(s.type === 'arrival' ? 'Ankunft' : toMin(s.time) === null ? 'Bezugspunkt (Uhrzeit offen)' : 'feste Uhrzeit');   // Abfahrt/Abflug steht schon über der Uhrzeit
     if(DEP(s.type)) noteParts.push(depWord(s.type));
     const dd = c.delay[k], da = rideK ? c.adel[k] : dd;
     if((dd || da) && s.type !== 'go'){
@@ -2178,7 +2209,7 @@ function render(){
       const why = whyText(s);
       steps.push({ev: 2 * k + 1, tf: cc => cc.arr[k] - cc.early[k], own: ownA(k), pca: !!c.plan.arrA[k], bin: 'arr', si: k, binM: c.arr[k] - eff, k: fl ? 'Am Flughafen' : tr ? (s.type === 'depart' ? 'Am Abfahrtsort' : 'An der Haltestelle') : 'Ankommen', m: c.arr[k] - eff, was: c.plan.arr[k] - c.plan.early[k], ca: c.arrA[k], late: (c.arr[k] - eff) - (c.plan.arr[k] - c.plan.early[k]), d: `${wdT ? wdT + ' · ' : ''}${dur(eff)} vor ${what}${why ? ' · ' + why : ''}`, ic: fl ? '🛄' : s.type === 'depart' ? depEmo(s) : tr ? '🚏' : '📍', dotIcon: tr ? '' : 'flag', note: ` (${wdT ? wdT + ', ' : ''}${dur(eff)} vor ${what}${why ? ' – ' + why : ''})`});
     }
-    const lb = c.lateAt[k], anc = c.rel && k === S.length - 1;
+    const lb = c.lateAt[k], anc = c.rel && k === relIdx;   // Bezugspunkt ohne Uhrzeit
     const al = anc && c.relLate > 0 ? `Verspätung erwartet: voraussichtlich ${dur(c.relLate)} später da` : anc && c.relLate < 0 ? `voraussichtlich ${dur(-c.relLate)} früher da`
       : '';
     const tooLate = lb > 0 && !anc ? `${dur(lb)} zu spät` : '';
@@ -2319,7 +2350,7 @@ function render(){
   // beginnt der Weg direkt an der ersten Station (keine Zeit dazwischen), steht oben deren Name statt „Los um“
   const firstSt = S[c.lead], firstHere = firstSt && c.gap[c.lead] === 0 && firstSt.type !== 'go' && !(c.early[c.lead] > 0 && (firstSt.early || c.goneOn[c.lead]));
   $('lbDep').textContent = aFirst ? aFirst.k : firstHere ? label(firstSt) : am() ? (c.rel ? 'Start' : 'Start um') : c.rel ? 'Los' : 'Los um'; $('lbReady').textContent = c.rel ? 'Vorbereiten' : 'Vorbereiten um';
-  const relLine = `ohne feste Uhrzeit · Zeiten vor ${label(S[S.length-1])}`;
+  const relLine = c.rel ? `ohne feste Uhrzeit · Zeiten bezogen auf ${label(S[relIdx])}` : '';
   $('whenLine').textContent = c.rel ? (state.rep ? `${repText()[0].toUpperCase() + repText().slice(1)} · ${relLine}` : state.date ? `${word ? word + ', ' : ''}${dLong(base)} · ${relLine}` : relLine[0].toUpperCase() + relLine.slice(1)) : state.rep ? `${repText()[0].toUpperCase() + repText().slice(1)} · nächster Termin: ${word ? word + ', ' : ''}${dLong(base)}`
     : state.date ? (word ? `${word}, ` : '') + dLong(base) : `${word || dLong(base)}${auto && word === 'Morgen' ? ' (heute ist es schon vorbei)' : ''}`;
   // beim Drucken immer das volle Datum zeigen (aus „Heute“ wird „Heute, Montag, 23.11.2026“)
@@ -2332,7 +2363,7 @@ function render(){
     const lines = [];
     if(ttl) lines.push(`${am() ? 'Plan' : 'Termin'}: ${ttl}`);
     if(state.date && !state.rep) lines.push(`Datum: ${dLong(base)}`);
-    if(c.rel) lines.push(`Ohne feste Uhrzeit – Zeiten vor ${label(S[S.length-1])}`);
+    if(c.rel) lines.push(`Ohne feste Uhrzeit – Zeiten bezogen auf ${label(S[relIdx])}`);
     if(state.rep) lines.push(`Wiederholung: ${repText()}`);
     // Verspätungen: wo sie entstehen und was daraus folgt
     const cause = [], cons = [];
@@ -2359,7 +2390,7 @@ function render(){
       if(s.tooLate) ex.push(`${am() ? 'erwarteter Beginn' : 'erwartete Ankunft'} ${fmt(s.expA)} Uhr – ${s.tooLate}`);
       if(s.anchor && s.al) ex.push(s.al.replace(/^Verspätung erwartet: /, ''));
       const note = !ex.length ? s.note : s.note ? s.note.replace(/\)$/, `; ${ex.join(', ')})`) : ` (${ex.join(', ')})`;
-      const when = s.anchor ? 'Ziel' : `${ca(s.ca, fmt(s.m))} Uhr${dayNote(s.m)}`;
+      const when = s.anchor ? (relIdx === S.length - 1 ? 'Ziel' : 'Bezugspunkt') : `${ca(s.ca, fmt(s.m))} Uhr${dayNote(s.m)}`;
       lines.push(relText(`${state.icons ? s.ic + ' ' : ''}${s.k}: ${when}${note}`));
       if(s.info) lines.push(`   ${s.info}`);
     }
@@ -2687,6 +2718,7 @@ const ro = new ResizeObserver(() => tick()); ro.observe($('flow'));
 const update = () => { edited = false; $('copyMsg').textContent = ''; render(); };
 $('title').addEventListener('input', e => { state.title = e.target.value; update(); });
 $('notes').addEventListener('input', e => { state.notes = e.target.value.slice(0, 1000); update(); });
+$('notesImp').addEventListener('change', e => { state.notesImp = e.target.checked; update(); });
 // Formatierungs-Knöpfe: Auswahl einrahmen bzw. Zeilen mit Zeichen beginnen
 document.querySelector('.ntools').addEventListener('click', e => {
   const b = e.target.closest('button[data-fmt]'); if(!b) return;
@@ -2842,7 +2874,8 @@ $('stations').addEventListener('change', e => {
   else if(f === 'fixed'){
     o.s.fixed = e.target.checked;
     const t = o.el.querySelector('input[data-f=time]'); t.disabled = !o.s.fixed;
-    if(o.s.fixed && !o.s.time){ o.s.time = o.el.querySelector('.sttime').textContent.replace('--:--', '') || nextHour(); t.value = o.s.time; }
+    // ohne feste Uhrzeit im Plan: Uhrzeit darf leer bleiben (Bezugspunkt für „vorher“/„danach“)
+    if(o.s.fixed && !o.s.time && !relMode){ const v = o.el.querySelector('.sttime').textContent.replace(/[^\d:]/g, ''); o.s.time = /^\d\d:\d\d$/.test(v) ? v : nextHour(); t.value = o.s.time; }
     syncUntil(o.s); renderStations();   // „Tag“ und „bis“ nur mit fester Uhrzeit
   }
   else if(f === 'after' || f === 'stay' || f === 'before' || f === 'early'){
@@ -2877,7 +2910,7 @@ const TPL_KEY = 'zeitplan-vorlagen';
 // aufgeklappt oder zu – merkt sich der Browser
 try { $('tplDet').open = localStorage.getItem('tpTplOpen') === '1'; } catch(e) {}
 $('tplDet').addEventListener('toggle', () => { try { localStorage.setItem('tpTplOpen', $('tplDet').open ? '1' : '0'); } catch(e) {} });
-const TPL_FIELDS = ['title','notes','route','link','linkName','rep','repDays','showPrep','mode','stations','liveId'];   // liveId: Live-Übertragung später wieder aufrufen   // ohne Datum
+const TPL_FIELDS = ['title','notes','notesImp','route','link','linkName','rep','repDays','showPrep','mode','stations','liveId'];   // liveId: Live-Übertragung später wieder aufrufen   // ohne Datum
 const loadTpls = () => { try { const t = JSON.parse(localStorage.getItem(TPL_KEY) || '[]'); return Array.isArray(t) ? t : []; } catch(e) { return []; } };
 const saveTpls = t => { try { localStorage.setItem(TPL_KEY, JSON.stringify(t)); return true; } catch(e) { return false; } };
 function renderTpls(){
@@ -3187,7 +3220,10 @@ $('qrDlg').addEventListener('click', e => { if(e.target === $('qrDlg')) $('qrDlg
 const LIVE_HOST = 'https://ntfy.sh/';
 const liveTopic = id => 'zeitplaner-' + id;
 const liveOwned = () => { try { return JSON.parse(localStorage.getItem('tpLiveOwn') || '[]'); } catch(e){ return []; } };
-const isLiveOwner = () => !!state.liveId && liveOwned().includes(state.liveId);
+// Vorschau (z. B. im Chat oder als lokale Datei): Live teilen wird nur nachgestellt – nichts geht an ntfy.sh
+const LIVE_DEMO = /claude|anthropic/i.test(location.hostname) || !/^https?:$/.test(location.protocol) || /[?&]livedemo=1/.test(location.search);
+let liveDemoFollow = false;   // Vorschau: Ansicht wie bei einem Zuschauer
+const isLiveOwner = () => !!state.liveId && !liveDemoFollow && liveOwned().includes(state.liveId);
 const livePayload = () => { const b = liveBaseC(), rnd = x => x === undefined || x === null || !Number.isFinite(x) ? null : Math.round(x * 10) / 10;
   return JSON.stringify({v: 1, p: encode(), id: state.stations.map(s => s.lid || ''), ad: state.stations.map(s => s.added ? 1 : 0), ic: liveInfoChg() ? 1 : 0,
     bp: b ? Object.fromEntries(BK.map(k => [k, b[k].map(rnd)])) : null,
@@ -3198,6 +3234,7 @@ function livePublish(force){
   const p = livePayload(); if(!force && p === liveSent) return;
   clearTimeout(liveTimer);
   liveTimer = setTimeout(() => {
+    if(LIVE_DEMO){ liveSent = p; liveAt = Date.now(); liveErr = false; liveInfo(); return; }   // Vorschau: nur so tun als ob
     fetch(LIVE_HOST + liveTopic(state.liveId), {method: 'POST', body: p})
       .then(r => { liveErr = !r.ok; if(r.ok){ liveSent = p; liveAt = Date.now(); } liveInfo(); })
       .catch(() => { liveErr = true; liveInfo(); });
@@ -3224,7 +3261,7 @@ function liveApply(txt){
 function liveConnect(){
   if(liveES){ liveES.close(); liveES = null; }
   liveGot = false; liveErr = false; liveReady = true;
-  if(state.liveId && typeof EventSource !== 'undefined'){   // auch eigene: ein zweites Gerät kann ebenfalls Verspätungen eintragen
+  if(state.liveId && typeof EventSource !== 'undefined' && !LIVE_DEMO){   // auch eigene: ein zweites Gerät kann ebenfalls Verspätungen eintragen
     liveES = new EventSource(LIVE_HOST + liveTopic(state.liveId) + '/sse?since=12h');
     liveES.onmessage = e => { try { const m = JSON.parse(e.data); if(m.event === 'message' && m.message) liveApply(m.message); } catch(x){} };
     if(isLiveOwner()){ liveReady = false; clearTimeout(liveTimer); }
@@ -3240,13 +3277,15 @@ function liveInfo(){
   const el = $('liveInfo'); if(!el) return;
   if(!state.liveId){ el.hidden = true; return; }
   const own = isLiveOwner(), at = liveAt ? new Date(liveAt).toLocaleTimeString('de-DE', {hour:'2-digit', minute:'2-digit'}) : '';
-  const t = own ? (liveErr ? 'Live geteilt – Senden gerade nicht möglich, nächster Versuch bei der nächsten Änderung' : `Live geteilt – deine Verspätungen werden übertragen${at ? ` · zuletzt ${at}` : ''}`)
+  let t = own ? (liveErr ? 'Live geteilt – Senden gerade nicht möglich, nächster Versuch bei der nächsten Änderung' : `Live geteilt – deine Verspätungen werden übertragen${at ? ` · zuletzt ${at}` : ''}`)
                 : (liveErr ? (liveGot ? `Live – Stand ${at} · Verbindung wird erneuert` : 'Live – keine Verbindung, wird erneut versucht') : liveGot ? `Live – Verspätungen aktuell · ${at}` : 'Live – noch keine Verspätung gemeldet');
-  el.hidden = false; el.classList.toggle('err', liveErr);
+  if(LIVE_DEMO) t = (own ? 'Live geteilt (Vorschau – nichts wird wirklich gesendet)' : 'Live – Zuschauer-Ansicht (Vorschau)') + (at && own ? ` · zuletzt ${at}` : '');
+  el.hidden = false; el.classList.toggle('err', liveErr && !LIVE_DEMO);
   el.innerHTML = `<span class="ldot" aria-hidden="true"></span><span>${esc(t)}</span><button type="button" id="liveStop">${own ? 'Beenden' : 'Nicht mehr folgen'}</button>`;
 }
 document.addEventListener('click', e => {
   if(!e.target.closest('#liveStop')) return;
+  if(LIVE_DEMO && liveDemoFollow){ liveDemoFollow = false; }   // Vorschau: Zuschauer-Ansicht beendet die nachgestellte Übertragung
   const own = isLiveOwner();
   if(own){ try { localStorage.setItem('tpLiveOwn', JSON.stringify(liveOwned().filter(x => x !== state.liveId))); } catch(x){} }
   state.liveId = ''; liveEnd(); save(); liveConnect(); update();
@@ -3261,11 +3300,12 @@ function liveSnap(){
   const c = compute(), P = c.plan || c, st = {};
   state.stations.forEach((x, k) => { if(!x.lid) x.lid = newLid(); delete x.added;
     st[x.lid] = {arr: P.arr[k], leave: P.leave[k], early: P.early[k], delay: 0, adel: 0, rideT: c.rideT[k] || 0, ld: 0}; });   // geplant, ohne Verspätung
-  state.liveBase = {st, notes: state.notes || '', link: state.link || '', linkName: state.linkName || ''};
+  state.liveBase = {st, notes: state.notes || '', link: state.link || '', linkName: state.linkName || '', noFix: !state.stations.some(x => x.fixed && toMin(x.time) !== null), rel: !!c.rel};   // noFix: es gab keine feste Uhrzeit – dann dürfen feste Uhrzeiten auch live gesetzt werden
 }
 var BK = ['arr', 'leave', 'early', 'delay', 'adel', 'rideT', 'ld'];
 function liveBaseC(){   // Grundlage für die alten Zeiten, Index wie die aktuellen Stationen
   if(!state.liveId) return null;
+  if(state.liveBase && state.liveBase.rel) return null;   // ohne Uhrzeit gestartet: keine „alten Zeiten“
   if(state.liveBase && state.liveBase.st){ const o = {}; BK.forEach(key => { o[key] = state.stations.map(x => { const b = x.lid && state.liveBase.st[x.lid]; return b ? b[key] : undefined; }); }); return o; }
   const v = state.liveView && state.liveView.bp; if(!v || !Array.isArray(v.arr) || v.arr.length !== state.stations.length) return null;
   const o = {}; BK.forEach(key => { o[key] = (v[key] || []).map(x => x === null ? undefined : x); }); return o;
@@ -3280,11 +3320,25 @@ function syncRO(){
                   : new Set([$('roInfo'), $('clipBtn'), $('tplDet'), $('openLink') && $('openLink').closest('.sec')]);
   [...body.children].forEach(el => { const off = (ro || lk) && !keep.has(el); el.inert = off; el.classList.toggle('ro-off', off); });
   // bei laufender Übertragung: vorhandene Stationen gesperrt, neue (nachträglich hinzugefügte) bleiben bearbeitbar
-  $('stations').querySelectorAll('.st').forEach(el => { const x = state.stations[+el.dataset.i], off = lk && !(x && x.added); el.inert = off; el.classList.toggle('ro-off', off); });
+  // ohne feste Uhrzeit gestartet: solange es noch keine gibt, darf man bei einem Punkt „Fest um“ setzen – danach nur noch diese korrigieren
+  const fixOk = lk && state.liveBase && state.liveBase.noFix, hasFx = x => !!x.fixed && toMin(x.time) !== null, curFix = state.stations.some(x => !x.added && hasFx(x));
+  $('stations').querySelectorAll('.st').forEach(el => { const x = state.stations[+el.dataset.i], off = lk && !(x && x.added), part = off && fixOk && !!x && (!curFix || hasFx(x));
+    el.inert = off && !part; el.classList.toggle('ro-off', off && !part); el.classList.toggle('lkfix', part);
+    // erst alles innerhalb der Karte wieder freigeben …
+    el.querySelectorAll('.stbody .ro-off, .stbody [inert]').forEach(ch => { ch.inert = false; ch.classList.remove('ro-off'); });
+    if(!part) return;
+    // … dann bei vorhandenen Punkten nur „Fest um“ (Häkchen, „ca.“, Uhrzeit) bedienbar lassen: alle Geschwister auf dem Weg nach oben sperren
+    const body = el.querySelector('.stbody'), fx = el.querySelector('[data-f="fixed"]'), row = fx && fx.closest('.fxrow');
+    const lock = c => { c.inert = true; c.classList.add('ro-off'); };
+    if(!body || !row){ if(body) [...body.children].forEach(lock); return; }
+    for(let n = row; n && n !== body; n = n.parentElement) [...n.parentElement.children].forEach(c => { if(c !== n && !c.contains(row)) lock(c); });
+    // in der Zeile „Fest um“ selbst: Tag, „bis“ usw. gesperrt
+    [...row.children].forEach(c => { if(!(c.querySelector('[data-f="fixed"],[data-f="timeCa"],[data-f="time"]') || ['fixed', 'timeCa', 'time'].includes(c.dataset.f))) lock(c); }); });
   if(ro && typeof binMode !== 'undefined' && binMode){ binMode = false; syncBin(); render(); }
 }
 $('lockStop').addEventListener('click', () => { const b = $('liveStop'); if(b) b.click(); });
 $('roCopy').addEventListener('click', () => {
+  liveDemoFollow = false;
   state.liveId = ''; liveEnd(); save(); liveConnect(); update();
   if(location.hash) history.replaceState(null, '', location.pathname + location.search + '#' + encode());
   toast('Plan kopiert – du kannst ihn jetzt frei einstellen. Die Live-Verfolgung ist beendet.');
@@ -3299,9 +3353,11 @@ function liveEnsure(){
   }
 }
 $('liveBtn').addEventListener('click', async () => {
-  const msg = $('copyMsg'); if(!planUrl(msg)) return;
+  const msg = $('copyMsg'); if(!LIVE_DEMO && !planUrl(msg)) return;
+  if(!lastPlan){ msg.textContent = 'Erst einen Zeitplan anlegen.'; return; }
   liveEnsure();
-  const url = `${APP_URL}#${encode()}?live=${state.liveId}`, text = shareIntro(true);
+  const url = `${APP_URL || 'https://…/termin-planer/'}#${encode()}?live=${state.liveId}`, text = shareIntro(true);
+  if(LIVE_DEMO){ liveDemoShow(text, url); return; }
   if(navigator.share){
     try { await navigator.share({title: (lastPlan && lastPlan.ttl) || 'Zeitplan', text, url}); msg.textContent = ''; return; }
     catch(e){ if(e.name === 'AbortError') return; }
@@ -3313,6 +3369,22 @@ document.addEventListener('visibilitychange', () => { if(!document.hidden && sta
 setTimeout(liveConnect, 0);
 
 /* Vorbereitungen ein-/ausblenden (wird im Link gespeichert) */
+function liveDemoShow(text, url){
+  $('ldText').textContent = `${text}\n${url}`;
+  try { $('ldQr').innerHTML = QR.svg(url); } catch(e){ $('ldQr').innerHTML = ''; }
+  liveDemoSet(liveDemoFollow);
+  $('liveDemo').showModal();
+}
+function liveDemoSet(f){
+  liveDemoFollow = f;
+  document.querySelectorAll('[data-ldv]').forEach(b => b.setAttribute('aria-pressed', String((b.dataset.ldv === 'f') === f)));
+  $('ldHint').textContent = f ? 'Als Zuschauer: Der Plan lässt sich nur ansehen – Einstellungen und Verspätungen sind gesperrt, „Plan kopieren“ macht ihn zum eigenen. Verspätungen des Senders erscheinen automatisch.'
+                              : 'Als Sender: Einstellungen sind gesperrt (bis auf neue Punkte, Route, Infos), Verspätungen trägst du wie gewohnt ein.';
+  if(f && binMode) $('binBtn').click();
+  liveInfo(); update(); if($('sheet').open) renderStations();
+}
+document.addEventListener('click', e => { const b = e.target.closest('[data-ldv]'); if(b) liveDemoSet(b.dataset.ldv === 'f'); });
+$('ldClose').addEventListener('click', () => $('liveDemo').close());
 const ICO_HANGER = '<path d="M12 7.2a2.2 2.2 0 1 1 2.2-2.2c0 1.1-.9 1.5-1.6 1.9-.4.2-.6.5-.6.9v.6"/><path d="M12 8.4 3.3 15.2a1.3 1.3 0 0 0 .8 2.3h15.8a1.3 1.3 0 0 0 .8-2.3L12 8.4"/>';
 const ICO_CLIP = '<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V2.6h6V4M8.5 10.5h7M8.5 14.5h5"/>';
 function syncPrepBtn(){
@@ -3499,7 +3571,7 @@ function boardItems(){
     let pa = c.plan.arr[k], pe = pa + (+s.stay || 0);   // geplante Zeiten (ohne Verspätung)
     const st = (steps || []).find(x => x.si === k && !x.merge && x.m !== undefined);   // wie im Ablauf: bei „ca.“ nur die Verspätung nach der letzten ca-Zeit
     if(st){ pa = st.noWas || st.was === undefined ? a : st.was; if(st.m2 !== undefined) pe = st.noWas2 || st.was2 === undefined ? e : st.was2; }
-    out.push({k, cx: !!c.cancel[k], pa, pe, name: label(s), desc: s.info || '', a, e, aA: c.arrA[k], eA: c.leaveA[k], fx, end: s.type === 'end', stay: +s.stay || 0, at: at(base, a), et: at(base, e)});
+    out.push({k, cx: !!c.cancel[k], pa, pe, name: label(s), desc: s.info || '', a, e, aA: c.arrA[k], eA: c.leaveA[k], fx, fxCa: fx && !!s.timeCa && !(c.kA && c.kA[k]), mv: Math.round(a - c.plan.arr[k]), end: s.type === 'end', stay: +s.stay || 0, at: at(base, a), et: at(base, e)});
   });
   return out.sort((x, y) => x.a - y.a || x.k - y.k);
 }
@@ -3514,9 +3586,9 @@ function renderBoard(){
   $('bdNow').innerHTML = [
     allX ? `<div class="bdbox now"><small>Hinweis</small><b>Entfällt</b><span>Alle Programmpunkte fallen aus.</span></div>` : '',
     cur ? `<div class="bdbox now"><small>Jetzt</small><b>${esc(cur.name)}</b><span>bis ${was(cur.pe, cur.e)}${tm(cur.eA, cur.e)} Uhr</span></div>` : '',
-    nxt ? `<div class="bdbox"><small>Als Nächstes</small><b>${esc(nxt.name)}</b><span>${was(nxt.pa, nxt.a)}${tm(nxt.aA && !nxt.fx, nxt.a)} Uhr</span></div>` : ''
+    nxt ? `<div class="bdbox"><small>Als Nächstes</small><b>${esc(nxt.name)}</b><span>${was(nxt.pa, nxt.a)}${tm((nxt.aA && !nxt.fx) || nxt.fxCa, nxt.a)} Uhr</span></div>` : ''
   ].join('');
-  $('bdList').innerHTML = items.map(x => `<li class="${x.cx ? 'cx' : +x.et <= now && x.stay ? 'past' : x === cur ? 'cur' : ''}"><span class="btc"><span class="bt${x.fx ? ' fx' : ''}">${x.aA && !x.fx ? '<small class="bca">ca.</small>' : ''}${fmt(x.a)}</span>${x.pa !== x.a ? `<s class="bwas bold">${fmt(x.pa)}</s>` : ''}</span><span class="bn"><span class="bnt">${esc(x.name)}</span>${x.cx ? `<span class="bd">entfällt</span>` : x.stay && !x.end ? `<span class="bd">bis ${was(x.pe, x.e)}${tm(x.eA, x.e)} Uhr${x.desc ? ' · ' + esc(x.desc) : ''}</span>` : x.desc ? `<span class="bd">${esc(x.desc)}</span>` : ''}</span></li>`).join('')
+  $('bdList').innerHTML = items.map(x => `<li class="${x.cx ? 'cx' : +x.et <= now && x.stay ? 'past' : x === cur ? 'cur' : ''}"><span class="btc"><span class="bt${x.fx ? ' fx' : ''}${x.fxCa ? ' fxca' : ''}${x.mv > 0 ? ' mv' : x.mv < 0 ? ' mv early' : ''}">${(x.aA && !x.fx) || x.fxCa ? '<small class="bca">ca.</small>' : ''}${fmt(x.a)}</span>${x.pa !== x.a ? `<s class="bwas bold">${fmt(x.pa)}</s>` : ''}</span><span class="bn"><span class="bnt">${esc(x.name)}</span>${x.cx ? `<span class="bd">entfällt</span>` : x.stay && !x.end ? `<span class="bd">bis ${was(x.pe, x.e)}${tm(x.eA, x.e)} Uhr${x.desc ? ' · ' + esc(x.desc) : ''}</span>` : x.desc ? `<span class="bd">${esc(x.desc)}</span>` : ''}</span></li>`).join('')
     || '<li><span></span><span class="bn">Noch keine Programmpunkte.</span></li>';
 }
 let boardTimer = 0;
@@ -3620,8 +3692,9 @@ $('prepBtn').addEventListener('click', () => {
 });
 
 /* Version und Änderungen – bei jeder neuen Version hier UND in sw.js (CACHE) anpassen */
-const APP_VERSION = '8.24';   // größere Änderung: erste Zahl +1 (z. B. 3.9 → 4.0), kleine Änderung: zweite Zahl +1 (3.9 → 3.10)
+const APP_VERSION = '8.25';   // größere Änderung: erste Zahl +1 (z. B. 3.9 → 4.0), kleine Änderung: zweite Zahl +1 (3.9 → 3.10)
 const CHANGES = [
+  ['8.25', '06.12.2026', ['„Fest um“ auch ohne Uhrzeit: der Punkt wird zum Bezugspunkt – Zeiten davor als „vorher“, danach als „danach“', 'Informationen als „wichtig“ markierbar – sie stehen dann oben zwischen Ablauf und Fortschrittsbalken', 'Live-Übertragung ohne feste Uhrzeit: feste Uhrzeit lässt sich nachträglich setzen (alles andere bleibt gesperrt)', 'Live-Übertragung als Vorschau ausprobierbar (Ansicht als Sender oder Zuschauer)', 'Aushang: „ca.“-Uhrzeiten und verschobene Zeiten gekennzeichnet, besser lesbar im Dunkelmodus', 'Stabiler beim Einfügen von Punkten; Fehlermeldung, falls doch etwas schiefgeht']],
   ['8.24', '06.12.2026', ['Druck: Verkleinerung in vier Stufen – die schwächste Stufe mit den wenigsten Seiten wird gewählt', 'Druck: keine Überschneidung mehr zwischen Uhrzeit und „bis …“']],
   ['8.23', '06.12.2026', ['Druck: automatisch kompakt, wenn es sonst nicht auf eine Seite passt (kompakt aber schon); QR-Codes für Route und Info neben den Informationen', 'Live-Übertragung: Einstellungen gesperrt – erlaubt bleiben Verspätungen, neue Stationen (markiert mit „neu“), Route, Info-Link und Informationen (markiert mit „geändert“)', 'Live: durch neue Stationen verschobene Zeiten zeigen die alte Zeit klein, grau und durchgestrichen; Änderungen werden mit übertragen']],
   ['8.22', '06.12.2026', ['Druckversion: QR-Code „In der App öffnen“ oben rechts in der Kopfzeile', 'Druckversion: Zeiten in der Mitte der Kopfzeile, wenn das Papier breit genug ist (z. B. A4)']],
