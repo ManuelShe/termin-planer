@@ -220,6 +220,8 @@ dialog.board::backdrop{background:var(--bg)}
 .liveinfo .lbtns{grid-column:2;display:flex;flex-wrap:wrap;gap:8px}.liveinfo .lbtns button{grid-column:auto}
 .liveinfo .ldot{display:inline-block;flex:none;margin-top:6px;width:9px;height:9px;border-radius:50%;background:#2fae5a;box-shadow:0 0 0 0 rgba(47,174,90,.6);animation:livep 2s infinite}
 .liveinfo.err .ldot{background:var(--red);animation:none}
+.liveinfo.off .ldot{background:#9a9ca3;box-shadow:none;animation:none}   /* keine Meldung (mehr) auf ntfy.sh */
+.liveinfo.end .ldot{background:var(--red);box-shadow:none;animation:none}   /* vom Sender beendet */
 .liveinfo button{min-height:30px;padding:2px 10px;border:1.5px solid var(--line);border-radius:999px;background:none;color:var(--ink);font:700 13px "Red Hat Text",sans-serif;cursor:pointer}
 @keyframes livep{70%{box-shadow:0 0 0 7px rgba(47,174,90,0)}100%{box-shadow:0 0 0 0 rgba(47,174,90,0)}}
 @media print{.liveinfo{display:none!important}}
@@ -551,6 +553,8 @@ details.more summary{cursor:pointer;font-weight:700;min-height:44px;display:flex
 .tpl .use:hover{background:var(--soft)}
 .tpl .use.lv::before{content:'';display:inline-block;width:8px;height:8px;margin-right:7px;border-radius:50%;background:#2fae5a;box-shadow:0 0 0 0 rgba(47,174,90,.6);animation:livep 2s infinite;vertical-align:1px}   /* gespeicherte Live-Übertragung – wie auf der Startseite */
 .tpl.cur{border-color:#2fae5a}
+.tpl .use.lv.off::before{background:#9a9ca3;box-shadow:none;animation:none}.tpl.cur.off{border-color:#9a9ca3}   /* wie beim Zuschauer: keine Meldung (mehr) */
+.tpl .use.lv.end::before{background:var(--red);box-shadow:none;animation:none}.tpl.cur.end{border-color:var(--red)}   /* vom Sender beendet */
 #tplMsg .tplgo{margin:6px 6px 0 0;min-height:32px;padding:0 12px;border:0;border-radius:999px;background:var(--soft);color:var(--ink);font:700 13px "Red Hat Display",sans-serif;cursor:pointer}
 .tpl .over,.tpl .shr{display:grid;place-items:center;width:38px;color:var(--muted);border-left:1.5px solid var(--line)}
 .tpl .over svg,.tpl .shr svg{width:17px;height:17px}
@@ -1380,11 +1384,17 @@ if(decode(location.hash.slice(1))){ normalize(); state.liveId = liveFromLink(loc
 // nächster Weg ab Station k – entfallene Stationen werden übersprungen (Wegzeiten addiert)
 const cLeg = (c, S, k) => { let j = k + 1, g = c.gap[j] || 0, a = !!(S[j] && S[j].afterCa); while(j < S.length - 1 && c.cancel && c.cancel[j] && !c.allCancel){ j++; g += c.gap[j] || 0; a = a || !!S[j].afterCa; } return {j, g, a}; };
 const goal = s => s.early ? (DEP(s.type) ? (s.type === 'flight' ? 'Flughafen' : label(s)) : 'Ankommen') : s.type === 'back' ? (s.desc.trim() || 'zu Hause') : label(s);   // wohin man fährt: bei „zuvor ankommen“ zum Ankommen
-// Live-Kennung aus einem Link; mit „edit=1“ darf dieses Gerät auch Verspätungen senden
+// Mitsende-Schlüssel zu einer Live-Kennung (aus der Kennung berechnet – lässt sich nicht einfach für eine andere Kennung abschreiben)
+function liveKey(id){
+  let a = 0x811c9dc5, b = 0x2f6b1d37; const t = 'zp\u00b7' + id + '\u00b7mit';
+  for(let i = 0; i < t.length; i++){ a = Math.imul(a ^ t.charCodeAt(i), 16777619) >>> 0; b = Math.imul(b ^ t.charCodeAt(t.length - 1 - i), 2246822519) >>> 0; }
+  return ((a >>> 0).toString(36) + (b >>> 0).toString(36)).slice(0, 9);
+}
+// Live-Kennung aus einem Link; mit passendem Schlüssel „s=…“ darf dieses Gerät auch Verspätungen senden
 function liveFromLink(text){
   const lm = String(text).match(/[?&]live=([a-z0-9]{8,32})/i); if(!lm) return '';
-  const id = lm[1].toLowerCase();
-  if(/[?&]edit=1/.test(String(text))){ try { const o = JSON.parse(LS.getItem('tpLiveOwn') || '[]'); if(!o.includes(id)) LS.setItem('tpLiveOwn', JSON.stringify([...o, id].slice(-20))); } catch(e){} }
+  const id = lm[1].toLowerCase(), km = String(text).match(/[?&]s=([a-z0-9]{4,16})/i);
+  if(km && km[1].toLowerCase() === liveKey(id)){ try { const o = JSON.parse(LS.getItem('tpLiveOwn') || '[]'); if(!o.includes(id)) LS.setItem('tpLiveOwn', JSON.stringify([...o, id].slice(-20))); } catch(e){} }
   return id;
 }
 const label = s => AT(s.type) ? (s.desc.trim() || TLABEL[s.type]) : s.type === 'custom' ? (s.desc.trim() || 'Station') : s.type === 'back' ? (s.desc.trim() || 'Zu Hause') : s.type === 'prep' ? (s.desc.trim() || 'Vorbereiten') : TLABEL[s.type] + (s.desc.trim() ? ' ' + s.desc.trim() : '');
@@ -2955,12 +2965,31 @@ const saveTpls = t => { try { LS.setItem(TPL_KEY, JSON.stringify(t)); return tru
 function renderTpls(){
   { const n = loadTpls().length; $('tplCount').textContent = n ? `(${n})` : ''; }
   const t = loadTpls();
-  $('tplList').innerHTML = t.map((x, i) => `<span class="tpl${state.liveId && x.data && x.data.liveId === state.liveId ? ' cur' : ''}"><button type="button" class="use${x.data && x.data.liveId ? ' lv' : ''}" data-i="${i}" title="${x.data && x.data.liveId ? 'Live-Übertragung öffnen' : 'Laden'}">${esc(x.name)}</button><button type="button" class="over" data-i="${i}" title="Mit den aktuellen Einstellungen überschreiben" aria-label="${esc(x.name)} mit den aktuellen Einstellungen überschreiben"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h11l3 3v13H5z"/><path d="M8 4v5h7V4"/><path d="M8 20v-6h8v6"/></svg></button><button type="button" class="shr" data-i="${i}" title="Link teilen – das andere Gerät darf auch Verspätungen eintragen" aria-label="${esc(x.name)} teilen – das andere Gerät darf auch Verspätungen eintragen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7.5 7.5 12 3l4.5 4.5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg></button><button type="button" class="del" data-i="${i}" aria-label="${esc(x.name)} löschen">✕</button></span>`).join('');
+  $('tplList').innerHTML = t.map((x, i) => `<span class="tpl${state.liveId && x.data && x.data.liveId === state.liveId ? ' cur' : ''}${x.data && x.data.liveId ? ' ' + liveDot(x.data.liveId) : ''}"><button type="button" class="use${x.data && x.data.liveId ? ' lv ' + liveDot(x.data.liveId) : ''}" data-i="${i}" title="${x.data && x.data.liveId ? 'Live-Übertragung öffnen' : 'Laden'}">${esc(x.name)}</button><button type="button" class="over" data-i="${i}" title="Mit den aktuellen Einstellungen überschreiben" aria-label="${esc(x.name)} mit den aktuellen Einstellungen überschreiben"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h11l3 3v13H5z"/><path d="M8 4v5h7V4"/><path d="M8 20v-6h8v6"/></svg></button>${tplCanShare(x) ? `<button type="button" class="shr" data-i="${i}" title="Link teilen – das andere Gerät darf auch Verspätungen eintragen" aria-label="${esc(x.name)} teilen – das andere Gerät darf auch Verspätungen eintragen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7.5 7.5 12 3l4.5 4.5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg></button>` : ''}<button type="button" class="del" data-i="${i}" aria-label="${esc(x.name)} löschen">✕</button></span>`).join('');
   $('tplEmpty').classList.toggle('hide', t.length > 0);
   { const b = $('liveSave'); if(b) b.textContent = state.liveId && t.some(x => x.data && x.data.liveId === state.liveId) ? 'Speichern ✓' : 'Speichern'; }   // Knopf in der Live-Zeile
   if(!tplNameEdited || !$('tplName').value.trim()){ $('tplName').value = tplSuggest(); tplNameEdited = false; }   // Namensvorschlag steht immer drin
 }
 // Namensvorschlag: gespeicherter Name dieser Live-Übertragung, sonst Titel, sonst Termin/Ziel
+// Punkt bei gespeicherten Live-Übertragungen – gleiche Farbe wie beim Zuschauer: grün = läuft, grau = keine Meldung (mehr), rot = vom Sender beendet
+var liveStat = {};   // Kennung → {s: 'on'|'off'|'end', t: Abfragezeit}
+function liveDot(id){
+  if(id === state.liveId){
+    if(isLiveOwner()) return 'on';
+    return liveOver ? 'end' : liveNone ? 'off' : 'on';
+  }
+  const k = liveStat[id];
+  if((!k || Date.now() - k.t > 60000) && !LIVE_DEMO && typeof fetch === 'function' && !(k && k.p)){   // nachsehen, was auf ntfy.sh liegt
+    liveStat[id] = {s: k ? k.s : 'off', t: Date.now(), p: true};
+    fetch(LIVE_HOST + liveTopic(id) + '/json?poll=1&since=12h').then(r => r.ok ? r.text() : Promise.reject()).then(txt => {
+      let last = null; txt.split('\n').forEach(l => { try { const m = JSON.parse(l); if(m.event === 'message' && m.message) last = m.message; } catch(e){} });
+      let st = 'off'; if(last){ st = 'on'; try { const o = JSON.parse(last); if(o && o.end) st = 'end'; } catch(e){} }
+      const ch = !liveStat[id] || liveStat[id].s !== st; liveStat[id] = {s: st, t: Date.now()}; if(ch) renderTpls();
+    }).catch(() => { liveStat[id] = {s: liveStat[id] ? liveStat[id].s : 'off', t: Date.now()}; });
+  }
+  return liveStat[id] ? liveStat[id].s : 'off';
+}
+function tplCanShare(x){ const id = x && x.data && x.data.liveId; return !id || (id === state.liveId ? isLiveOwner() : liveOwned().includes(id) && !(LIVE_DEMO && liveDemoFollow)); }   // laufende Übertragung: nur als Sender (auch in der Vorschau-Zuschauer-Ansicht nicht)   // fremde (nur verfolgte) Live-Übertragung: kein Teilen – sonst bekäme man so das Mitsende-Recht
 function tplSuggest(){
   const m = state.liveId && loadTpls().find(x => x.data && x.data.liveId === state.liveId); if(m) return m.name;
   if(state.title.trim()) return state.title.trim().slice(0, 40);
@@ -3038,9 +3067,9 @@ function tplLoad(x){
   showUndo(`„${x.name}“ geladen.${state.liveId ? ' Live-Übertragung wieder aktiv.' : ''}`);
 }
 
-// gespeicherten Plan als Link teilen: mit Live-Kennung und „edit=1“ – das andere Gerät darf dann auch Verspätungen eintragen
+// gespeicherten Plan als Link teilen: mit Live-Kennung und Mitsende-Schlüssel – das andere Gerät darf dann auch Verspätungen eintragen
 async function tplShare(t, i){
-  const x = t[i]; if(!x) return;
+  const x = t[i]; if(!x || !tplCanShare(x)) return;
   let id = x.data.liveId;
   if(!/^[a-z0-9]{8,32}$/.test(id || '')){   // noch keine Live-Übertragung: neue Kennung anlegen und mit speichern
     const r = new Uint8Array(12); crypto.getRandomValues(r);
@@ -3052,7 +3081,7 @@ async function tplShare(t, i){
   let code = '';
   try { TPL_FIELDS.forEach(f => { if(f in x.data) state[f] = JSON.parse(JSON.stringify(x.data[f])); }); state.mode = x.data.mode || ''; state.stations = (state.stations || []).map(s => station(s)); normalize(); code = encode(); }
   finally { Object.keys(state).forEach(k => { if(!(k in keep)) delete state[k]; }); Object.assign(state, keep); }
-  const url = `${APP_URL}#${code}?live=${id}&edit=1`;
+  const url = `${APP_URL}#${code}?live=${id}&s=${liveKey(id)}`;   // Mitsende-Schlüssel passt nur zu dieser Kennung
   const text = `${x.name} – Zeitplan zum gemeinsamen Eintragen: Über diesen Link siehst du die Verspätungen live und kannst selbst welche eintragen.`;
   if(navigator.share){
     try { await navigator.share({title: x.name, text, url}); tplMsg(''); return; }
@@ -3299,7 +3328,7 @@ const livePayload = () => { const b = liveBaseC(), rnd = x => x === undefined ||
   return JSON.stringify({v: 1, p: encode(), id: state.stations.map(s => s.lid || ''), ad: state.stations.map(s => s.added ? 1 : 0), ic: liveInfoChg() ? 1 : 0,
     bp: b ? Object.fromEntries(BK.map(k => [k, b[k].map(rnd)])) : null,
     n: state.stations.length, l: +state.losLate || 0, d: state.stations.map(s => +s.delay || 0), w: state.stations.map(s => +s.wdelay || 0), rd: state.stations.map(s => +s.rdelay || 0), x: state.stations.map(s => s.cancel ? 1 : 0), r: state.stations.map(s => (rA(s) ? 1 : 0) + (s.knownA ? 2 : 0) + (s.knownL ? 4 : 0) + (rL(s) ? 8 : 0) + (rD(s) ? 16 : 0) + (rR(s) ? 32 : 0) + (s.knownD ? 64 : 0) + (s.knownR ? 128 : 0)), lq: (state.losReq ? 1 : 0) + (state.losKnown ? 2 : 0)}); };
-let liveReady = true, liveSent = '', liveTimer = 0, liveES = null, liveAt = 0, liveErr = false, liveApplying = false, liveGot = false;
+let liveReady = true, liveSent = '', liveTimer = 0, liveES = null, liveAt = 0, liveErr = false, liveApplying = false, liveGot = false, liveNone = false, liveOver = false;   // liveNone: keine Meldung (mehr) da; liveOver: vom Sender beendet
 function livePublish(force){
   if(!isLiveOwner() || liveApplying || (!liveReady && !force)) return;   // erst senden, wenn der bisherige Stand empfangen ist
   const p = livePayload(); if(!force && p === liveSent) return;
@@ -3313,6 +3342,8 @@ function livePublish(force){
 }
 function liveApply(txt){
   let o; try { o = JSON.parse(txt); } catch(e){ return; }
+  if(o && o.v === 1 && o.end){ liveOver = true; liveNone = false; liveInfo(); return; }   // Sender hat „Beenden“ gedrückt
+  if(o && o.v === 1){ liveOver = false; liveNone = false; }
   if(o && o.v === 1 && typeof o.p === 'string' && o.p !== encode()){   // Plan geändert (neue Stationen, Route, Infos): übernehmen
     const id = state.liveId, base = state.liveBase;
     if(decode(o.p)){ normalize(); state.liveId = id; if(base) state.liveBase = base; }
@@ -3331,17 +3362,23 @@ function liveApply(txt){
 }
 function liveConnect(){
   if(liveES){ liveES.close(); liveES = null; }
-  liveGot = false; liveErr = false; liveReady = true;
+  liveGot = false; liveErr = false; liveReady = true; liveNone = false; liveOver = false;
   if(state.liveId && typeof EventSource !== 'undefined' && !LIVE_DEMO){   // auch eigene: ein zweites Gerät kann ebenfalls Verspätungen eintragen
     liveES = new EventSource(LIVE_HOST + liveTopic(state.liveId) + '/sse?since=12h');
     liveES.onmessage = e => { try { const m = JSON.parse(e.data); if(m.event === 'message' && m.message) liveApply(m.message); } catch(x){} };
     if(isLiveOwner()){ liveReady = false; clearTimeout(liveTimer); }
     const ready = () => { if(!liveReady){ liveReady = true; livePublish(); } };
-    liveES.onopen = () => { liveErr = false; liveInfo(); setTimeout(ready, 2500); };   // gespeicherte Meldungen kommen direkt nach dem Öffnen
+    liveES.onopen = () => { liveErr = false; liveInfo(); setTimeout(ready, 2500); setTimeout(() => { if(liveES && !liveGot && !liveOver && !isLiveOwner()){ liveNone = true; liveInfo(); } }, 3000); };   // nichts Gespeichertes gekommen: noch nicht begonnen bzw. schon vorbei   // gespeicherte Meldungen kommen direkt nach dem Öffnen
     setTimeout(ready, 15000);
     liveES.onerror = () => { ready(); if(!isLiveOwner()){ liveErr = true; liveInfo(); } };   // beim Sender zeigt „Fehler“ nur Probleme beim Senden
   }
   liveInfo();
+}
+// Ablaufplan schon durchgelaufen? (Ende der letzten Station bzw. des letzten Punkts liegt in der Vergangenheit)
+function livePlanOver(){
+  const P = lastPlan; if(!P || !P.c || !P.base) return false;
+  const v = [...(P.c.arr || []), ...(P.c.leave || [])].filter(Number.isFinite); if(!v.length) return false;
+  return +at(P.base, Math.max(...v)) < Date.now();
 }
 function liveInfo(){
   syncRO();
@@ -3351,8 +3388,12 @@ function liveInfo(){
   let t = own ? (liveErr ? 'Live geteilt – Senden gerade nicht möglich, nächster Versuch bei der nächsten Änderung' : `Live geteilt – deine Verspätungen werden übertragen${at ? ` · zuletzt ${at}` : ''}`)
                 : (liveErr ? (liveGot ? `Live – Stand ${at} · Verbindung wird erneuert` : 'Live – keine Verbindung, wird erneut versucht') : liveGot ? `Live – Verspätungen aktuell · ${at}` : 'Live – noch keine Verspätung gemeldet');
   if(LIVE_DEMO) t = (own ? 'Live geteilt (Vorschau – nichts wird wirklich gesendet)' : 'Live – Zuschauer-Ansicht (Vorschau)') + (at && own ? ` · zuletzt ${at}` : '');
-  el.hidden = false; el.classList.toggle('err', liveErr && !LIVE_DEMO);
-  el.innerHTML = `<span class="ldot" aria-hidden="true"></span><span>${esc(t)}</span><span class="lbtns"><button type="button" id="liveSave" title="Unter „Gespeichert“ ablegen – später wieder aufrufen">${loadTpls().some(x => x.data && x.data.liveId === state.liveId) ? 'Speichern ✓' : 'Speichern'}</button><button type="button" id="liveStop">${own ? 'Beenden' : 'Nicht mehr folgen'}</button></span>`;
+  const off = !own && liveNone && !liveOver, over = !own && liveOver;
+  if(over) t = 'Live-Übertragung beendet';
+  else if(off) t = livePlanOver() ? 'Live-Übertragung beendet' : 'Live-Übertragung noch nicht begonnen';
+  try { const d = off ? 'off' : over ? 'end' : 'on'; if(liveInfo.d !== d){ liveInfo.d = d; renderTpls(); } } catch(e){}   // Punkt unter „Gespeichert“ mitziehen
+  el.hidden = false; el.classList.toggle('err', liveErr && !LIVE_DEMO && !off && !over); el.classList.toggle('off', off); el.classList.toggle('end', over);
+  el.innerHTML = `<span class="ldot" aria-hidden="true"></span><span>${esc(t)}</span><span class="lbtns">${own ? `<button type="button" id="liveSave" title="Unter „Gespeichert“ ablegen – später wieder aufrufen">${loadTpls().some(x => x.data && x.data.liveId === state.liveId) ? 'Speichern ✓' : 'Speichern'}</button>` : ''}<button type="button" id="liveStop">${own ? 'Beenden' : 'Nicht mehr folgen'}</button></span>`;
 }
 // Live-Übertragung direkt speichern (gleicher Eintrag wie unter „Gespeichert“; schon gespeichert: wird aktualisiert)
 document.addEventListener('click', e => {
@@ -3369,7 +3410,8 @@ document.addEventListener('click', e => {
   if(!e.target.closest('#liveStop')) return;
   if(LIVE_DEMO && liveDemoFollow){ liveDemoFollow = false; }   // Vorschau: Zuschauer-Ansicht beendet die nachgestellte Übertragung
   const own = isLiveOwner();
-  if(own){ try { LS.setItem('tpLiveOwn', JSON.stringify(liveOwned().filter(x => x !== state.liveId))); } catch(x){} }
+  if(own){ try { LS.setItem('tpLiveOwn', JSON.stringify(liveOwned().filter(x => x !== state.liveId))); } catch(x){}
+    if(!LIVE_DEMO){ clearTimeout(liveTimer); fetch(LIVE_HOST + liveTopic(state.liveId), {method: 'POST', body: JSON.stringify({v: 1, end: 1})}).catch(() => {}); } }   // Zuschauer: „Live-Übertragung beendet“ (roter Punkt)
   state.liveId = ''; liveEnd(); save(); liveConnect(); update();
   toast(own ? 'Live teilen beendet – Zuschauer sehen keine neuen Verspätungen mehr.' : 'Du folgst dem Plan nicht mehr live.');
 });
@@ -3472,7 +3514,7 @@ function liveDemoSet(f){
   $('ldHint').textContent = f ? 'Als Zuschauer: Der Plan lässt sich nur ansehen – Einstellungen und Verspätungen sind gesperrt, „Plan kopieren“ macht ihn zum eigenen. Verspätungen des Senders erscheinen automatisch.'
                               : 'Als Sender: Einstellungen sind gesperrt (bis auf neue Punkte, Route, Infos), Verspätungen trägst du wie gewohnt ein.';
   if(f && binMode) $('binBtn').click();
-  liveInfo(); update(); if($('sheet').open) renderStations();
+  liveInfo(); update(); renderTpls(); if($('sheet').open) renderStations();
 }
 document.addEventListener('click', e => { const b = e.target.closest('[data-ldv]'); if(b) liveDemoSet(b.dataset.ldv === 'f'); });
 $('ldClose').addEventListener('click', () => $('liveDemo').close());
@@ -3786,8 +3828,9 @@ $('prepBtn').addEventListener('click', () => {
 });
 
 /* Version und Änderungen – bei jeder neuen Version hier UND in sw.js (CACHE) anpassen */
-const APP_VERSION = '8.26';   // größere Änderung: erste Zahl +1 (z. B. 3.9 → 4.0), kleine Änderung: zweite Zahl +1 (3.9 → 3.10)
+const APP_VERSION = '8.27';   // größere Änderung: erste Zahl +1 (z. B. 3.9 → 4.0), kleine Änderung: zweite Zahl +1 (3.9 → 3.10)
 const CHANGES = [
+  ['8.27', '07.12.2026', ['Live-Zuschauer sehen am Punkt den Stand: grün = läuft, grau = noch nicht begonnen bzw. vorbei, rot = vom Sender beendet', 'Gespeicherte Live-Übertragungen zeigen denselben farbigen Punkt', 'Zuschauer: kein Speichern-Knopf in der Live-Zeile und kein Teilen bei verfolgten Übertragungen', 'Mitsende-Link mit Schlüssel statt „edit=1“ (ältere Mitsende-Links bitte neu teilen)']],
   ['8.26', '07.12.2026', ['Live: Stationen und Programmpunkte nachträglich einfügen, ohne andere anzufassen – „Zeit bis zur nächsten Station“ bzw. im Ablauf „Abstand vor diesem Punkt“ (sonst unter „Weitere Optionen“)', 'Live: geänderte Zeiten durch Entfall oder neue Stationen mit ursprünglicher Zeit durchgestrichen', '„Entfällt“: Aufenthalt und Verspätungen dort fallen weg, die neue Zeit bis zur nächsten Station lässt sich einstellen', 'Live-Übertragung speichern (auch direkt in der Live-Zeile) und zwischen gespeicherten Übertragungen wechseln', 'Namensvorschlag beim Speichern', 'Ohne feste Uhrzeit: Kopfzeile und Teilen-Text beziehen sich auf den Bezugspunkt', 'Vorschau im Chat: Speichern funktioniert wieder']],
   ['8.25', '06.12.2026', ['„Fest um“ auch ohne Uhrzeit: der Punkt wird zum Bezugspunkt – Zeiten davor als „vorher“, danach als „danach“', 'Informationen als „wichtig“ markierbar – sie stehen dann oben zwischen Ablauf und Fortschrittsbalken', 'Live-Übertragung ohne feste Uhrzeit: feste Uhrzeit lässt sich nachträglich setzen (alles andere bleibt gesperrt)', 'Live-Übertragung als Vorschau ausprobierbar (Ansicht als Sender oder Zuschauer)', 'Aushang: „ca.“-Uhrzeiten und verschobene Zeiten gekennzeichnet, besser lesbar im Dunkelmodus', 'Stabiler beim Einfügen von Punkten; Fehlermeldung, falls doch etwas schiefgeht']],
   ['8.24', '06.12.2026', ['Druck: Verkleinerung in vier Stufen – die schwächste Stufe mit den wenigsten Seiten wird gewählt', 'Druck: keine Überschneidung mehr zwischen Uhrzeit und „bis …“']],
