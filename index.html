@@ -110,6 +110,11 @@ h1{font:800 clamp(28px,4.6vw,44px)/1.05 "Red Hat Display",sans-serif;margin:0;te
 .icopick button{display:grid;place-items:center;width:36px;height:36px;padding:0;border:1.5px solid var(--line);border-radius:50%;background:var(--card);color:var(--ink);cursor:pointer}
 .icopick button svg{width:16px;height:16px}
 .icopick button[aria-checked=true]{border-color:var(--ink);background:var(--ink);color:var(--card)}
+.icopick button.more{display:none}.icopick.all button.more{display:grid}
+.icopick .icomore{width:auto;padding:0 12px;border-radius:999px;font:700 13px "Red Hat Display",sans-serif;color:var(--muted)}
+.icopick span small{font-weight:600;opacity:.8}
+.ttl .tico{display:inline-grid;place-items:center;width:1.05em;height:1.05em;margin-right:.35em;vertical-align:-.12em}.ttl .tico svg,#h-board .tico svg,.bdprint .tico svg{width:100%;height:100%}#h-board .tico{display:inline-grid;width:1em;height:1em;margin-right:.3em;vertical-align:-.1em}
+#titleIco .tnone{width:auto;padding:0 12px;border-radius:999px;font:700 13px "Red Hat Display",sans-serif}
 .icopick .sdot{width:8px;height:8px;border-radius:50%;background:currentColor}
 .toast{position:fixed;left:16px;right:16px;bottom:18px;margin:0 auto;width:fit-content;max-width:440px;box-sizing:border-box;z-index:50;display:flex;gap:12px;align-items:center;line-height:1.35;padding:10px 12px 10px 16px;border-radius:14px;background:#1d1f26;color:#fff;font-size:15px;box-shadow:0 8px 28px rgba(0,0,0,.3)}
 .toast span{flex:1 1 auto;min-width:0;font:500 15px/1.35 "Red Hat Text",sans-serif}
@@ -117,10 +122,13 @@ h1{font:800 clamp(28px,4.6vw,44px)/1.05 "Red Hat Display",sans-serif;margin:0;te
 .cardhead{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;margin-bottom:6px}
 h2{font:600 22px/1.2 "Red Hat Display",sans-serif;margin:0}
 .summary{color:var(--muted);font-size:15px;margin:0 0 16px}
-.notesbox{margin:14px 0 4px;padding:12px 14px;border-radius:14px;background:light-dark(#f4f1ea,#26272b);font-size:15px;line-height:1.45;overflow-wrap:anywhere}
+.notesbox{margin:14px 0 4px;padding:12px 14px;border-radius:14px;background:light-dark(#f4f1ea,#26272b);border:1px solid light-dark(#cbc3b1,#4a4c54);box-shadow:inset 0 0 0 .5px light-dark(#cbc3b1,#4a4c54);box-sizing:border-box;max-width:100%;font-size:15px;line-height:1.45;overflow-wrap:anywhere}
 .notesbox>:first-child{margin-top:0}.notesbox>:last-child{margin-bottom:0}
 .notesbox p{margin:0 0 .5em}.notesbox ul,.notesbox ol{margin:0 0 .5em;padding-left:1.3em}.notesbox h4{margin:.2em 0 .35em;font-size:16px}
 .notesbox a{color:inherit;text-decoration:underline}
+.notesbox .ntitle{display:block;margin-bottom:4px;font-size:13px;font-weight:800;color:var(--muted)}
+.lrow{display:flex;align-items:flex-end;justify-content:space-between;gap:10px}.lrow .lt{flex:1;font-weight:700;margin-bottom:6px;padding:0;display:block;font-size:15px}
+.clr{flex:none;min-height:28px;margin-bottom:6px;padding:0 11px;border:1.5px solid var(--line);border-radius:999px;background:none;color:var(--muted);font:700 12px "Red Hat Display",sans-serif;cursor:pointer}.clr:hover{color:var(--red);border-color:currentColor}.clr[hidden]{display:none}
 .ldtext{white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.4 inherit;background:light-dark(#f4f1ea,#26272b);border-radius:12px;padding:10px 12px;margin:8px 0;max-height:30vh;overflow:auto}
 .notesbox.imp{margin:4px 0 14px;background:light-dark(#fff3cd,#3a3214);border:2px solid light-dark(#e0b100,#c99a00)}
 .notesbox .imptag{display:block;font-size:12px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:light-dark(#8a5a00,#ffd23f);margin-bottom:4px}
@@ -165,6 +173,11 @@ h2{font:600 22px/1.2 "Red Hat Display",sans-serif;margin:0}
 /* Aushang (nur Programmpunkte, groß) */
 dialog.board{position:fixed;inset:0;width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:clamp(18px,4vw,48px);border:0;background:var(--bg);color:var(--ink);overflow:auto;box-sizing:border-box}
 dialog.board::backdrop{background:var(--bg)}
+.pshead{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:14px}.pshead h2{margin:0}.pshead .copy{margin:0}
+.psarea{padding:14px;border-radius:14px;background:light-dark(#d9d9dc,#111214);overflow:hidden}
+.pswrap{position:relative;margin:0 auto}.pspaper{position:absolute;left:0;top:0;width:210mm;background:#fff;box-shadow:0 4px 18px rgba(0,0,0,.25);transform-origin:0 0}
+.pspaper iframe{display:block;width:182mm;border:0;margin:14mm}
+.psbreak{position:absolute;left:0;right:0;border-top:2px dashed #e5483b;pointer-events:none}.psbreak span{position:absolute;right:6px;top:2px;font:700 11px "Red Hat Display",sans-serif;color:#e5483b;background:#fff;padding:0 4px}
 .bdhead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:12px 20px;margin-bottom:clamp(14px,3vh,30px)}
 .bdhead h2{margin:0;font:800 clamp(30px,6vw,64px)/1.05 "Red Hat Display",sans-serif;letter-spacing:-.01em}
 .bddate{margin:6px 0 0;color:var(--muted);font-size:clamp(16px,2.4vw,24px);font-weight:600}
@@ -556,6 +569,8 @@ details.more summary{cursor:pointer;font-weight:700;min-height:44px;display:flex
 .tpl .use.lv.off::before{background:#9a9ca3;box-shadow:none;animation:none}.tpl.cur.off{border-color:#9a9ca3}   /* wie beim Zuschauer: keine Meldung (mehr) */
 .tpl .use.lv.end::before{background:var(--red);box-shadow:none;animation:none}.tpl.cur.end{border-color:var(--red)}   /* vom Sender beendet */
 #tplMsg .tplgo{margin:6px 6px 0 0;min-height:32px;padding:0 12px;border:0;border-radius:999px;background:var(--soft);color:var(--ink);font:700 13px "Red Hat Display",sans-serif;cursor:pointer}
+.tpl .ren{display:grid;place-items:center;width:34px;color:var(--muted);border-left:1.5px solid var(--line)}.tpl .ren svg{width:15px;height:15px}.tpl .ren:hover{color:var(--ink);background:var(--soft)}
+.tpl .rin{width:12em;max-width:52vw;min-height:40px;padding:0 10px;border:0;background:var(--soft);color:var(--ink);font:700 15px "Red Hat Display",sans-serif;outline:none}
 .tpl .over,.tpl .shr{display:grid;place-items:center;width:38px;color:var(--muted);border-left:1.5px solid var(--line)}
 .tpl .over svg,.tpl .shr svg{width:17px;height:17px}
 .tpl .over:hover,.tpl .shr:hover{color:var(--ink);background:var(--soft)}
@@ -713,6 +728,7 @@ input[type=url].field::placeholder{color:light-dark(#b3b5bb,#6c6f77);opacity:1} 
     <button type="button" class="startbtn" id="startBtn" aria-pressed="false"></button></div></div>
    <p class="summary" id="summary"></p>
    <p class="liveinfo" id="liveInfo" hidden></p>
+   <a class="routebtn hide" id="placeLink" href="#" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Ort öffnen</a>
    <a class="routebtn hide" id="routeLink" href="#" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="19" r="2.5"/><circle cx="18" cy="5" r="2.5"/><path d="M8.5 19H16a3.5 3.5 0 0 0 0-7H8a3.5 3.5 0 0 1 0-7h7.5"/></svg>Route öffnen</a>
    <a class="routebtn hide" id="infoLink" href="#" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.5h.01"/></svg><span id="infoLinkTxt">Infos</span></a>
    <p class="warn hide" id="warn"></p>
@@ -725,13 +741,13 @@ input[type=url].field::placeholder{color:light-dark(#b3b5bb,#6c6f77);opacity:1} 
     <div class="dragtip hide" id="dragTip" aria-live="polite"></div>
     <ol class="plan" id="plan"></ol>
    </div>
+   <div class="ninfo"><div class="notesbox hide" id="notesBox"></div><div class="qrs printonly" id="qrs"></div></div>   <!-- Druck: QR-Codes für Route/Info neben den Informationen -->
    <div class="split" id="split" aria-label="Aufteilung der Zeit">
     <div class="sbw"><div class="sbar" id="sbar"></div><div class="sfr" id="sfr" aria-hidden="true"></div><div class="sticks" id="sticks" aria-hidden="true"></div><span class="snow hide" id="snow" title="Jetzt"></span></div>
     <div class="saxis" id="saxis" aria-hidden="true"></div>
     <div class="sleg" id="sleg"></div>
     <p class="stotal" id="stotal"></p>
    </div>
-   <div class="ninfo"><div class="notesbox hide" id="notesBox"></div><div class="qrs printonly" id="qrs"></div></div>   <!-- Druck: QR-Codes für Route/Info neben den Informationen -->
   </section>
 
   <section class="card notecard" aria-labelledby="h-note">
@@ -760,6 +776,10 @@ input[type=url].field::placeholder{color:light-dark(#b3b5bb,#6c6f77);opacity:1} 
 </dialog>
 
 <!-- Hinweis: In Home-Bildschirm-Web-Apps auf iPhone/iPad kann Apple nicht drucken -->
+<dialog class="board psim" id="printSim" aria-labelledby="h-psim">   <!-- Vorschau (Chat/lokal): so sähe der Ausdruck aus -->
+ <div class="pshead"><div><h2 id="h-psim">Druckvorschau</h2><p class="hint" id="psInfo"></p></div><div class="copy"><button type="button" class="btn dark" id="psPrint">Drucken</button><button type="button" class="btn ghost" id="psClose">Schließen</button></div></div>
+ <div class="psarea" id="psArea"></div>
+</dialog>
 <dialog class="popup" id="iosPrint" aria-labelledby="h-iosprint">
  <h2 id="h-iosprint">Drucken über Teilen</h2>
  <p>Als App vom Home-Bildschirm lässt Apple den Drucken-Dialog nicht zu. So geht es trotzdem:</p>
@@ -826,16 +846,6 @@ input[type=url].field::placeholder{color:light-dark(#b3b5bb,#6c6f77);opacity:1} 
    <button type="button" class="btn dark" id="lockStop">Live-Übertragung beenden</button>
   </div>
   <button type="button" class="btn ghost clipbtn" id="clipBtn">📋 Plan aus Zwischenablage öffnen</button>
-  <fieldset class="sec">
-   <legend>Was planst du?</legend>
-   <div class="seg">
-    <label><input type="radio" name="planMode" value="w" checked><span>🚗 Weg</span></label>
-    <label><input type="radio" name="planMode" value="a"><span>📋 Ablauf</span></label>
-   </div>
-   <p class="hint" id="modeHint"></p>
-   <div class="tpls exl hide" id="exList"></div>
-  </fieldset>
-
   <details class="sec tpldet" id="tplDet">
    <summary class="lt">Gespeichert <span class="opt" id="tplCount"></span></summary>
    <div class="tpls" id="tplList"></div>
@@ -847,9 +857,20 @@ input[type=url].field::placeholder{color:light-dark(#b3b5bb,#6c6f77);opacity:1} 
    <p class="hint hide" id="tplMsg" aria-live="polite"></p>
   </details>
 
+  <fieldset class="sec">
+   <legend>Was planst du?</legend>
+   <div class="seg">
+    <label><input type="radio" name="planMode" value="w" checked><span>🚗 Weg</span></label>
+    <label><input type="radio" name="planMode" value="a"><span>📋 Ablauf</span></label>
+   </div>
+   <p class="hint" id="modeHint"></p>
+   <div class="tpls exl hide" id="exList"></div>
+  </fieldset>
+
   <div class="sec">
    <label class="lt" for="title">Titel <span class="opt">(optional)</span></label>
    <input type="text" class="field" id="title" placeholder="z. B. Zahnarzt oder Elternabend" maxlength="60" autocomplete="off">
+   <div class="icopick" id="titleIco" role="radiogroup" aria-label="Symbol zum Titel"></div>
   </div>
 
 
@@ -894,13 +915,15 @@ input[type=url].field::placeholder{color:light-dark(#b3b5bb,#6c6f77);opacity:1} 
   </div>
 
   <div class="sec">
-   <label class="lt" for="route">Link zur Route <span class="opt">(optional – aus der Karten-App über „Teilen“ kopieren)</span></label>
+   <div class="lrow"><label class="lt" for="place">Link zum Ort <span class="opt">(optional – z. B. Adresse oder Ort aus der Karten-App über „Teilen“)</span></label><button type="button" class="clr" data-clr="place" hidden>Leeren</button></div>
+   <input type="url" class="field" id="place" placeholder="https://..." autocomplete="off" spellcheck="false" inputmode="url">
+   <div class="lrow" style="margin-top:12px"><label class="lt" for="route">Link zur Route <span class="opt">(optional – aus der Karten-App über „Teilen“ kopieren)</span></label><button type="button" class="clr" data-clr="route" hidden>Leeren</button></div>
    <input type="url" class="field" id="route" placeholder="https://..." autocomplete="off" spellcheck="false" inputmode="url">
-   <label class="lt" for="link" style="margin-top:12px">Link für Infos <span class="opt">(optional, z. B. Einladung, Spielplan, Webseite)</span></label>
+   <div class="lrow" style="margin-top:12px"><label class="lt" for="link">Link für Infos <span class="opt">(optional, z. B. Einladung, Spielplan, Webseite)</span></label><button type="button" class="clr" data-clr="link" hidden>Leeren</button></div>
    <input type="url" class="field" id="link" placeholder="https://..." autocomplete="off" spellcheck="false" inputmode="url">
    <input type="text" class="field" id="linkName" placeholder="Wofür ist der Link? z. B. Einladung" maxlength="40" style="margin-top:6px">
-   <p class="hint">Beide Links erscheinen beim Drucken auch als QR-Code.</p>
-   <label class="lt" for="notes" style="margin-top:12px">Informationen <span class="opt">(optional)</span></label>
+   <p class="hint">Die Links erscheinen beim Drucken auch als QR-Code.</p>
+   <div class="lrow" style="margin-top:12px"><label class="lt" for="notes">Informationen <span class="opt">(optional)</span></label><button type="button" class="clr" data-clr="notes" hidden>Leeren</button></div>
    <div class="ntools" role="toolbar" aria-label="Formatierung">
     <button type="button" data-fmt="b" title="Fett (**Text**)"><b>F</b></button><button type="button" data-fmt="i" title="Kursiv (*Text*)"><i>K</i></button><button type="button" data-fmt="s" title="Durchgestrichen (~~Text~~)"><s>D</s></button><button type="button" data-fmt="h" title="Überschrift (# Text)">Ü</button><button type="button" data-fmt="ul" title="Aufzählung (- Text)">•</button><button type="button" data-fmt="ol" title="Nummerierte Liste (1. Text)">1.</button>
    </div>
@@ -980,7 +1003,7 @@ function autoCheck(c){
 }
 /* Ablauf: „Weitere Optionen“ (ca., Tag, bis, Schließt an) – offen, wenn dort etwas eingestellt ist oder selbst aufgeklappt */
 const advMap = new WeakMap();
-const advSet = s => !!(s.untilCa || +s.day || s.until || s.snap || (!am() && (s.buf || (s.exact && EXACTOK(s.type)) || (s.early && (s.why || s.whyx)))));
+const advSet = s => !!((iconAdv(s.type) && ownIcon(s) !== null) || s.untilCa || +s.day || s.until || s.snap || (!am() && (s.buf || (s.exact && EXACTOK(s.type)) || (s.early && (s.why || s.whyx)))));
 const advOn = s => advMap.has(s) ? advMap.get(s) : advSet(s);
 const advBtn = s => `<button type="button" class="advbtn" data-act="adv" aria-expanded="${advOn(s)}">${advOn(s) ? 'Weniger Optionen ▴' : 'Weitere Optionen ▾'}</button>`;
 /* Ablauf: „Schließt an“ – an den Punkt davor ('p') oder an den Punkt danach ('n'); Voreinstellung: Orga → danach, sonst davor */
@@ -1030,16 +1053,24 @@ const TICON = {go:'➡️', prep:'⏰', dest:'🏁', arrive:'🏁', termin:'🏁
 const TDOT = {go:'go', termin:'flag', start:'play', back:'home', pickup:'person', dropoff:'drop', meet:'meet', transit:'bus', depart:'bus', flight:'plane', arrival:'land', pause:'cup', aprep:'check', mark:'cal', way:'car', end:'flag'};   // Symbol im Kreis des Fortschrittsbalkens
 // Mit einer Zeile „Ankommen“ davor bekommt diese die Flagge und der Termin selbst ein Kalender-Symbol; der Beginn hat immer das Play-Symbol
 /* wählbare Symbole: „Individuell“ alle, „Ankunft“ Pfeil auf Strich oder Zielflagge (Reihenfolge = Nummer im Link, nicht umsortieren) */
-const ICON_KEYS = ['', 'flag', 'land', 'go', 'cal', 'play', 'bus', 'plane', 'cup', 'person', 'drop', 'meet', 'home', 'star', 'cart', 'ball', 'book', 'heart', 'pin', 'check', 'tools', 'cook', 'food', 'mic', 'music', 'party', 'camera', 'gift', 'car', 'dot', 'train', 'ship', 'bike', 'walk', 'bag', 'glass', 'church', 'cake', 'hanger', 'shower', 'bed', 'rings', 'balloon', 'clock', 'shirt', 'tree', 'rings2'];   // neue Symbole nur hinten anfügen (Nummer steht im Link)
-const ICON_NAME = {'':'kleiner Punkt', flag:'Zielflagge', land:'Pfeil auf Strich', go:'Pfeil', cal:'Kalender', play:'Start', bus:'Bus', plane:'Flugzeug', cup:'Tasse', person:'Person', drop:'Winken', meet:'Treffen', home:'Haus', star:'Stern', cart:'Einkaufen', ball:'Sport', book:'Buch', heart:'Herz', pin:'Ort', check:'Haken', tools:'Werkzeug', cook:'Kochen', food:'Essen', mic:'Mikrofon', music:'Musik', party:'Feier', camera:'Foto', gift:'Geschenk', car:'Auto', dot:'kleiner Punkt', train:'Zug', ship:'Schiff/Fähre', bike:'Fahrrad', walk:'zu Fuß', bag:'Koffer', glass:'Sektglas', church:'Kirche', cake:'Kuchen', hanger:'Kleiderbügel', shower:'Dusche', bed:'Bett', rings:'Ringe', balloon:'Luftballon', clock:'Uhr', shirt:'Kleidung', tree:'Baum/Natur', rings2:'Eheringe'};
-const AICONS = ['dot', 'check', 'cart', 'tools', 'cook', 'food', 'cake', 'cup', 'glass', 'meet', 'person', 'mic', 'music', 'party', 'balloon', 'camera', 'gift', 'rings', 'rings2', 'church', 'star', 'heart', 'play', 'cal', 'clock', 'flag', 'car', 'walk', 'home', 'pin', 'book', 'ball', 'tree', 'shower', 'shirt', 'hanger', 'bed'];
+const ICON_KEYS = ['', 'flag', 'land', 'go', 'cal', 'play', 'bus', 'plane', 'cup', 'person', 'drop', 'meet', 'home', 'star', 'cart', 'ball', 'book', 'heart', 'pin', 'check', 'tools', 'cook', 'food', 'mic', 'music', 'party', 'camera', 'gift', 'car', 'dot', 'train', 'ship', 'bike', 'walk', 'bag', 'glass', 'church', 'cake', 'hanger', 'shower', 'bed', 'rings', 'balloon', 'clock', 'shirt', 'tree', 'rings2', 'stall', 'film', 'pipe', 'theater', 'swim', 'doctor', 'school', 'work', 'paw', 'beer', 'pizza', 'sun', 'snow', 'dice', 'museum', 'ticket'];   // neue Symbole nur hinten anfügen (Nummer steht im Link)
+const ICON_NAME = {'':'kleiner Punkt', flag:'Zielflagge', land:'Pfeil auf Strich', go:'Pfeil', cal:'Kalender', play:'Start', bus:'Bus', plane:'Flugzeug', cup:'Tasse', person:'Person', drop:'Winken', meet:'Treffen', home:'Haus', star:'Stern', cart:'Einkaufen', ball:'Sport', book:'Buch', heart:'Herz', pin:'Ort', check:'Haken', tools:'Werkzeug', cook:'Kochen', food:'Essen', mic:'Mikrofon', music:'Musik', party:'Feier', camera:'Foto', gift:'Geschenk', car:'Auto', dot:'kleiner Punkt', train:'Zug', ship:'Schiff/Fähre', bike:'Fahrrad', walk:'zu Fuß', bag:'Koffer', glass:'Sektglas', church:'Kirche', cake:'Kuchen', hanger:'Kleiderbügel', shower:'Dusche', bed:'Bett', rings:'Ringe', balloon:'Luftballon', clock:'Uhr', shirt:'Kleidung', tree:'Baum/Natur', rings2:'Eheringe', stall:'Weihnachtsmarkt / Marktstand', film:'Kino', pipe:'Pfeife', theater:'Theater', swim:'Schwimmen', doctor:'Arzt', school:'Schule', work:'Arbeit', paw:'Haustier', beer:'Bier', pizza:'Pizza', sun:'Sonne / Ausflug', snow:'Schnee / Winter', dice:'Spiele', museum:'Museum', ticket:'Eintrittskarte'};
+const AICONS = ['dot', 'check', 'cart', 'tools', 'cook', 'food', 'cake', 'cup', 'glass', 'meet', 'person', 'mic', 'music', 'party', 'balloon', 'camera', 'gift', 'rings', 'rings2', 'church', 'star', 'heart', 'play', 'cal', 'clock', 'flag', 'car', 'walk', 'home', 'pin', 'book', 'ball', 'tree', 'shower', 'shirt', 'hanger', 'bed', 'stall', 'film', 'theater', 'museum', 'ticket', 'beer', 'pizza', 'dice', 'sun', 'snow', 'swim', 'paw', 'pipe', 'school', 'work', 'doctor'];
 const ADEF = {depart:'bus', aprep:'check', task:'dot', mark:'cal', way:'car', end:'flag', pause:'cup'};   // voreingestelltes Symbol im Ablauf
-const defIcon = t => t === 'arrival' ? 'land' : ADEF[t] || '';
+const defIcon = t => t === 'arrival' ? 'land' : ADEF[t] || (t !== 'custom' && TDOT[t]) || '';
 const DEPICONS = ['bus', 'train', 'car', 'ship', 'bike', 'walk', 'plane', 'bag', 'meet', 'person', 'go', 'pin', 'flag', 'home'];   // Symbole für „Abfahrt“
-const ICON_EMO = {bus:'🚌', train:'🚆', car:'🚗', ship:'⛴️', bike:'🚲', walk:'🚶', plane:'✈️', bag:'🧳', meet:'🤝', person:'🙋', go:'➡️', pin:'📍', flag:'🏁', home:'🏠', land:'🛬', cal:'📅', play:'▶️', cup:'☕', drop:'👋', star:'⭐', cart:'🛒', ball:'⚽', book:'📖', heart:'❤️', check:'✅', tools:'🔧', cook:'🍳', food:'🍽️', mic:'🎤', music:'🎵', party:'🎉', camera:'📷', gift:'🎁', glass:'🥂', church:'⛪', cake:'🎂', hanger:'🧥', shower:'🚿', bed:'🛏️', rings:'💍', balloon:'🎈', clock:'🕒', shirt:'👕', tree:'🌳', rings2:'💍'};   // Symbole im Text zum Kopieren
+const ICON_EMO = {bus:'🚌', train:'🚆', car:'🚗', ship:'⛴️', bike:'🚲', walk:'🚶', plane:'✈️', bag:'🧳', meet:'🤝', person:'🙋', go:'➡️', pin:'📍', flag:'🏁', home:'🏠', land:'🛬', cal:'📅', play:'▶️', cup:'☕', drop:'👋', star:'⭐', cart:'🛒', ball:'⚽', book:'📖', heart:'❤️', check:'✅', tools:'🔧', cook:'🍳', food:'🍽️', mic:'🎤', music:'🎵', party:'🎉', camera:'📷', gift:'🎁', glass:'🥂', church:'⛪', cake:'🎂', hanger:'🧥', shower:'🚿', bed:'🛏️', rings:'💍', balloon:'🎈', clock:'🕒', shirt:'👕', tree:'🌳', rings2:'💍', stall:'🎪', film:'🎬', pipe:'💨', theater:'🎭', swim:'🏊', doctor:'🩺', school:'🏫', work:'💼', paw:'🐾', beer:'🍺', pizza:'🍕', sun:'☀️', snow:'❄️', dice:'🎲', museum:'🏛️', ticket:'🎟️'};   // Symbole im Text zum Kopieren
 const tIco = s => s.type === 'depart' ? depEmo(s) : (ownIcon(s) && ICON_EMO[ownIcon(s)]) || TICON[s.type];   // gewähltes Symbol auch im Text
 const depEmo = s => ICON_EMO[ownIcon(s) || 'bus'] || '🚌';   // Abfahrt: Emoji passend zum gewählten Symbol
-const iconChoices = t => t === 'custom' ? ICON_KEYS : t === 'depart' ? DEPICONS : t === 'arrival' ? ['land', 'flag'] : AT(t) || (t === 'pause' && am()) ? AICONS : null;
+const iconChoices = t => t === 'custom' ? ICON_KEYS : t === 'depart' ? DEPICONS : t === 'arrival' ? ['land', 'flag'] : AT(t) || (t === 'pause' && am()) ? AICONS : t && t !== 'prep' && TLABEL[t] ? ICON_PRE : null;
+const ICON_PRE = ICON_KEYS.filter(k => k !== '');   // vorgegebene Kategorien: „kein eigenes Symbol“ = leer, kleiner Punkt über 'dot'
+const iconAdv = t => t !== 'custom' && t !== 'depart' && t !== 'arrival' && !(AT(t) || (t === 'pause' && am()));   // vorgegebene Kategorien: Symbol nur unter „Weitere Optionen“ (überschreibt das Standardsymbol)
+function icoPick(s){   // Symbolauswahl; lange Listen erst mit „mehr anzeigen“ vollständig
+  const ch = iconChoices(s.type), cur = ownIcon(s) ?? defIcon(s.type), long = ch.length > 16;
+  const top = new Set(ch.filter(k => ICON_TOP.has(k)).slice(0, 16)); top.add(cur); top.add(defIcon(s.type));
+  return `<div class="icopick${iconAdv(s.type) ? ' adv' : ''}" role="radiogroup" aria-label="Symbol im Fortschrittsbalken"><span>Symbol${iconAdv(s.type) ? ' <small>(statt Standard)</small>' : ''}</span>${ch.map(k => `<button type="button" data-ico="${k}" role="radio" aria-checked="${cur === k}" title="${ICON_NAME[k]}" aria-label="${ICON_NAME[k]}"${long && !top.has(k) ? ' class="more"' : ''}>${k && k !== 'dot' ? DOT_ICONS[k] : '<i class="sdot"></i>'}</button>`).join('')}${long ? '<button type="button" class="icomore" data-act="icomore" aria-expanded="false">mehr anzeigen</button>' : ''}</div>`;
+}
+const ICON_TOP = new Set(['', 'dot', 'flag', 'home', 'cal', 'star', 'pin', 'check', 'cart', 'cook', 'food', 'cup', 'glass', 'meet', 'person', 'music', 'party', 'gift', 'car', 'bus', 'train', 'walk', 'land', 'go', 'play']);   // vor „mehr anzeigen“
 const ownIcon = s => { const ch = iconChoices(s.type); return ch && ch.includes(s.icon) && s.icon !== defIcon(s.type) ? s.icon : null; };
 const dotFor = (s, arrRow) => ownIcon(s) !== null ? (ownIcon(s) === 'dot' ? '' : ownIcon(s)) : arrRow && (s.type === 'termin' || s.type === 'dest' || s.type === 'arrive') ? 'cal' : (TDOT[s.type] || (s.type === 'dest' || s.type === 'arrive' ? 'flag' : ''));
 const TPH = {go:'Beschreibung (optional), z. B. von zu Hause, vom Büro', prep:'Beschreibung (optional), z. B. Anziehen – ersetzt „Vorbereiten“', termin:'Beschreibung (optional), z. B. Zahnarzt', start:'Beschreibung (optional), z. B. Elternabend', stop:'Beschreibung (optional), z. B. Bäcker',
@@ -1157,17 +1188,15 @@ const PREP_IDEAS = ['Aufstehen','Fertig machen','Anziehen','Duschen','Frühstüc
 const ideaList = s => (s.desc || '').split(',').map(x => x.trim()).filter(Boolean);
 const nextHour = () => { const d = new Date(); return pad((d.getHours() + 2) % 24) + ':00'; };
 const vMin = num => num > 0 && num <= 240 ? num : num > 1000 && num <= 1240 ? 1000 - num : 0;   // Link-Wert → Minuten (negativ = früher)
-const freshPlan = (mode = '') => mode === 'a' ? exPlan('leer') : ({date:'', title:'', notes:'', notesImp:false, route:'', link:'', linkName:'', rep:'', repDays:0, showPrep:true, losLate:0, mode:'',
+const freshPlan = (mode = '') => mode === 'a' ? exPlan('leer') : ({date:'', title:'', titleIcon:'', notes:'', notesImp:false, route:'', place:'', link:'', linkName:'', rep:'', repDays:0, showPrep:true, losLate:0, mode:'',
   stations:[station({type:'prep', stay:15}), station({type:'termin', fixed:true, time:nextHour(), after:30})]});
 /* Beispiele für den Ablauf – bewusst allgemein gehalten */
 const EXAMPLES = {
   leer: ['Leerer Ablauf', '', () => [{type:'mark', desc:'Beginn', fixed:true, time:nextHour()}, {type:'task', stay:60}, {type:'end'}]],
   feier: ['Feier / Fest', 'Feier', () => [
-    {type:'aprep', desc:'Einkaufen', stay:60, icon:'cart'}, {type:'aprep', desc:'Essen vorbereiten', stay:90, icon:'cook'},
-    {type:'aprep', desc:'Dekorieren', stay:30, icon:'party', par:true}, {type:'aprep', desc:'Tisch decken', stay:20, icon:'food'},
-    {type:'aprep', desc:'Fertig machen', stay:30, icon:'person'}, {type:'mark', desc:'Gäste kommen', fixed:true, time:'18:00', icon:'meet'},
-    {type:'task', desc:'Begrüßung & Getränke', stay:30, icon:'party'}, {type:'task', desc:'Essen', stay:60, stayCa:true, icon:'food'},
-    {type:'task', desc:'Feiern', stay:180, stayCa:true, icon:'music'}, {type:'end', desc:'Ende'}]],
+    {type:'task', desc:'Tisch decken und Vorbereitungen', stay:60, icon:'food', snap:'n'}, {type:'task', desc:'Essen vorbereiten', stay:90, icon:'cook', snap:'n'},
+    {type:'task', desc:'Fertig machen', stay:30, icon:'person', snap:'n'}, {type:'task', desc:'Gäste kommen', fixed:true, time:'18:00', stay:20, icon:'meet'},
+    {type:'task', desc:'Essen', stay:60, stayCa:true, icon:'food'}, {type:'task', desc:'Feiern', stay:180, stayCa:true, icon:'music'}, {type:'end', desc:'Ende'}]],
   vst: ['Veranstaltung', 'Veranstaltung', () => [
     {type:'aprep', desc:'Aufbau', stay:60, icon:'tools'}, {type:'aprep', desc:'Technik prüfen', stay:20, icon:'mic', par:true},
     {type:'task', desc:'Einlass', stay:30, icon:'meet'}, {type:'mark', desc:'Beginn', fixed:true, time:'10:00', icon:'play'},
@@ -1175,7 +1204,7 @@ const EXAMPLES = {
     {type:'pause', desc:'', stay:15}, {type:'task', desc:'Programmteil 2', stay:45, stayCa:true, icon:'star'},
     {type:'task', desc:'Abschluss', stay:10, icon:'mic'}, {type:'aprep', desc:'Abbau', stay:45, icon:'tools'}, {type:'end', desc:'Ende'}]]
 };
-const exPlan = key => ({date:'', title: EXAMPLES[key][1], notes:'', notesImp:false, route:'', link:'', linkName:'', rep:'', repDays:0, showPrep:true, losLate:0, mode:'a', stations: EXAMPLES[key][2]().map(o => station(o))});
+const exPlan = key => ({date:'', title: EXAMPLES[key][1], titleIcon:'', notes:'', notesImp:false, route:'', place:'', link:'', linkName:'', rep:'', repDays:0, showPrep:true, losLate:0, mode:'a', stations: EXAMPLES[key][2]().map(o => station(o))});
 
 /* Alte Einstellungen (vor den Stationen) umwandeln */
 function migrate(L){
@@ -1282,7 +1311,8 @@ function encode(){
   const RC = {d:1, wd:2, w:3, m:4, y:5};
   if(RC[state.rep]){ t.push('w' + RC[state.rep]); if(state.rep === 'w' && state.repDays) t.push('k' + state.repDays); }
   if(state.icons) t.push('i1');
-  if(state.route || state.link) t.push('r' + ((state.route ? 1 : 0) | (state.link ? 2 : 0)));   // 1 Route, 2 Info-Link
+  if(state.titleIcon && ICON_KEYS.includes(state.titleIcon)) t.push('i' + (1000 + ICON_KEYS.indexOf(state.titleIcon)));
+  if(state.route || state.link || state.place) t.push('r' + ((state.route ? 1 : 0) | (state.link ? 2 : 0) | (state.place ? 4 : 0)));   // 1 Route, 2 Info-Link, 4 Ort
   { const tw = (state.stations.some(s => s.early && s.whyx && s.whyx.trim()) ? 1 : 0) + ((state.notes || '').trim() ? 2 : 0) + ((state.notes || '').trim() && state.notesImp ? 4 : 0); if(tw) t.push('t' + tw); }   // 1 eigene Gründe, 2 Informationen, 4 wichtig
   if(state.stations.some(s => s.info && s.info.trim())) t.push('l1');
   const code = t.join('');
@@ -1290,8 +1320,8 @@ function encode(){
   // eigene Gründe: hinter den Beschreibungen, angezeigt durch t1 (dann stehen alle Beschreibungen vollständig davor)
   const ownWhy = state.stations.some(s => s.early && s.whyx && s.whyx.trim());
   const ownInfo = state.stations.some(s => s.info && s.info.trim());
-  const extra = [state.title, ...(state.route ? [state.route] : []), ...(state.link ? [state.link, state.linkName || ''] : []), ...state.stations.map(s => s.desc), ...(ownWhy ? state.stations.map(s => s.early ? s.whyx || '' : '') : []), ...(ownInfo ? state.stations.map(s => s.info || '') : []), ...((state.notes || '').trim() ? [state.notes.trim()] : [])];
-  const keep = (state.route ? 2 : 1) + (state.link ? 2 : 0) + (ownWhy ? state.stations.length : 0) + (ownInfo ? state.stations.length : 0) + ((state.notes || '').trim() ? state.stations.length + 1 : 0);   // mit Informationen: alles bis dahin behalten
+  const extra = [state.title, ...(state.route ? [state.route] : []), ...(state.link ? [state.link, state.linkName || ''] : []), ...(state.place ? [state.place] : []), ...state.stations.map(s => s.desc), ...(ownWhy ? state.stations.map(s => s.early ? s.whyx || '' : '') : []), ...(ownInfo ? state.stations.map(s => s.info || '') : []), ...((state.notes || '').trim() ? [state.notes.trim()] : [])];
+  const keep = (state.route ? 2 : 1) + (state.link ? 2 : 0) + (state.place ? 1 : 0) + (ownWhy ? state.stations.length : 0) + (ownInfo ? state.stations.length : 0) + ((state.notes || '').trim() ? state.stations.length + 1 : 0);   // mit Informationen: alles bis dahin behalten
   while(extra.length > keep && !String(extra[extra.length-1]).trim()) extra.pop();
   return extra.some(x => String(x).trim()) ? code + '.' + extra.map(enc).join('.') : code;
 }
@@ -1300,8 +1330,8 @@ function decode(text){
   const m = text.match(/(?<![a-z])zt((?:-?[a-z]\d+)+)/i);
   if(!m) return false;
   const toks = [...m[1].toLowerCase().replace(/-/g,'').matchAll(/([a-z])(\d+)/g)].map(x => [x[1], x[2], parseInt(x[2], 10)]);
-  const n = {date:'', title:'', notes:'', notesImp:false, route:'', link:'', linkName:'', icons:false, buffer:'', rep:'', repDays:0, losLate:0, mode:''};
-  let hasRoute = false, hasLink = false, hasOwnWhy = false, hasInfo = false, hasNotes = false, S = [];
+  const n = {date:'', title:'', titleIcon:'', notes:'', notesImp:false, route:'', place:'', link:'', linkName:'', icons:false, buffer:'', rep:'', repDays:0, losLate:0, mode:''};
+  let hasRoute = false, hasLink = false, hasPlace = false, hasOwnWhy = false, hasInfo = false, hasNotes = false, S = [];
   const common = (k, v, num) => {
     if(k === 'p' && num >= 0 && num <= 600) n.prep = v;   // ältere Links: Vorbereitungszeit
     else if(k === 'm'){ n.showPrep = v !== '0' && v !== '3'; if(v === '2' || v === '3') n.mode = 'a'; }
@@ -1309,8 +1339,9 @@ function decode(text){
     else if(k === 'w' && num >= 1 && num <= 5) n.rep = ['', 'd', 'wd', 'w', 'm', 'y'][num];
     else if(k === 'k' && num >= 1 && num <= 127) n.repDays = num;
     else if(k === 'd' && /^20\d\d(0[1-9]|1[0-2])(0[1-9]|[12]\d|3[01])$/.test(v)) n.date = `${v.slice(0,4)}-${v.slice(4,6)}-${v.slice(6)}`;
+    else if(k === 'i' && num >= 1000 && num < 1000 + ICON_KEYS.length) n.titleIcon = ICON_KEYS[num - 1000];   // Symbol zum Titel
     else if(k === 'i') n.icons = v === '1';
-    else if(k === 'r' && num >= 1 && num <= 3){ hasRoute = !!(num & 1); hasLink = !!(num & 2); }
+    else if(k === 'r' && num >= 1 && num <= 7){ hasRoute = !!(num & 1); hasLink = !!(num & 2); hasPlace = !!(num & 4); }
     else if(k === 't' && num >= 1 && num <= 7){ hasOwnWhy = !!(num & 1); hasNotes = !!(num & 2); n.notesImp = !!(num & 4); }
     else if(k === 'l') hasInfo = v === '1';
     else if(k === 'g' && num > 0 && num <= 120) n.buffer = 'm' + num;
@@ -1369,6 +1400,7 @@ function decode(text){
     n.title = (segs.shift() || '').slice(0, 60);
     if(hasRoute) n.route = cleanRoute(segs.shift() || '');
     if(hasLink){ n.link = cleanRoute(segs.shift() || ''); n.linkName = (segs.shift() || '').slice(0, 40); }
+    if(hasPlace) n.place = cleanRoute(segs.shift() || '');
     segs.slice(0, S.length).forEach((d, i) => { S[i].desc = d.slice(0, 40); });
     if(hasOwnWhy) segs.slice(S.length, 2 * S.length).forEach((d, i) => { S[i].whyx = d.slice(0, 40); });
     if(hasInfo){ const o = (hasOwnWhy ? 2 : 1) * S.length; segs.slice(o, o + S.length).forEach((d, i) => { S[i].info = d.slice(0, 120); }); }
@@ -1694,6 +1726,8 @@ function prvOk(i){ const S = state.stations; return prvBase(i) && liveLock() && 
 function prvSync(i){ return prvBase(i) && !state.liveId; }
 function prvVal(i){ const S = state.stations, s = S[i]; return s.prevGap !== undefined && s.prevGap !== null && s.prevGap !== '' ? +s.prevGap : (+S[i-1].before || 0); }
 function nxtVal(i){ const S = state.stations, s = S[i]; return s.nextAfter !== undefined && s.nextAfter !== null && s.nextAfter !== '' ? +s.nextAfter : (+S[i+1].after || 0); }
+/* Rückweg: summierte Wegzeit aller Wege davor (inkl. Fahrzeiten) */
+function backDef(i){ let w = 0; state.stations.slice(0, i).forEach(x => { if(x.type === 'prep' || x.type === 'back' || x.cancel) return; w += (+x.after || 0) + (TRS(x.type) && x.rdur ? +x.rdur || 0 : 0); }); return Math.min(w, 1440); }
 function renderStations(){
   const S = state.stations;
   $('stations').innerHTML = S.map((s, i) => `
@@ -1715,7 +1749,7 @@ function renderStations(){
     </div>
     <input type="text" class="field desc" data-f="desc" value="${esc(s.desc)}" placeholder="${TPH[s.type] || 'Beschreibung (optional)'}" maxlength="40" aria-label="Beschreibung von Station ${i+1}">
     <input type="text" class="field desc info" data-f="info" value="${esc(s.info || '')}" placeholder="Details (optional), z. B. Adresse, Raum, Ansprechpartner" maxlength="120" aria-label="Details zu Station ${i+1}">
-    ${iconChoices(s.type) ? `<div class="icopick" role="radiogroup" aria-label="Symbol im Fortschrittsbalken"><span>Symbol</span>${iconChoices(s.type).map(k => { const on = (ownIcon(s) ?? defIcon(s.type)) === k; return `<button type="button" data-ico="${k}" role="radio" aria-checked="${on}" title="${ICON_NAME[k]}" aria-label="${ICON_NAME[k]}">${k && k !== 'dot' ? DOT_ICONS[k] : '<i class="sdot"></i>'}</button>`; }).join('')}</div>` : ''}
+    ${iconChoices(s.type) ? icoPick(s) : ''}
     <div class="st2">
      ${AT(s.type) || (am() && s.type === 'pause') ? aBody(s, i) : `<div class="fxrow"><label class="fx"><input type="checkbox" data-f="fixed"${s.fixed ? ' checked' : ''}> ${DEP(s.type) ? depWord(s.type) : 'Fest um'}</label><label class="ca fca"><input type="checkbox" data-f="timeCa"${s.timeCa ? ' checked' : ''}${s.fixed ? '' : ' disabled'}>ca.</label><span class="tbox"><input type="time" data-f="time" step="300" value="${esc(s.time)}"${s.fixed ? '' : ' disabled'} aria-label="Feste Uhrzeit von Station ${i+1}"></span>${s.fixed ? `<span class="fx bis adv">Tag</span><span class="adv"></span><span class="tbox adv"><select data-f="day" aria-label="Tag der festen Uhrzeit">${dayOpts(s.day)}</select></span>` : ''}${s.fixed && UNTILOK(s.type) ? `<span class="fx bis adv">bis</span><label class="ca fca adv"><input type="checkbox" data-f="untilCa"${s.untilCa ? ' checked' : ''}${s.until ? '' : ' disabled'}>ca.</label><span class="tbox adv"><input type="time" data-f="until" step="300" value="${esc(s.until || '')}" aria-label="Ende als Uhrzeit (optional)" title="optional: bis wann – statt einer Dauer"></span><span class="fx bis adv">Tag</span><span class="adv"></span><span class="tbox adv"><select data-f="untilDay" aria-label="Tag des Endes">${dayOpts(s.until ? s.untilDay : (+s.untilDay || +s.day || 0))}</select></span>` : ''}</div>
      ${TRS(s.type) ? `<div class="fxrow"><span class="fx" style="padding-left:28px;grid-column:1">Ankunft um</span><label class="ca fca"><input type="checkbox" data-f="arr2Ca"${s.arr2Ca ? ' checked' : ''}>ca.</label><input type="time" data-f="arr2" step="300" value="${esc(s.arr2 || '')}" aria-label="Ankunftszeit nach der Fahrt (optional)" title="optional: wann ${s.type === 'depart' ? 'du' : 'Bus oder Bahn'} am Ziel ankomm${s.type === 'depart' ? 'st' : 't'}"></div>${s.type === 'depart' ? `<div class="fxrow"><span class="fx" style="padding-left:28px;grid-column:1">oder Fahrzeit</span><label class="ca fca"><input type="checkbox" data-f="arr2Ca"${s.arr2Ca ? ' checked' : ''}>ca.</label><select data-f="rdur" style="grid-column:3" aria-label="Fahrzeit (optional, statt Ankunftszeit)" title="optional: wie lange die Fahrt dauert – statt einer Ankunftszeit">${minOpts(toMin(s.arr2) === null ? +s.rdur || 0 : 0)}</select></div>` : ''}<p class="tinfo" data-tinfo></p>` : ''}
@@ -2047,9 +2081,11 @@ function syncUI(){
   syncMode();
   if(typeof renderTpls === 'function') renderTpls();
   $('title').value = state.title;
+  renderTitleIco();
   $('notes').value = state.notes || '';
   $('notesImp').checked = !!state.notesImp;
   $('route').value = state.route;
+  $('place').value = state.place || '';
   $('link').value = state.link || ''; $('linkName').value = state.linkName || '';
   $('icons').checked = state.icons;
   $('withLink').checked = state.withLink;
@@ -2105,6 +2141,22 @@ const DOT_ICONS = {
   clock: '<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="4.8"/><path d="M6 3.3V6l1.9 1.2"/></svg>',
   shirt: '<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.3 1.5 1.3 3.1l1 2.4 1.2-.5v5.8h5V5l1.2.5 1-2.4-3-1.6a1.7 1.7 0 0 1-3.4 0z"/></svg>',
   tree: '<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 1.1 2.8 5.6h1.5L2.4 8.7h7.2L7.7 5.6h1.5z"/><path d="M6 8.7v2.3"/></svg>',
+  stall: '<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.3 5 2.8 2.2h6.4L10.7 5z"/><path d="M1.3 5c0 .8 1.6.8 1.6 0 0 .8 1.6.8 1.6 0 0 .8 1.5.8 1.5 0 0 .8 1.6.8 1.6 0 0 .8 1.6.8 1.6 0"/><path d="M2.4 6v4.6h7.2V6"/><path d="M4.8 10.6V8.2h2.4v2.4"/><path d="M6 2.2V.9"/></svg>',
+  film: '<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="1.5" y="4.6" width="9" height="5.9" rx=".6"/><path d="M1.6 4.6 1.2 2.6l8.6-1.4.4 2"/><path d="M3.8 2.2l1.4 2M6.6 1.7 8 3.9"/></svg>',
+  pipe: '<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.2 4.2c1.6.2 3.3.8 4.9 1.4"/><path d="M6 4.3h3.9v2.9a1.95 1.95 0 0 1-3.9 0z"/><path d="M8 2.9c-.5-.4.5-.9 0-1.5"/></svg>',
+  theater: '<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 2h8v3.8a4 4 0 0 1-8 0z"/><path d="M3.9 4.3h1M7.1 4.3h1"/><path d="M4.2 6.6c1 .9 2.6.9 3.6 0"/></svg>',
+  swim: '<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8.6" cy="3.2" r="1"/><path d="M2.4 6.6 4.9 4.3l2.5 2.3"/><path d="M1 8.6c1.1-.8 2.1.8 3.3 0s2.2.8 3.4 0 2.2.8 3.3 0"/><path d="M1 10.8c1.1-.8 2.1.8 3.3 0s2.2.8 3.4 0 2.2.8 3.3 0"/></svg>',
+  doctor: '<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.6 1.5h2.8v3.1h3.1v2.8H7.4v3.1H4.6V7.4H1.5V4.6h3.1z"/></svg>',
+  school: '<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.3 10.6h9.4"/><path d="M2.4 10.6V5.6L6 3.3l3.6 2.3v5"/><path d="M5 10.6V8.3h2v2.3"/><path d="M6 3.3V1h2.1v1.2H6"/></svg>',
+  work: '<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="1.5" y="4" width="9" height="6.3" rx=".8"/><path d="M4.3 4V2.6a.6.6 0 0 1 .6-.6h2.2a.6.6 0 0 1 .6.6V4"/><path d="M1.5 6.9h9"/></svg>',
+  paw: '<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="6" cy="8.2" rx="2.3" ry="1.9"/><circle cx="2.8" cy="5.4" r=".85" fill="currentColor"/><circle cx="4.7" cy="3.4" r=".85" fill="currentColor"/><circle cx="7.3" cy="3.4" r=".85" fill="currentColor"/><circle cx="9.2" cy="5.4" r=".85" fill="currentColor"/></svg>',
+  beer: '<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 3.8h5.4v6.8H2.5z"/><path d="M7.9 5.2h1.1a1 1 0 0 1 1 1v1.6a1 1 0 0 1-1 1H7.9"/><path d="M2.5 3.8c-.2-1.3 1.4-1.9 2.6-1.1.9-1 3-.5 2.8 1.1"/><path d="M4.3 5.6v3.5M6.1 5.6v3.5"/></svg>',
+  pizza: '<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 11 1.3 2.6c3-1.5 6.4-1.5 9.4 0z"/><path d="M2.1 4.1c2.5-1 5.3-1 7.8 0"/><circle cx="5" cy="5.6" r=".55" fill="currentColor"/><circle cx="7.1" cy="6.3" r=".55" fill="currentColor"/><circle cx="6" cy="8.3" r=".55" fill="currentColor"/></svg>',
+  sun: '<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="2.2"/><path d="M6 .9v1.3M6 9.8v1.3M.9 6h1.3M9.8 6h1.3M2.4 2.4l.9.9M8.7 8.7l.9.9M2.4 9.6l.9-.9M8.7 3.3l.9-.9"/></svg>',
+  snow: '<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 1v10M1.7 3.5l8.6 5M1.7 8.5l8.6-5"/><path d="M4.8 1.8 6 3l1.2-1.2M4.8 10.2 6 9l1.2 1.2"/></svg>',
+  dice: '<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="1.7" y="1.7" width="8.6" height="8.6" rx="1.6"/><circle cx="4.1" cy="4.1" r=".7" fill="currentColor"/><circle cx="6" cy="6" r=".7" fill="currentColor"/><circle cx="7.9" cy="7.9" r=".7" fill="currentColor"/></svg>',
+  museum: '<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.4 4.4 6 1.6l4.6 2.8z"/><path d="M3 5.5v3.9M5 5.5v3.9M7 5.5v3.9M9 5.5v3.9"/><path d="M1.4 10.6h9.2"/></svg>',
+  ticket: '<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.5 3h9v2a1 1 0 0 0 0 2v2h-9V7a1 1 0 0 0 0-2z"/><path d="M7.5 3.6v4.8" stroke-dasharray="1 1.1"/></svg>',
 };
 // Fehler sichtbar machen (statt still leerer Ansicht) – höchstens einmal pro Minute
 let errShown = 0;
@@ -2112,7 +2164,7 @@ window.addEventListener('error', e => { if(Date.now() - errShown < 60000) return
 function render(){
   if(typeof syncPrepBtn === 'function') syncPrepBtn();
   { const nt = (state.notes || '').trim(), imp = !!state.notesImp, ch = liveInfoChg(), key = nt + (ch ? '\u0001' : '') + (imp ? '\u0002' : '');   // wichtig: oben über dem Ablauf, sonst unten
-    const html = nt ? (ch ? '<span class="chgtag">geändert</span>' : '') + (imp ? '<span class="imptag">⚠️ Wichtig</span>' : '') + mdLite(nt) : '';
+    const html = nt ? (ch ? '<span class="chgtag">geändert</span>' : '') + (imp ? '<span class="imptag">⚠️ Wichtig</span>' : '<span class="ntitle">Informationen:</span>') + mdLite(nt) : '';
     [['notesBox', !imp], ['notesTop', imp]].forEach(([id, on]) => { const nb = $(id); nb.classList.toggle('hide', !nt || !on); const k2 = on ? key : ''; if(nb.dataset.src !== k2){ nb.innerHTML = on ? html : ''; nb.dataset.src = k2; } }); }   // Informationen unter dem Ablauf
   try { if(liveLock()) syncRO(); } catch(e){}   // Live: Sperren nach jeder Änderung neu (z. B. erste feste Uhrzeit gesetzt)
   AUTO = null; let c = compute();
@@ -2121,16 +2173,17 @@ function render(){
   updatePreview(c);
 
   const ttl = state.title.trim();
-  $('titleLine').textContent = ttl;
+  $('titleLine').innerHTML = (ttl && tIcoSvg() ? `<span class="tico">${tIcoSvg()}</span>` : '') + esc(ttl);
   $('titleLine').classList.toggle('hide', !ttl);
   document.title = ttl ? `${ttl} – Zeitplaner` : 'Zeitplaner';
   $('routeLink').classList.toggle('hide', !state.route);
+  $('placeLink').classList.toggle('hide', !state.place); if(state.place) $('placeLink').href = state.place;
   $('infoLink').classList.toggle('hide', !state.link);
   if(state.link){ $('infoLink').href = state.link; $('infoLinkTxt').textContent = ((state.linkName || '').trim() || 'Infos öffnen') + (state.liveBase && (state.link !== state.liveBase.link || (state.linkName || '') !== state.liveBase.linkName) || (!state.liveBase && liveInfoChg()) ? ' (geändert)' : ''); }
-  const qrKey = JSON.stringify([state.route, state.link || '', state.linkName || '']);
+  const qrKey = JSON.stringify([state.place || '', state.route, state.link || '', state.linkName || '']);
   if($('qrs').dataset.k !== qrKey){
     $('qrs').dataset.k = qrKey;
-    const qi = [state.route && ['Route', state.route], state.link && [(state.linkName || '').trim() || 'Infos', state.link]].filter(Boolean);
+    const qi = [state.place && ['Ort', state.place], state.route && ['Route', state.route], state.link && [(state.linkName || '').trim() || 'Infos', state.link]].filter(Boolean);
     $('qrs').innerHTML = qi.map(([t, u]) => { try { return `<figure>${QR.svg(u)}<figcaption><b>${esc(t)}</b><span>${esc(u.length > 60 ? u.slice(0, 57) + '…' : u)}</span></figcaption></figure>`; } catch(e){ return ''; } }).join('');
   }
   if(state.route) $('routeLink').href = state.route;
@@ -2404,7 +2457,7 @@ function render(){
 
   if(!edited){
     const lines = [];
-    if(ttl) lines.push(`${am() ? 'Plan' : 'Termin'}: ${ttl}`);
+    if(ttl) lines.push(`${am() ? 'Plan' : 'Termin'}: ${tIcoEmo() ? tIcoEmo() + ' ' : ''}${ttl}`);
     if(state.date && !state.rep) lines.push(`Datum: ${dLong(base)}`);
     if(c.rel) lines.push(`Ohne feste Uhrzeit – Zeiten bezogen auf ${label(S[relIdx])}`);
     if(state.rep) lines.push(`Wiederholung: ${repText()}`);
@@ -2439,8 +2492,9 @@ function render(){
     }
     if((state.notes || '').trim()) lines.push('', ...state.notes.trim().split(/\r?\n/));   // Informationen aus den Einstellungen
     const ic = x => state.icons ? x + ' ' : '';
-    if(state.route) lines.push('', `${ic('🗺️')}Route: ${state.route}`);
-    if(state.link) lines.push(...(state.route ? [] : ['']), `${ic('ℹ️')}${(state.linkName || '').trim() || 'Infos'}: ${state.link}`);
+    if(state.place) lines.push('', `${ic('📍')}Ort: ${state.place}`);
+    if(state.route) lines.push(...(state.place ? [] : ['']), `${ic('🗺️')}Route: ${state.route}`);
+    if(state.link) lines.push(...(state.route || state.place ? [] : ['']), `${ic('ℹ️')}${(state.linkName || '').trim() || 'Infos'}: ${state.link}`);
     if(state.withLink && APP_URL) lines.push('', `${ic('🔗')}Zeitplan öffnen: ${APP_URL}#${encode()}`);
     $('note').value = lines.join('\n');
   }
@@ -2758,9 +2812,34 @@ document.addEventListener('visibilitychange', () => { if(!document.hidden) rende
 const ro = new ResizeObserver(() => tick()); ro.observe($('flow'));
 
 /* ---------- Eingaben ---------- */
-const update = () => { edited = false; $('copyMsg').textContent = ''; render(); };
+const update = () => { edited = false; $('copyMsg').textContent = ''; render(); try { syncClr(); } catch(e){} try { const n = $('tplName'); if(!tplNameEdited && document.activeElement !== n){ const v = tplSuggest(); if(n.value !== v) n.value = v; } } catch(e){} };   // Namensvorschlag immer aktuell (z. B. beim Tippen des Titels)
 $('title').addEventListener('input', e => { state.title = e.target.value; update(); });
+/* Symbol zum Titel (optional) – erscheint vor dem Titel oben, im Aushang, Druck und Text */
+function tIcoSvg(){ const k = state.titleIcon; return k && k !== 'dot' && DOT_ICONS[k] ? DOT_ICONS[k] : ''; }
+function tIcoEmo(){ const k = state.titleIcon; return k && ICON_EMO[k] ? ICON_EMO[k] : ''; }
+function renderTitleIco(){
+  const el = $('titleIco'); if(!el) return;
+  const ch = ICON_KEYS.filter(k => k && k !== 'dot'), cur = state.titleIcon || '', top = new Set([...ch.filter(k => ICON_TOP.has(k)).slice(0, 14), cur]), all = el.classList.contains('all');
+  el.innerHTML = `<span>Symbol <small>(optional)</small></span><button type="button" class="tnone" data-tico="" role="radio" aria-checked="${!cur}">ohne</button>${ch.map(k => `<button type="button" data-tico="${k}" role="radio" aria-checked="${cur === k}" title="${ICON_NAME[k]}" aria-label="${ICON_NAME[k]}"${top.has(k) ? '' : ' class="more"'}>${DOT_ICONS[k] || ''}</button>`).join('')}<button type="button" class="icomore" data-act="ticomore" aria-expanded="${all}">${all ? 'weniger anzeigen' : 'mehr anzeigen'}</button>`;
+}
+$('titleIco').addEventListener('click', e => {
+  const m = e.target.closest('[data-act=ticomore]'); if(m){ $('titleIco').classList.toggle('all'); renderTitleIco(); return; }
+  const b = e.target.closest('button[data-tico]'); if(!b) return;
+  state.titleIcon = b.dataset.tico; renderTitleIco(); update();
+});
 $('notes').addEventListener('input', e => { state.notes = e.target.value.slice(0, 1000); update(); });
+// „Leeren“ bei Route, Info-Link (mit Beschreibung) und Informationen – rückgängig machbar
+const CLR = {place: ['place'], route: ['route'], link: ['link', 'linkName'], notes: ['notes']};
+function syncClr(){ document.querySelectorAll('button[data-clr]').forEach(b => { b.hidden = !CLR[b.dataset.clr].some(f => String(state[f] || '').trim()); }); }
+document.addEventListener('click', e => {
+  const b = e.target.closest('button[data-clr]'); if(!b) return;
+  undoState = JSON.stringify(state);
+  CLR[b.dataset.clr].forEach(f => { state[f] = ''; const el = $(f); if(el) el.value = ''; });
+  update(); syncClr(); $(CLR[b.dataset.clr][0]).focus();
+  showUndo(b.dataset.clr === 'notes' ? 'Informationen geleert.' : b.dataset.clr === 'route' ? 'Link zur Route geleert.' : b.dataset.clr === 'place' ? 'Link zum Ort geleert.' : 'Link für Infos geleert.');
+});
+['place', 'route', 'link', 'linkName', 'notes'].forEach(id => $(id).addEventListener('input', () => syncClr()));
+syncClr();
 $('notesImp').addEventListener('change', e => { state.notesImp = e.target.checked; update(); });
 // Formatierungs-Knöpfe: Auswahl einrahmen bzw. Zeilen mit Zeichen beginnen
 document.querySelector('.ntools').addEventListener('click', e => {
@@ -2777,6 +2856,8 @@ document.querySelector('.ntools').addEventListener('click', e => {
   t.focus(); state.notes = t.value.slice(0, 1000); update();
 });
 $('route').addEventListener('input', e => { state.route = cleanRoute(e.target.value); update(); });
+$('place').addEventListener('input', e => { state.place = cleanRoute(e.target.value); update(); });
+$('place').addEventListener('blur', () => { $('place').value = state.place || ''; });
 $('link').addEventListener('input', e => { state.link = cleanRoute(e.target.value); update(); });
 $('link').addEventListener('blur', () => { $('link').value = state.link || ''; });
 $('linkName').addEventListener('input', e => { state.linkName = e.target.value.slice(0, 40); update(); });
@@ -2841,6 +2922,8 @@ $('stations').addEventListener('click', e => {
     o.el.querySelectorAll('button[data-idea]').forEach(b => b.setAttribute('aria-pressed', ideaList(o.s).includes(b.dataset.idea)));
     update(); return;
   }
+  const icm = e.target.closest('button[data-act=icomore]');
+  if(icm){ const p = icm.closest('.icopick'), on = p.classList.toggle('all'); icm.textContent = on ? 'weniger anzeigen' : 'mehr anzeigen'; icm.setAttribute('aria-expanded', on); return; }
   const icb = e.target.closest('button[data-ico]');
   if(icb){
     const o = stOf(icb); if(!o) return;
@@ -2893,7 +2976,8 @@ $('stations').addEventListener('change', e => {
   }
   const o = stOf(e.target); const f = e.target.dataset.f; if(!o || !f) return;
   if(f === 'type'){ if(o.s.stay === (STAY_DEF[o.s.type] || 0)) o.s.stay = 0;   // Standard-Aufenthalt der alten Kategorie nicht mitnehmen
-    o.s.type = e.target.value; typeDefaults(o.s); if(o.s.fixed && !o.s.time) o.s.time = o.el.querySelector('.sttime').textContent.replace('--:--', '') || nextHour(); renderStations(); }
+    const wasBack = o.s.type === 'back'; o.s.type = e.target.value; typeDefaults(o.s);
+    if(o.s.type === 'back' && !wasBack){ const w = backDef(o.i); if(w > 0) o.s.after = w; }  /* Rückweg: Standard = alle Wege bis hierhin zusammen */ if(o.s.fixed && !o.s.time) o.s.time = o.el.querySelector('.sttime').textContent.replace('--:--', '') || nextHour(); renderStations(); }
   else if(f === 'day'){ const old = +o.s.day || 0; o.s.day = +e.target.value || 0; o.s.untilDay = clamp((+o.s.untilDay || 0) + o.s.day - old, -7, 7); syncUntil(o.s); renderStations(); }   // „bis“ rückt mit
   else if(f === 'untilDay'){ o.s.untilDay = +e.target.value || 0; syncUntil(o.s); }
   else if(f === 'untilCa'){ o.s.untilCa = e.target.checked; syncUntil(o.s); }
@@ -2959,13 +3043,13 @@ const TPL_KEY = 'zeitplan-vorlagen';
 // aufgeklappt oder zu – merkt sich der Browser
 try { $('tplDet').open = LS.getItem('tpTplOpen') === '1'; } catch(e) {}
 $('tplDet').addEventListener('toggle', () => { try { LS.setItem('tpTplOpen', $('tplDet').open ? '1' : '0'); } catch(e) {} });
-const TPL_FIELDS = ['title','notes','notesImp','route','link','linkName','rep','repDays','showPrep','mode','stations','liveId','liveBase'];   // liveBase: ursprüngliche Zeiten der Live-Übertragung   // liveId: Live-Übertragung später wieder aufrufen   // ohne Datum
+const TPL_FIELDS = ['title','titleIcon','notes','notesImp','route','place','link','linkName','rep','repDays','showPrep','mode','stations','liveId','liveBase'];   // liveBase: ursprüngliche Zeiten der Live-Übertragung   // liveId: Live-Übertragung später wieder aufrufen   // ohne Datum
 const loadTpls = () => { try { const t = JSON.parse(LS.getItem(TPL_KEY) || '[]'); return Array.isArray(t) ? t : []; } catch(e) { return []; } };
 const saveTpls = t => { try { LS.setItem(TPL_KEY, JSON.stringify(t)); return true; } catch(e) { return false; } };
 function renderTpls(){
   { const n = loadTpls().length; $('tplCount').textContent = n ? `(${n})` : ''; }
   const t = loadTpls();
-  $('tplList').innerHTML = t.map((x, i) => `<span class="tpl${state.liveId && x.data && x.data.liveId === state.liveId ? ' cur' : ''}${x.data && x.data.liveId ? ' ' + liveDot(x.data.liveId) : ''}"><button type="button" class="use${x.data && x.data.liveId ? ' lv ' + liveDot(x.data.liveId) : ''}" data-i="${i}" title="${x.data && x.data.liveId ? 'Live-Übertragung öffnen' : 'Laden'}">${esc(x.name)}</button><button type="button" class="over" data-i="${i}" title="Mit den aktuellen Einstellungen überschreiben" aria-label="${esc(x.name)} mit den aktuellen Einstellungen überschreiben"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h11l3 3v13H5z"/><path d="M8 4v5h7V4"/><path d="M8 20v-6h8v6"/></svg></button>${tplCanShare(x) ? `<button type="button" class="shr" data-i="${i}" title="Link teilen – das andere Gerät darf auch Verspätungen eintragen" aria-label="${esc(x.name)} teilen – das andere Gerät darf auch Verspätungen eintragen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7.5 7.5 12 3l4.5 4.5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg></button>` : ''}<button type="button" class="del" data-i="${i}" aria-label="${esc(x.name)} löschen">✕</button></span>`).join('');
+  $('tplList').innerHTML = t.map((x, i) => `<span class="tpl${state.liveId && x.data && x.data.liveId === state.liveId ? ' cur' : ''}${x.data && x.data.liveId ? ' ' + liveDot(x.data.liveId) : ''}"><button type="button" class="use${x.data && x.data.liveId ? ' lv ' + liveDot(x.data.liveId) : ''}" data-i="${i}" title="${x.data && x.data.liveId ? 'Live-Übertragung öffnen' : 'Laden'}"${tplRen === i ? ' hidden' : ''}>${esc(x.name)}</button>${tplRen === i ? `<input class="rin" data-r="${i}" value="${esc(x.name)}" maxlength="40" aria-label="Neuer Name" enterkeyhint="done">` : ''}<button type="button" class="ren" data-i="${i}" title="${tplRen === i ? 'Namen übernehmen' : 'Umbenennen'}" aria-label="${esc(x.name)} umbenennen">${tplRen === i ? '✓' : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg>'}</button><button type="button" class="over" data-i="${i}" title="Mit den aktuellen Einstellungen überschreiben" aria-label="${esc(x.name)} mit den aktuellen Einstellungen überschreiben"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h11l3 3v13H5z"/><path d="M8 4v5h7V4"/><path d="M8 20v-6h8v6"/></svg></button>${tplCanShare(x) ? `<button type="button" class="shr" data-i="${i}" title="Link teilen – das andere Gerät darf auch Verspätungen eintragen" aria-label="${esc(x.name)} teilen – das andere Gerät darf auch Verspätungen eintragen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7.5 7.5 12 3l4.5 4.5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg></button>` : ''}<button type="button" class="del" data-i="${i}" aria-label="${esc(x.name)} löschen">✕</button></span>`).join('');
   $('tplEmpty').classList.toggle('hide', t.length > 0);
   { const b = $('liveSave'); if(b) b.textContent = state.liveId && t.some(x => x.data && x.data.liveId === state.liveId) ? 'Speichern ✓' : 'Speichern'; }   // Knopf in der Live-Zeile
   if(!tplNameEdited || !$('tplName').value.trim()){ $('tplName').value = tplSuggest(); tplNameEdited = false; }   // Namensvorschlag steht immer drin
@@ -2992,9 +3076,10 @@ function liveDot(id){
 function tplCanShare(x){ const id = x && x.data && x.data.liveId; return !id || (id === state.liveId ? isLiveOwner() : liveOwned().includes(id) && !(LIVE_DEMO && liveDemoFollow)); }   // laufende Übertragung: nur als Sender (auch in der Vorschau-Zuschauer-Ansicht nicht)   // fremde (nur verfolgte) Live-Übertragung: kein Teilen – sonst bekäme man so das Mitsende-Recht
 function tplSuggest(){
   const m = state.liveId && loadTpls().find(x => x.data && x.data.liveId === state.liveId); if(m) return m.name;
-  if(state.title.trim()) return state.title.trim().slice(0, 40);
   const S = state.stations || [], f = S.find(x => x.fixed && x.type !== 'prep') || S.filter(x => x.type !== 'back' && x.type !== 'prep').pop() || S[S.length - 1];
-  return f ? label(f).slice(0, 40) : 'Mein Plan';
+  let name = state.title.trim() ? state.title.trim().slice(0, 40) : f ? label(f).slice(0, 40) : 'Mein Plan';
+  if(state.liveId){ const t = loadTpls(); if(t.some(x => x.name.toLowerCase() === name.toLowerCase())){ const base = `${name.slice(0, 33)} - Live`; name = base; for(let n = 2; t.some(x => x.name.toLowerCase() === name.toLowerCase()); n++) name = `${base} ${n}`; } }   // laufende Übertragung: gespeicherten Plan gleichen Namens nicht überschreiben
+  return name;
 }
 var tplNameEdited = false;
 $('tplName').addEventListener('input', () => { tplNameEdited = true; });
@@ -3017,6 +3102,7 @@ $('tplName').addEventListener('keydown', e => { if(e.key === 'Enter'){ e.prevent
 $('tplList').addEventListener('click', e => {
   const b = e.target.closest('button[data-i]'); if(!b) return;
   const t = loadTpls(), x = t[+b.dataset.i]; if(!x) return;
+  if(b.classList.contains('ren')){ if(tplRen === +b.dataset.i) tplRenDo(); else { tplRen = +b.dataset.i; renderTpls(); const r = $('tplList').querySelector('.rin'); if(r){ r.focus(); r.select(); } } return; }   // Stift: umbenennen
   if(b.classList.contains('over')){   // mit den aktuellen Einstellungen überschreiben (rückgängig machbar)
     const old = JSON.parse(JSON.stringify(x.data)), data = {};
     TPL_FIELDS.forEach(f => { if(state[f] !== undefined) data[f] = JSON.parse(JSON.stringify(state[f])); });
@@ -3033,8 +3119,7 @@ $('tplList').addEventListener('click', e => {
     t.splice(+b.dataset.i, 1); saveTpls(t); renderTpls(); tplMsg(`„${x.name}“ gelöscht.`);
     return;
   }
-  if(state.liveId){   // während einer Live-Übertragung: nur zu anderen gespeicherten Live-Übertragungen wechseln
-    if(!(x.data && /^[a-z0-9]{8,32}$/.test(x.data.liveId || ''))){ tplMsg('Während der Live-Übertragung lassen sich nur andere gespeicherte Live-Übertragungen öffnen (grüner Punkt) – für andere Pläne erst die Übertragung beenden.'); return; }
+  if(state.liveId){   // während einer Live-Übertragung: Wechsel zu einem anderen gespeicherten Plan (mit oder ohne Live-Übertragung)
     if(x.data.liveId === state.liveId){ tplMsg(`„${x.name}“ ist die laufende Übertragung.`); return; }
     if(!loadTpls().some(y => y.data && y.data.liveId === state.liveId)){   // laufende Übertragung noch nicht gespeichert: Hinweis
       tplPend = x.name;
@@ -3044,7 +3129,19 @@ $('tplList').addEventListener('click', e => {
   }
   tplLoad(x);
 });
-var tplPend = '';
+var tplPend = '', tplRen = -1;   // tplRen: Eintrag, der gerade umbenannt wird
+function tplRenDo(cancel){
+  const r = $('tplList').querySelector('.rin'), i = tplRen; tplRen = -1;
+  if(!r || cancel){ renderTpls(); return; }
+  const t = loadTpls(), x = t[i], name = r.value.trim().slice(0, 40);
+  if(!x || !name || name === x.name){ renderTpls(); return; }
+  if(t.some((y, j) => j !== i && y.name.toLowerCase() === name.toLowerCase())){ tplMsg(`„${name}“ gibt es schon – bitte einen anderen Namen wählen.`); tplRen = i; renderTpls(); const q = $('tplList').querySelector('.rin'); if(q){ q.value = name; q.focus(); } return; }
+  t[i] = {name, data: x.data};
+  if(!saveTpls(t)){ tplMsg('Speichern ist in diesem Browser nicht möglich.'); renderTpls(); return; }
+  tplMsg(`„${x.name}“ heißt jetzt „${name}“.`); renderTpls();
+}
+$('tplList').addEventListener('keydown', e => { if(!e.target.classList.contains('rin')) return; if(e.key === 'Enter'){ e.preventDefault(); tplRenDo(); } else if(e.key === 'Escape'){ e.preventDefault(); e.stopPropagation(); tplRenDo(true); } });
+$('tplList').addEventListener('focusout', e => { const r = e.target; if(r.classList.contains('rin') && !(e.relatedTarget && e.relatedTarget.classList && e.relatedTarget.classList.contains('ren'))) setTimeout(() => { if(tplRen >= 0 && r.isConnected && document.activeElement !== r) tplRenDo(); }, 0); });   // Feld verlassen: übernehmen (nicht beim Neuzeichnen)
 $('tplMsg').addEventListener('click', e => {
   const b = e.target.closest('[data-go]'); if(!b || !tplPend) return;
   const name = tplPend; tplPend = '';
@@ -3055,6 +3152,8 @@ function tplLoad(x){
   undoState = JSON.stringify(state);
   delete state.liveView;
   if(!x.data.liveBase) delete state.liveBase;
+  if(!('titleIcon' in x.data)) state.titleIcon = '';
+  if(!('place' in x.data)) state.place = '';
   TPL_FIELDS.forEach(f => { if(f in x.data) state[f] = JSON.parse(JSON.stringify(x.data[f])); });
   if('prep' in x.data){ state.prep = x.data.prep; state.prepCustom = x.data.prepCustom; }
   if(x.data.buffer) state.buffer = x.data.buffer;   // ältere Vorlagen: Puffer für alle Wege
@@ -3246,7 +3345,7 @@ function shareIntro(live){
   const rl = c.rel ? (c.relL >= 0 ? c.relL : n - 1) : -1;   // ohne feste Uhrzeit: Bezugspunkt
   if(rl >= 0) mk = rl;
   if(mk < 0) mk = n - 1;
-  const lines = [`📅 ${ttl || label(S[mk])}`];
+  const lines = [`${ttl && tIcoEmo() ? tIcoEmo() : '📅'} ${ttl || label(S[mk])}`];
   if(c.allCancel) lines.push('❌ Entfällt');
   // 2. Datum mit Wochentag (bzw. Wiederholung)
   if(state.rep) lines.push(`🗓️ ${repText()[0].toUpperCase() + repText().slice(1)} · nächster Termin ${dLong(base)}`);
@@ -3399,7 +3498,7 @@ function liveInfo(){
 document.addEventListener('click', e => {
   if(!e.target.closest('#liveSave') || !state.liveId) return;
   const t = loadTpls(); let i = t.findIndex(x => x.data && x.data.liveId === state.liveId), name = i >= 0 ? t[i].name : tplSuggest();
-  if(i < 0){ const base = name; for(let n = 2; t.some(x => x.name.toLowerCase() === name.toLowerCase()); n++) name = `${base.slice(0, 36)} ${n}`; }   // gleicher Name schon vergeben: durchnummerieren
+  if(i < 0 && t.some(x => x.name.toLowerCase() === name.toLowerCase())){ const base = `${name.slice(0, 33)} - Live`; name = base; for(let n = 2; t.some(x => x.name.toLowerCase() === name.toLowerCase()); n++) name = `${base} ${n}`; }   // Name schon vergeben (z. B. der Plan ohne Live): „Name - Live“, ggf. durchnummeriert
   if(i < 0 && t.length >= 20){ toast('Es sind höchstens 20 gespeicherte Pläne möglich – bitte erst einen löschen.'); return; }
   const data = {}; TPL_FIELDS.forEach(f => { if(state[f] !== undefined) data[f] = JSON.parse(JSON.stringify(state[f])); });
   if(i >= 0) t[i] = {name, data}; else t.push({name, data});
@@ -3713,7 +3812,7 @@ function boardItems(){
 }
 function renderBoard(){
   const items = boardItems(), now = Date.now(), P = lastPlan;
-  $('h-board').textContent = (P && P.ttl) || 'Ablauf';
+  $('h-board').innerHTML = (P && P.ttl && tIcoSvg() ? `<span class="tico">${tIcoSvg()}</span>` : '') + esc((P && P.ttl) || 'Ablauf');
   $('bdDate').textContent = P ? dLong(P.base) : '';
   const live = items.filter(x => !x.cx), cur = live.filter(x => x.stay > 0 && +x.at <= now && now < +x.et).pop(), nxt = live.find(x => +x.at > now);
   const allX = items.length && !live.length;
@@ -3743,13 +3842,17 @@ $('bdWake').addEventListener('click', async () => { $('startBtn').click(); setTi
 
 /* Druck: kompakt nur, wenn normal nicht alles auf eine Seite passt, kompakt aber schon.
    Gemessen wird in einem unsichtbaren Rahmen mit Seitenbreite (A4 hoch, 14 mm Rand) und den Druckregeln. */
-function printHeights(){
-  const W = 182, rules = [];
+function printRules(){   // Druck-Regeln als normale Regeln (für Messung und Vorschau)
+  const rules = [];
   for(const sh of document.styleSheets){ let rs; try { rs = sh.cssRules; } catch(e){ continue; }
     for(const r of rs) if(r.media && /\bprint\b/.test(r.media.mediaText)){
       const mt = r.media.mediaText.replace(/\bprint\b(\s+and\s+)?/, '').trim(), inner = [...r.cssRules].map(x => x.cssText).join('\n');
       rules.push(mt ? `@media ${mt}{${inner}}` : inner);
     } }
+  return rules;
+}
+function printHeights(){
+  const W = 182, rules = printRules();
   const f = document.createElement('iframe');
   f.setAttribute('sandbox', 'allow-same-origin'); f.setAttribute('aria-hidden', 'true');
   f.style.cssText = `position:absolute;left:-10000px;top:0;width:${W}mm;height:50px;border:0;visibility:hidden`;
@@ -3777,6 +3880,31 @@ function printPrep(){
   return {heights: m, level: lv};
 }
 window.addEventListener('beforeprint', printPrep);
+/* Druckvorschau, wo es keinen echten Druckdialog gibt (Vorschau im Chat, lokal geöffnete Datei) */
+function printSim(){
+  const R = document.documentElement, info = printPrep() || {heights: null, level: 0};
+  const lvName = ['normal', 'leicht verkleinert', 'mittel verkleinert', 'mittel verkleinert', 'stark verkleinert'][info.level] || 'normal';
+  const area = $('psArea'); area.innerHTML = '<div class="pswrap"><div class="pspaper"><iframe title="Druckvorschau" sandbox="allow-same-origin"></iframe></div></div>';
+  $('printSim').showModal();
+  const f = area.querySelector('iframe'), d = f.contentDocument;
+  d.open(); d.write('<!DOCTYPE html>' + R.outerHTML.replace(/<script[\s\S]*?<\/script>/gi, '')); d.close();
+  d.querySelectorAll('dialog[open]').forEach(x => x.removeAttribute('open'));
+  const st = d.createElement('style'); st.textContent = printRules().join('\n') + '\nhtml,body{background:#fff!important;overflow:hidden}'; d.head.appendChild(st);
+  PRINT_LEVELS.forEach(cl => R.classList.remove(cl));   // Hauptseite wieder normal
+  const MM = 96 / 25.4, H = 262, fit = () => {
+    const ch = d.documentElement.scrollHeight; f.style.height = ch + 'px';
+    const pages = Math.max(1, Math.ceil((ch / MM - 2) / H)), paperH = Math.max(297 * MM, ch + 28 * MM);
+    const paper = area.querySelector('.pspaper'), wrap = area.querySelector('.pswrap'), sc = Math.min(1, (area.clientWidth - 28) / (210 * MM));
+    paper.style.height = paperH + 'px'; paper.style.transform = `scale(${sc})`;
+    wrap.style.width = 210 * MM * sc + 'px'; wrap.style.height = paperH * sc + 'px';
+    paper.querySelectorAll('.psbreak').forEach(x => x.remove());
+    for(let i = 1; i < pages; i++){ const b = document.createElement('div'); b.className = 'psbreak'; b.style.top = (14 + i * H) * MM + 'px'; b.innerHTML = `<span>Seite ${i + 1} (ca.)</span>`; paper.appendChild(b); }
+    $('psInfo').textContent = `A4 · ${pages} Seite${pages > 1 ? 'n' : ''} · ${lvName} – nur eine Vorschau: hier kann nicht gedruckt werden, in der App öffnet „Drucken“ den Druckdialog.`;
+  };
+  fit(); setTimeout(fit, 150); setTimeout(fit, 600);
+}
+$('psClose').addEventListener('click', () => $('printSim').close());
+$('psPrint').addEventListener('click', () => { $('printSim').close(); try { window.print(); } catch(e){} });
 window.addEventListener('afterprint', () => PRINT_LEVELS.forEach(cl => document.documentElement.classList.remove(cl)));
 
 /* Kleine Kopfzeile: erscheint, sobald die großen Zeiten oben aus dem Bild gescrollt sind */
@@ -3828,8 +3956,9 @@ $('prepBtn').addEventListener('click', () => {
 });
 
 /* Version und Änderungen – bei jeder neuen Version hier UND in sw.js (CACHE) anpassen */
-const APP_VERSION = '8.27';   // größere Änderung: erste Zahl +1 (z. B. 3.9 → 4.0), kleine Änderung: zweite Zahl +1 (3.9 → 3.10)
+const APP_VERSION = '8.28';   // größere Änderung: erste Zahl +1 (z. B. 3.9 → 4.0), kleine Änderung: zweite Zahl +1 (3.9 → 3.10)
 const CHANGES = [
+  ['8.28', '08.12.2026', ['Symbol zum Titel (optional) und eigene Symbole auch bei vorgegebenen Kategorien (unter „Weitere Optionen“)', '16 neue Symbole, u. a. Weihnachtsmarkt, Kino, Pfeife, Theater, Museum – lange Listen mit „mehr anzeigen“', 'Neues Feld „Link zum Ort“ (Knopf „Ort öffnen“, QR-Code beim Drucken)', 'Gespeichert: umbenennen per Stift, Namensvorschlag passt sich sofort an, bei Live „Name - Live“; während einer Übertragung auch zu normalen Plänen wechseln', 'Informationen mit Überschrift und deutlicherem Rahmen, über dem Übersichtsbalken; „Leeren“-Knöpfe bei Links und Informationen', 'Rückweg: Zeit wird mit der Summe aller Wege vorbelegt', 'Neuer Standardablauf „Feier / Fest“', 'Druckvorschau in der Vorschau im Chat']],
   ['8.27', '07.12.2026', ['Live-Zuschauer sehen am Punkt den Stand: grün = läuft, grau = noch nicht begonnen bzw. vorbei, rot = vom Sender beendet', 'Gespeicherte Live-Übertragungen zeigen denselben farbigen Punkt', 'Zuschauer: kein Speichern-Knopf in der Live-Zeile und kein Teilen bei verfolgten Übertragungen', 'Mitsende-Link mit Schlüssel statt „edit=1“ (ältere Mitsende-Links bitte neu teilen)']],
   ['8.26', '07.12.2026', ['Live: Stationen und Programmpunkte nachträglich einfügen, ohne andere anzufassen – „Zeit bis zur nächsten Station“ bzw. im Ablauf „Abstand vor diesem Punkt“ (sonst unter „Weitere Optionen“)', 'Live: geänderte Zeiten durch Entfall oder neue Stationen mit ursprünglicher Zeit durchgestrichen', '„Entfällt“: Aufenthalt und Verspätungen dort fallen weg, die neue Zeit bis zur nächsten Station lässt sich einstellen', 'Live-Übertragung speichern (auch direkt in der Live-Zeile) und zwischen gespeicherten Übertragungen wechseln', 'Namensvorschlag beim Speichern', 'Ohne feste Uhrzeit: Kopfzeile und Teilen-Text beziehen sich auf den Bezugspunkt', 'Vorschau im Chat: Speichern funktioniert wieder']],
   ['8.25', '06.12.2026', ['„Fest um“ auch ohne Uhrzeit: der Punkt wird zum Bezugspunkt – Zeiten davor als „vorher“, danach als „danach“', 'Informationen als „wichtig“ markierbar – sie stehen dann oben zwischen Ablauf und Fortschrittsbalken', 'Live-Übertragung ohne feste Uhrzeit: feste Uhrzeit lässt sich nachträglich setzen (alles andere bleibt gesperrt)', 'Live-Übertragung als Vorschau ausprobierbar (Ansicht als Sender oder Zuschauer)', 'Aushang: „ca.“-Uhrzeiten und verschobene Zeiten gekennzeichnet, besser lesbar im Dunkelmodus', 'Stabiler beim Einfügen von Punkten; Fehlermeldung, falls doch etwas schiefgeht']],
@@ -3930,7 +4059,7 @@ async function planImage(){
   const TX = 330, TW = W - M - TX;
   const layout = it => { const d = it.desc ? wrap(it.desc, TW, F(400, 26)) : []; const hL = (it.lab ? 30 : 0) + (it.was ? 30 : 0) + 58 + (it.t2 ? 34 : 0); return {d, h: Math.max(hL, 46 + d.length * 34) + 34}; };
   const L = items.map(layout), head = 300, warn = $('warn').innerText.trim();
-  const qrList = [state.route && ['Route', state.route], state.link && [(state.linkName || '').trim() || 'Infos', state.link]].filter(Boolean);
+  const qrList = [state.place && ['Ort', state.place], state.route && ['Route', state.route], state.link && [(state.linkName || '').trim() || 'Infos', state.link]].filter(Boolean);
   const qrImgs = await Promise.all(qrList.map(([t, u]) => new Promise(res => { try { const im = new Image(); im.onload = () => res([t, u, im]); im.onerror = () => res(null); im.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(QR.svg(u).replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400" ')); } catch(e){ res(null); } }))).then(a => a.filter(Boolean));
   const H = Math.max(1754, head + (warn ? 90 : 0) + L.reduce((a, l) => a + l.h, 0) + 140 + (qrImgs.length ? 300 : 0));
   c.width = W; c.height = H;
@@ -4007,6 +4136,7 @@ $('printBtn').addEventListener('click', () => {
     $('iosMsg').textContent = '';
     $('iosPrint').showModal(); return;
   }
+  if(LIVE_DEMO){ printSim(); return; }   // Vorschau im Chat bzw. lokal: Druck nachstellen
   try { window.print(); } catch(e){ $('copyMsg').textContent = 'Drucken ist hier nicht möglich.'; }
 });
 $('iosClose').addEventListener('click', () => $('iosPrint').close());
