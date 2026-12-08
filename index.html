@@ -145,7 +145,7 @@ h2{font:600 22px/1.2 "Red Hat Display",sans-serif;margin:0}
 .minihead{position:fixed;top:0;left:0;right:0;z-index:40;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:calc(8px + env(safe-area-inset-top)) max(5vw,16px) 8px;background:var(--red);color:#fff;box-shadow:0 2px 14px rgba(0,0,0,.25);transform:translateY(-110%);transition:transform .2s ease;pointer-events:none}
 .minihead.on{transform:none;pointer-events:auto}
 .minihead .mhl{min-width:0;display:flex;flex-direction:column}
-.minihead .mhl b{font:800 20px/1.1 "Red Hat Display",sans-serif}
+.minihead .mhl b{font:800 20px/1.1 "Red Hat Display",sans-serif;display:flex;align-items:center;gap:8px}.minihead .mhico{display:inline-grid;width:19px;height:19px}.minihead .mhico svg{width:100%;height:100%}.minihead .mhico[hidden]{display:none}
 .minihead .mhl span{font-weight:700;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:.92}
 .minihead .mhr{text-align:right;flex:none}
 .minihead .mhr small{display:block;font-weight:700;font-size:12px;opacity:.92}
@@ -559,6 +559,9 @@ details.more summary{cursor:pointer;font-weight:700;min-height:44px;display:flex
 .load .row{flex-wrap:nowrap}
 /* Vorlagen */
 .tpls{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.tpl .use small.tcd{display:block;margin-top:1px;font-size:11.5px;font-weight:700;color:var(--muted);line-height:1.15}.tpl .use small.tcd.past{font-weight:600;opacity:.8}
+.tpl .use:has(.tcd){padding-top:5px;padding-bottom:5px;line-height:1.2;text-align:left}
+.tplsep{flex-basis:100%;display:flex;align-items:center;gap:8px;margin:6px 0 2px;font-size:11.5px;font-weight:700;color:var(--muted)}.tplsep::before,.tplsep::after{content:'';flex:1;border-top:1.5px dashed var(--line)}
 .roinfo{margin:0 0 14px;padding:12px 14px;border-radius:12px;background:var(--soft);border:1.5px solid var(--line)}
 .roinfo p{margin:0 0 8px;line-height:1.4}
 .ro-off{opacity:.45;filter:grayscale(1)}
@@ -695,7 +698,7 @@ input[type=url].field::placeholder{color:light-dark(#b3b5bb,#6c6f77);opacity:1} 
 </style>
 </head>
 <body>
-<div class="minihead" id="miniHead" aria-hidden="true"><div class="mhl"><b>Zeitplan</b><span id="mhWhen"></span></div><div class="mhr"><small id="mhLab"></small><b id="mhTime"></b></div></div>
+<div class="minihead" id="miniHead" aria-hidden="true"><div class="mhl"><b>Zeitplan<i class="mhico" id="mhIco" hidden></i></b><span id="mhWhen"></span></div><div class="mhr"><small id="mhLab"></small><b id="mhTime"></b></div></div>
 <header class="band top">
  <div class="in">
   <div class="info">
@@ -3125,16 +3128,48 @@ const TPL_KEY = 'zeitplan-vorlagen';
 // aufgeklappt oder zu – merkt sich der Browser
 try { $('tplDet').open = LS.getItem('tpTplOpen') === '1'; } catch(e) {}
 $('tplDet').addEventListener('toggle', () => { try { LS.setItem('tpTplOpen', $('tplDet').open ? '1' : '0'); } catch(e) {} });
-const TPL_FIELDS = ['title','titleIcon','titleIconAuto','titleIcoMan','notes','notesImp','route','place','link','linkName','rep','repDays','showPrep','mode','stations','liveId','liveBase'];   // liveBase: ursprüngliche Zeiten der Live-Übertragung   // liveId: Live-Übertragung später wieder aufrufen   // ohne Datum
+const TPL_FIELDS = ['date','title','titleIcon','titleIconAuto','titleIcoMan','notes','notesImp','route','place','link','linkName','rep','repDays','showPrep','mode','stations','liveId','liveBase'];   // liveBase: ursprüngliche Zeiten der Live-Übertragung   // liveId: Live-Übertragung später wieder aufrufen   // ohne Datum
 const loadTpls = () => { try { const t = JSON.parse(LS.getItem(TPL_KEY) || '[]'); return Array.isArray(t) ? t : []; } catch(e) { return []; } };
 const saveTpls = t => { try { LS.setItem(TPL_KEY, JSON.stringify(t)); return true; } catch(e) { return false; } };
 function renderTpls(){
   { const n = loadTpls().length; $('tplCount').textContent = n ? `(${n})` : ''; }
   const t = loadTpls();
-  $('tplList').innerHTML = t.map((x, i) => `<span class="tpl${state.liveId && x.data && x.data.liveId === state.liveId ? ' cur' : ''}${x.data && x.data.liveId ? ' ' + liveDot(x.data.liveId) : ''}"><button type="button" class="use${x.data && x.data.liveId ? ' lv ' + liveDot(x.data.liveId) : ''}" data-i="${i}" title="${x.data && x.data.liveId ? 'Live-Übertragung öffnen' : 'Laden'}"${tplRen === i ? ' hidden' : ''}>${esc(x.name)}</button>${tplRen === i ? `<input class="rin" data-r="${i}" value="${esc(x.name)}" maxlength="40" aria-label="Neuer Name" enterkeyhint="done">` : ''}<button type="button" class="ren" data-i="${i}" title="${tplRen === i ? 'Namen übernehmen' : 'Umbenennen'}" aria-label="${esc(x.name)} umbenennen">${tplRen === i ? '✓' : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg>'}</button><button type="button" class="over" data-i="${i}" title="Mit den aktuellen Einstellungen überschreiben" aria-label="${esc(x.name)} mit den aktuellen Einstellungen überschreiben"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h11l3 3v13H5z"/><path d="M8 4v5h7V4"/><path d="M8 20v-6h8v6"/></svg></button>${tplCanShare(x) ? `<button type="button" class="shr" data-i="${i}" title="Link teilen – das andere Gerät darf auch Verspätungen eintragen" aria-label="${esc(x.name)} teilen – das andere Gerät darf auch Verspätungen eintragen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7.5 7.5 12 3l4.5 4.5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg></button>` : ''}<button type="button" class="del" data-i="${i}" aria-label="${esc(x.name)} löschen">✕</button></span>`).join('');
+  const now = Date.now(), W = t.map((x, i) => ({x, i, w: tplWhen(x)})), U = tplUsedMap();
+  const dated = W.filter(o => o.w).sort((a, b) => (a.w.past - b.w.past) || (a.w.past ? b.w.t - a.w.t : a.w.t - b.w.t)), free = W.filter(o => !o.w).sort((a, b) => (U[b.x.name] || 0) - (U[a.x.name] || 0));   // mit Datum: nächster zuerst (vorbei ans Ende) · ohne Datum: zuletzt aufgerufen zuerst
+  const tile = ({x, i, w}) => `<span class="tpl${state.liveId && x.data && x.data.liveId === state.liveId ? ' cur' : ''}${x.data && x.data.liveId ? ' ' + liveDot(x.data.liveId) : ''}"><button type="button" class="use${x.data && x.data.liveId ? ' lv ' + liveDot(x.data.liveId) : ''}" data-i="${i}" title="${x.data && x.data.liveId ? 'Live-Übertragung öffnen' : 'Laden'}"${tplRen === i ? ' hidden' : ''}>${esc(x.name)}${w ? `<small class="tcd${w.past ? ' past' : ''}">${esc(w.txt)}</small>` : ''}</button>${tplRen === i ? `<input class="rin" data-r="${i}" value="${esc(x.name)}" maxlength="40" aria-label="Neuer Name" enterkeyhint="done">` : ''}<button type="button" class="ren" data-i="${i}" title="${tplRen === i ? 'Namen übernehmen' : 'Umbenennen'}" aria-label="${esc(x.name)} umbenennen">${tplRen === i ? '✓' : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg>'}</button><button type="button" class="over" data-i="${i}" title="Mit den aktuellen Einstellungen überschreiben" aria-label="${esc(x.name)} mit den aktuellen Einstellungen überschreiben"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h11l3 3v13H5z"/><path d="M8 4v5h7V4"/><path d="M8 20v-6h8v6"/></svg></button>${tplCanShare(x) ? `<button type="button" class="shr" data-i="${i}" title="Link teilen – das andere Gerät darf auch Verspätungen eintragen" aria-label="${esc(x.name)} teilen – das andere Gerät darf auch Verspätungen eintragen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7.5 7.5 12 3l4.5 4.5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg></button>` : ''}<button type="button" class="del" data-i="${i}" aria-label="${esc(x.name)} löschen">✕</button></span>`;
+  $('tplList').innerHTML = dated.map(tile).join('') + (dated.length && free.length ? '<span class="tplsep" role="separator" aria-label="ohne Datum"><span>ohne Datum</span></span>' : '') + free.map(tile).join('');
   $('tplEmpty').classList.toggle('hide', t.length > 0);
   { const b = $('liveSave'); if(b) b.textContent = state.liveId && t.some(x => x.data && x.data.liveId === state.liveId) ? 'Speichern ✓' : 'Speichern'; }   // Knopf in der Live-Zeile
   if(!tplNameEdited || !$('tplName').value.trim()){ $('tplName').value = tplSuggest(); tplNameEdited = false; }   // Namensvorschlag steht immer drin
+}
+// zuletzt aufgerufen (für die Reihenfolge der Einträge ohne Datum)
+function tplUsedMap(){ try { return JSON.parse(LS.getItem('zeitplan-used') || '{}') || {}; } catch(e){ return {}; } }
+function tplUse(name, from){ try { const u = tplUsedMap(); if(from && from !== name){ delete u[from]; } u[name] = Date.now(); LS.setItem('zeitplan-used', JSON.stringify(u)); } catch(e){} }
+// gespeicherter Plan mit Datum (bzw. Wiederholung): wann geht es los – Vorbereitung, Los/Start oder läuft gerade
+function tplWhen(x){
+  if(!x || !x.data || !(x.data.date || x.data.rep)) return null;
+  const keep = {...state}; let r = null;
+  try {
+    TPL_FIELDS.forEach(f => { if(f in x.data) state[f] = JSON.parse(JSON.stringify(x.data[f])); });
+    if(!('date' in x.data)) state.date = '';
+    state.mode = x.data.mode || ''; state.stations = (state.stations || []).map(st => station(st)); delete state.liveBase; normalize();
+    const c = compute(); if(!c || c.rel) return null;
+    const S = state.stations, last = S.length - 1, b = baseDay(c.arr[last] + 360); if(!b || !b.d || b.auto) return null;
+    const ms = m => +at(b.d, m), now = Date.now(), A = state.mode === 'a';
+    const hasPrep = !A && state.showPrep !== false && S.some(st => st.type === 'prep') && Number.isFinite(c.ready);
+    const end = Math.max(...[...c.arr, ...c.leave].filter(Number.isFinite));
+    const ev = [...(hasPrep ? [['Vorbereiten', ms(c.ready)]] : []), [A ? 'Start' : 'Los', ms(c.depart)]];
+    const nx = ev.find(e => e[1] > now);
+    if(nx) r = {t: nx[1], past: false, txt: `${nx[0]} ${tplIn(nx[1] - now)}`};
+    else if(ms(end) > now) r = {t: ev[0][1], past: false, txt: 'läuft gerade'};
+    else r = {t: ms(end), past: true, txt: `vorbei · ${b.d.toLocaleDateString('de-DE', {day: '2-digit', month: '2-digit'})}`};
+  } catch(e){ r = null; }
+  finally { Object.keys(state).forEach(k => { if(!(k in keep)) delete state[k]; }); Object.assign(state, keep); }
+  return r;
+}
+function tplIn(ms){
+  const m = Math.max(1, Math.round(ms / 60000)), d = Math.floor(m / 1440), h = Math.floor((m % 1440) / 60), mi = m % 60;
+  return d >= 2 ? `in ${d} Tagen${d < 7 && h ? ` ${h} Std.` : ''}` : d === 1 ? `in 1 Tag${h ? ` ${h} Std.` : ''}` : h ? `in ${h} Std.${mi ? ` ${mi} Min.` : ''}` : `in ${mi} Min.`;
 }
 // Namensvorschlag: gespeicherter Name dieser Live-Übertragung, sonst Titel, sonst Termin/Ziel
 // Punkt bei gespeicherten Live-Übertragungen – gleiche Farbe wie beim Zuschauer: grün = läuft, grau = keine Meldung (mehr), rot = vom Sender beendet
@@ -3176,6 +3211,7 @@ $('tplSave').addEventListener('click', () => {
   if(!name){ tplMsg('Bitte einen Namen zum Speichern eingeben.'); $('tplName').focus(); return; }
   const data = {}; TPL_FIELDS.forEach(f => { if(state[f] !== undefined) data[f] = JSON.parse(JSON.stringify(state[f])); });
   const t = loadTpls(), i = t.findIndex(x => x.name.toLowerCase() === name.toLowerCase());
+  tplUse(name);
   if(i >= 0) t[i] = {name, data}; else { if(t.length >= 20){ tplMsg('Es sind höchstens 20 gespeicherte Pläne möglich – bitte erst einen löschen.'); return; } t.push({name, data}); }
   tplMsg(saveTpls(t) ? (i >= 0 ? `„${name}“ aktualisiert.` : `„${name}“ gespeichert.`) + (state.liveId ? ' Die Live-Übertragung ist mit gespeichert.' : '') : 'Speichern ist in diesem Browser nicht möglich.');
   tplNameEdited = false; renderTpls();
@@ -3218,7 +3254,7 @@ function tplRenDo(cancel){
   const t = loadTpls(), x = t[i], name = r.value.trim().slice(0, 40);
   if(!x || !name || name === x.name){ renderTpls(); return; }
   if(t.some((y, j) => j !== i && y.name.toLowerCase() === name.toLowerCase())){ tplMsg(`„${name}“ gibt es schon – bitte einen anderen Namen wählen.`); tplRen = i; renderTpls(); const q = $('tplList').querySelector('.rin'); if(q){ q.value = name; q.focus(); } return; }
-  t[i] = {name, data: x.data};
+  t[i] = {name, data: x.data}; tplUse(name, x.name);
   if(!saveTpls(t)){ tplMsg('Speichern ist in diesem Browser nicht möglich.'); renderTpls(); return; }
   tplMsg(`„${x.name}“ heißt jetzt „${name}“.`); renderTpls();
 }
@@ -3236,6 +3272,8 @@ function tplLoad(x){
   delete state.liveView;
   if(!x.data.liveBase) delete state.liveBase;
   if(!('titleIcon' in x.data)) state.titleIcon = '';
+  if(!('date' in x.data)) state.date = '';   // ohne gespeichertes Datum: nächster passender Tag
+  tplUse(x.name);
   if(!('titleIcoMan' in x.data)){ state.titleIcoMan = !!state.titleIcon; state.titleIconAuto = false; }
   if(!('place' in x.data)) state.place = '';
   TPL_FIELDS.forEach(f => { if(f in x.data) state[f] = JSON.parse(JSON.stringify(x.data[f])); });
@@ -4003,6 +4041,7 @@ function miniSync(){
   $('mhWhen').textContent = [ttl, $('whenLine').textContent.trim()].filter(Boolean).join(' · ');
   const lab = $('lbDep').textContent.replace(/\s+um$/, '').trim();
   $('mhLab').textContent = lab; $('mhTime').textContent = ($('caDep').textContent.trim() ? 'ca. ' : '') + $('bigDep').textContent.trim();
+  { const ic = $('mhIco'), sv = typeof tIcoSvg === 'function' && ttl ? tIcoSvg() : ''; if(ic.dataset.k !== sv){ ic.innerHTML = sv; ic.dataset.k = sv; } ic.hidden = !sv; }   // Symbol zum Titel neben „Zeitplan“
   $('miniHead').classList.toggle('cx', !!(lastPlan && lastPlan.c && lastPlan.c.allCancel));
 }
 if('IntersectionObserver' in window){
@@ -4046,8 +4085,9 @@ $('prepBtn').addEventListener('click', () => {
 });
 
 /* Version und Änderungen – bei jeder neuen Version hier UND in sw.js (CACHE) anpassen */
-const APP_VERSION = '8.29';   // größere Änderung: erste Zahl +1 (z. B. 3.9 → 4.0), kleine Änderung: zweite Zahl +1 (3.9 → 3.10)
+const APP_VERSION = '8.30';   // größere Änderung: erste Zahl +1 (z. B. 3.9 → 4.0), kleine Änderung: zweite Zahl +1 (3.9 → 3.10)
 const CHANGES = [
+  ['8.30', '08.12.2026', ['Gespeichert: nach Datum sortiert (nächster Termin oben) mit Angabe, wann es losgeht; Einträge ohne Datum unten, zuletzt aufgerufene zuerst', 'Das Datum wird jetzt mitgespeichert', 'Symbol zum Titel auch in der kleinen Kopfzeile beim Runterscrollen']],
   ['8.29', '08.12.2026', ['Automatische Symbolwahl: rund 550 Schlagwörter im Titel und in den Bezeichnungen (z. B. Zahnarzt, Weihnachtsmarkt, Kino, Geburtstag) – ein selbst gewähltes Symbol bleibt', 'Neue Symbole Zahnarzt und Friseur; Filmklappe, Marktbude, Tatze, Schneeflocke und Würfel deutlicher; passendere Emojis', 'Handy: „Vorbereiten um“ und „Los um“ stehen nebeneinander', 'Beendete Live-Übertragung: Punkt unter „Gespeichert“ sofort rot, beim Antippen wird daraus wieder ein normaler Plan']],
   ['8.28', '08.12.2026', ['Symbol zum Titel (optional) und eigene Symbole auch bei vorgegebenen Kategorien (unter „Weitere Optionen“)', '16 neue Symbole, u. a. Weihnachtsmarkt, Kino, Pfeife, Theater, Museum – lange Listen mit „mehr anzeigen“', 'Neues Feld „Link zum Ort“ (Knopf „Ort öffnen“, QR-Code beim Drucken)', 'Gespeichert: umbenennen per Stift, Namensvorschlag passt sich sofort an, bei Live „Name - Live“; während einer Übertragung auch zu normalen Plänen wechseln', 'Informationen mit Überschrift und deutlicherem Rahmen, über dem Übersichtsbalken; „Leeren“-Knöpfe bei Links und Informationen', 'Rückweg: Zeit wird mit der Summe aller Wege vorbelegt', 'Neuer Standardablauf „Feier / Fest“', 'Druckvorschau in der Vorschau im Chat']],
   ['8.27', '07.12.2026', ['Live-Zuschauer sehen am Punkt den Stand: grün = läuft, grau = noch nicht begonnen bzw. vorbei, rot = vom Sender beendet', 'Gespeicherte Live-Übertragungen zeigen denselben farbigen Punkt', 'Zuschauer: kein Speichern-Knopf in der Live-Zeile und kein Teilen bei verfolgten Übertragungen', 'Mitsende-Link mit Schlüssel statt „edit=1“ (ältere Mitsende-Links bitte neu teilen)']],
