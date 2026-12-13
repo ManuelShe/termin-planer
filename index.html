@@ -2641,16 +2641,16 @@ function render(){
     if(state.place) lines.push(...(state.addr ? [] : ['']), `${ic(state.addr ? '🗺️' : '📍')}${state.addr ? 'Karte' : 'Ort'}: ${state.place}`);
     if(state.route) lines.push(...(state.place || state.addr ? [] : ['']), `${ic('🗺️')}Route: ${state.route}`);
     if(state.link) lines.push(...(state.route || state.place || state.addr ? [] : ['']), `${ic('ℹ️')}${(state.linkName || '').trim() || 'Infos'}: ${state.link}`);
-    if(APP_URL) lines.push('', `${ic('🔗')}Zeitplan öffnen: ${APP_URL}#${encode()}${chQuery()}`);
     let own = false; try { own = chOwn(); } catch(e){}
     const editOk = !!(APP_URL && state.chId && own); $('withEditRow').classList.toggle('hide', !editOk);   // Bearbeitungslink nur für den Absender
-    const editL = editOk && state.withEdit !== false ? `Bearbeiten (nur für dich): ${APP_URL}#${encode()}${chQuery()}&s=${liveKey(state.chId)}` : '';
-    if(editL) lines.push(`${ic('✏️')}${editL}`);
+    const plainL = `${APP_URL}#${encode()}${chQuery()}`, editL = editOk && state.withEdit !== false ? `${plainL}&s=${liveKey(state.chId)}` : '';
+    /* nur EIN Link zum Plan: mit „Bearbeitungslink“ ersetzt er den normalen */
+    if(APP_URL) lines.push('', editL ? `${ic('✏️')}Zeitplan bearbeiten (nur für dich): ${editL}` : `${ic('🔗')}Zeitplan öffnen: ${plainL}`);
     let out = lines;
     if(state.noteShort){   // Kurzfassung wie beim Teilen
       out = shareIntro().split('\n');
-      if(APP_URL) out.push(`${APP_URL}#${encode()}${chQuery()}`); else if(/^👉/.test(out[out.length - 1] || '')) out.pop();
-      if(editL) out.push('', `✏️ ${editL}`);
+      if(APP_URL){ if(editL){ if(/^👉/.test(out[out.length - 1] || '')) out.pop(); out.push(`✏️ Zeitplan bearbeiten (nur für dich): ${editL}`); } else out.push(plainL); }
+      else if(/^👉/.test(out[out.length - 1] || '')) out.pop();
       if(!state.icons) out = out.map(l => l.replace(/^(?:\p{Extended_Pictographic}|\p{Emoji_Presentation})\uFE0F?\s*/u, ''));
     }
     $('note').value = out.join('\n');
@@ -4359,8 +4359,9 @@ $('prepBtn').addEventListener('click', () => {
 });
 
 /* Version und Änderungen – bei jeder neuen Version hier UND in sw.js (CACHE) anpassen */
-const APP_VERSION = '9.1';   // größere Änderung: erste Zahl +1 (z. B. 3.9 → 4.0), kleine Änderung: zweite Zahl +1 (3.9 → 3.10)
+const APP_VERSION = '9.2';   // größere Änderung: erste Zahl +1 (z. B. 3.9 → 4.0), kleine Änderung: zweite Zahl +1 (3.9 → 3.10)
 const CHANGES = [
+  ['9.2', '13.12.2026', ['Notiztext: Mit „Bearbeitungslink“ steht nur noch ein Link zum Plan im Text – der Bearbeitungslink ersetzt den normalen Link']],
   ['9.1', '13.12.2026', ['Empfänger eines geteilten Plans können nur ansehen: Einstellungen gesperrt (mit „Plan kopieren“), kein Verspätungs-Knopf, kein Doppeltippen, kein „Live starten“, Vorbereitung-Knopf gesperrt, kein „Nicht mehr folgen“', 'Neu: „Löschen“ für den Absender – Empfänger sehen den Plan grau mit dem Hinweis, dass er nicht mehr aktuell ist', 'Nur Vorbereitung ein-/ausgeblendet: grauer Hinweis „Nur Ansicht“ statt „Geändert“', 'Knöpfe oben in den Einstellungen kompakter in einer Zeile']],
   ['9.0', '13.12.2026', ['Neues Teilen: Jeder geteilte Plan hat eine eigene Kennung – „Änderungen senden“ aktualisiert den Plan bei allen Empfängern, auch ohne neuen Link', '„Live starten“ macht aus dem geteilten Plan einen Live-Plan; Empfänger folgen automatisch, Beenden und erneutes Starten bleibt dieselbe Übertragung', 'Ändert ein Empfänger den Plan selbst, wird daraus automatisch ein eigener Plan', 'Empfänger sehen Änderungen markiert: alte Zeiten durchgestrichen (auch bei Los und Vorbereitung), „neu“, „geändert“ und gestrichene Stationen an der richtigen Stelle; „Aktualisiert“ mit „Gesehen“', '„Neue Kennung“ in den Einstellungen koppelt bisherige Empfänger ab', 'Notiztext: Häkchen „Symbole“, „Kurz“ und „Bearbeitungslink“ direkt über dem Text', 'Ort: Adresse und/oder Link; die Adresse kommt automatisch als Ort in den Kalendereintrag, „Ort öffnen“ zeigt sie in einem Fenster', 'Verspätung mit derselben Zeitauswahl wie die Dauer', 'Kürzere Live-Texte; Kopfzeile der Einstellungen bricht sauber um', 'Vorschau im Chat: Absender und Empfänger durchspielen']],
   ['8.30', '08.12.2026', ['Gespeichert: nach Datum sortiert (nächster Termin oben) mit Angabe, wann es losgeht; Einträge ohne Datum unten, zuletzt aufgerufene zuerst', 'Das Datum wird jetzt mitgespeichert', 'Symbol zum Titel auch in der kleinen Kopfzeile beim Runterscrollen']],
