@@ -56,6 +56,11 @@ h1{font:800 clamp(28px,4.6vw,44px)/1.05 "Red Hat Display",sans-serif;margin:0;te
 .setbtn .slash{display:none}
 .setbtn[aria-pressed=false] .slash{display:inline}
 .setbtn[aria-pressed=false]{background:rgba(0,0,0,.16);border-style:dashed}
+.setbtn:disabled{opacity:.45;cursor:not-allowed}
+.btn.danger{background:#c62828;color:#fff;border-color:#c62828}.btn.ghost.danger{background:transparent;color:#c62828;border-color:rgba(198,40,40,.45)}
+.liveinfo.chinfo.chdel{color:#c62828}.liveinfo.chinfo.chdel .ldot{background:#c62828}
+body.chgone header.top{filter:grayscale(1)}body.chgone #plan,body.chgone .sbar{opacity:.45;filter:grayscale(1)}
+.hintsm{font-size:14px;color:var(--muted)}
 /* Einstellungen und Vorbereitung teilen sich eine Pille */
 .pill{display:flex;border:1.5px solid rgba(255,255,255,.7);border-radius:999px;background:rgba(255,255,255,.14);overflow:hidden}
 .pill .setbtn{border:0;border-radius:0;background:none;width:42px}
@@ -138,6 +143,8 @@ h2{font:600 22px/1.2 "Red Hat Display",sans-serif;margin:0}
 .newtag{display:inline-block;margin-left:6px;padding:0 6px;border-radius:8px;font-size:11px;font-weight:800;line-height:1.5;vertical-align:2px;background:light-dark(#dbe9ff,#20365a);color:light-dark(#1d4fa8,#a9c8ff)}   /* nachträglich hinzugekommen (Live) */
 .plan s.bw{display:block;font-size:12px;font-weight:600;color:light-dark(#9a9ca3,#7d8089);text-align:right;line-height:1.2}   /* alte Zeit vor dem Hinzufügen von Stationen */
 .plan .t2 s.bw{display:inline;font-size:inherit;margin-right:3px}
+.plan li.gone{opacity:.55}.plan li.gone .k s{font-weight:600}.plan li.gone .tv{font-size:.8em}.lateb.goneb{background:light-dark(#e6e6e9,#3a3c42);color:var(--muted)}
+.notechk{display:flex;flex-wrap:wrap;gap:4px 14px;margin:-2px 0 8px}.notechk .chk{margin:0}
 .chgtag{float:right;margin:0 0 4px 8px;padding:0 6px;border-radius:8px;font-size:11px;font-weight:800;line-height:1.5;background:light-dark(#dbe9ff,#20365a);color:light-dark(#1d4fa8,#a9c8ff)}
 .ntools{display:flex;gap:6px;margin:0 0 6px}.ntools button{min-width:34px;height:30px;border-radius:9px;border:1.5px solid var(--line);background:transparent;color:inherit;font:inherit;font-size:14px;cursor:pointer}
 .notesin{min-height:76px;resize:vertical;font:inherit;line-height:1.4}
@@ -175,6 +182,9 @@ h2{font:600 22px/1.2 "Red Hat Display",sans-serif;margin:0}
 /* Aushang (nur Programmpunkte, groß) */
 dialog.board{position:fixed;inset:0;width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:clamp(18px,4vw,48px);border:0;background:var(--bg);color:var(--ink);overflow:auto;box-sizing:border-box}
 dialog.board::backdrop{background:var(--bg)}
+.demodev{position:fixed;left:50%;bottom:12px;transform:translateX(-50%);z-index:60;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px 8px;max-width:calc(100vw - 20px);padding:8px 12px;border-radius:18px;background:#1d1e22;color:#fff;box-shadow:0 6px 24px rgba(0,0,0,.35);font:600 13px "Red Hat Display",sans-serif}.demodev[hidden]{display:none}.demodev button{min-height:32px;padding:0 12px;border:1.5px solid #555;border-radius:999px;background:none;color:#fff;font:700 13px "Red Hat Display",sans-serif;cursor:pointer}.demodev button[aria-pressed=true]{background:#fff;color:#1d1e22;border-color:#fff}.demodev small{flex-basis:100%;text-align:center;opacity:.8;font-weight:600}
+body:has(.demodev:not([hidden])){padding-bottom:90px}body:has(.demodev:not([hidden])) .toast{bottom:92px}
+.demodev{flex-wrap:wrap;width:max-content}.demodev b{white-space:nowrap}.demodev button{white-space:nowrap}
 .pshead{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:14px}.pshead h2{margin:0}.pshead .copy{margin:0}
 .psarea{padding:14px;border-radius:14px;background:light-dark(#d9d9dc,#111214);overflow:hidden}
 .pswrap{position:relative;margin:0 auto}.pspaper{position:absolute;left:0;top:0;width:210mm;background:#fff;box-shadow:0 4px 18px rgba(0,0,0,.25);transform-origin:0 0}
@@ -235,6 +245,7 @@ dialog.board::backdrop{background:var(--bg)}
 .liveinfo .lbtns{grid-column:2;display:flex;flex-wrap:wrap;gap:8px}.liveinfo .lbtns button{grid-column:auto}
 .liveinfo .ldot{display:inline-block;flex:none;margin-top:6px;width:9px;height:9px;border-radius:50%;background:#2fae5a;box-shadow:0 0 0 0 rgba(47,174,90,.6);animation:livep 2s infinite}
 .liveinfo.err .ldot{background:var(--red);animation:none}
+.liveinfo.chinfo .ldot{background:#e8a317;box-shadow:none;animation:none}.liveinfo.chinfo.chupd .ldot{background:#2f6fe0}.liveinfo.chinfo.chview .ldot{background:#9a9aa2}.liveinfo.chinfo.chview{color:var(--mute)}   /* geteilter Plan geändert */
 .liveinfo.off .ldot{background:#9a9ca3;box-shadow:none;animation:none}   /* keine Meldung (mehr) auf ntfy.sh */
 .liveinfo.end .ldot{background:var(--red);box-shadow:none;animation:none}   /* vom Sender beendet */
 .liveinfo button{min-height:30px;padding:2px 10px;border:1.5px solid var(--line);border-radius:999px;background:none;color:var(--ink);font:700 13px "Red Hat Text",sans-serif;cursor:pointer}
@@ -381,6 +392,7 @@ dialog.popup h2{margin-bottom:8px}
 dialog.popup p,dialog.popup ol{margin:0 0 10px;line-height:1.45}
 dialog.popup ol{padding-left:22px}
 dialog.popup .btn{display:inline-flex;align-items:center;text-decoration:none}
+#placeAddr{font-size:1.15rem;font-weight:600;white-space:pre-line;user-select:text;-webkit-user-select:text;margin:4px 0 14px}
 .qrbig{margin:6px auto 12px;width:min(320px,100%);border-radius:12px;overflow:hidden;background:#fff}
 .qrbig svg{display:block;width:100%;height:auto}
 /* Versionsnummer ganz unten */
@@ -398,6 +410,8 @@ dialog.sheet[open]{animation:slide .25s ease}
 .sheethead{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1px solid var(--line);padding:12px 16px}
 .sheetrow{display:flex;justify-content:space-between;align-items:center;gap:8px}
 .sheetrow .btns{display:flex;gap:8px}
+.sheetrow{flex-wrap:wrap}.sheetrow h2{flex:0 0 auto}.sheetrow .btns{margin-left:auto;flex-wrap:wrap;justify-content:flex-end}
+.sheetrow .btns{gap:6px;flex-wrap:nowrap}.sheetrow .btns .btn{min-height:36px;padding:0 10px;font-size:14px;border-radius:10px}   /* Kopfzeile: Knöpfe kompakt in einer Zeile */   /* passt es nicht nebeneinander, rutschen die Knöpfe in eine eigene Zeile */
 .preview{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:8px;font-size:14px;color:var(--muted)}
 .preview b{color:var(--ink);font-variant-numeric:tabular-nums}
 .preview .fx b{color:var(--fix);padding:1px 5px;border-radius:6px;background:var(--fixMark)}
@@ -733,6 +747,7 @@ input[type=url].field::placeholder{color:light-dark(#b3b5bb,#6c6f77);opacity:1} 
     <button type="button" class="startbtn" id="startBtn" aria-pressed="false"></button></div></div>
    <p class="summary" id="summary"></p>
    <p class="liveinfo" id="liveInfo" hidden></p>
+   <p class="liveinfo chinfo" id="chInfo" hidden></p>
    <a class="routebtn hide" id="placeLink" href="#" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Ort öffnen</a>
    <a class="routebtn hide" id="routeLink" href="#" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="19" r="2.5"/><circle cx="18" cy="5" r="2.5"/><path d="M8.5 19H16a3.5 3.5 0 0 0 0-7H8a3.5 3.5 0 0 1 0-7h7.5"/></svg>Route öffnen</a>
    <a class="routebtn hide" id="infoLink" href="#" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.5h.01"/></svg><span id="infoLinkTxt">Infos</span></a>
@@ -757,11 +772,12 @@ input[type=url].field::placeholder{color:light-dark(#b3b5bb,#6c6f77);opacity:1} 
 
   <section class="card notecard" aria-labelledby="h-note">
    <label class="lab" id="h-note" for="note">Text für die Termin-Notizen</label>
+   <div class="notechk" role="group" aria-label="Notiztext einstellen"><label class="chk"><input type="checkbox" id="icons"> Symbole</label><label class="chk" title="Kurzfassung wie beim Teilen"><input type="checkbox" id="noteShort"> Kurz</label><label class="chk hide" id="withEditRow" title="Nur für dich als Absender: Link, mit dem du den Plan auf einem anderen Gerät wieder als Absender öffnest (Änderungen senden, Live starten)"><input type="checkbox" id="withEdit" checked> Bearbeitungslink</label></div>
    <textarea id="note" spellcheck="false"></textarea>
    <div class="copy">
     <button type="button" class="btn" id="icsBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4M12 13.5v4M10 15.5h4"/></svg>In den Kalender</button>
     <button type="button" class="btn dark" id="shareBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3.5M7.5 8 12 3.5 16.5 8"/><path d="M5 12v6.5A2 2 0 0 0 7 20.5h10a2 2 0 0 0 2-2V12"/></svg>Teilen</button>
-    <button type="button" class="btn dark" id="liveBtn" title="Link, über den andere deine Verspätungen live mitverfolgen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="2.2"/><path d="M7.8 16.2a6 6 0 0 1 0-8.4M16.2 7.8a6 6 0 0 1 0 8.4M5 19a10 10 0 0 1 0-14M19 5a10 10 0 0 1 0 14"/></svg>Live teilen</button>
+    <button type="button" class="btn dark" id="liveBtn" title="Alle, die den Plan von dir haben, sehen ihn ab jetzt live mit deinen Verspätungen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="2.2"/><path d="M7.8 16.2a6 6 0 0 1 0-8.4M16.2 7.8a6 6 0 0 1 0 8.4M5 19a10 10 0 0 1 0-14M19 5a10 10 0 0 1 0 14"/></svg><span id="liveBtnT">Live starten</span></button>
     <button type="button" class="btn dark" id="qrBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="6.5" height="6.5" rx="1"/><rect x="14" y="3.5" width="6.5" height="6.5" rx="1"/><rect x="3.5" y="14" width="6.5" height="6.5" rx="1"/><path d="M14 14h2.5v2.5H14zM18.5 18.5h2M20.5 14v2M14 20.5h2.5"/></svg>QR-Code</button>
     <button type="button" class="btn ghost" id="copyBtn">Text kopieren</button>
     <span class="ok" id="copyMsg" aria-live="polite"></span>
@@ -781,6 +797,7 @@ input[type=url].field::placeholder{color:light-dark(#b3b5bb,#6c6f77);opacity:1} 
 </dialog>
 
 <!-- Hinweis: In Home-Bildschirm-Web-Apps auf iPhone/iPad kann Apple nicht drucken -->
+<div class="demodev" id="demoDev" hidden role="group" aria-label="Vorschau: Gerät wählen"><b>Vorschau:</b><button type="button" data-dev="a" aria-pressed="true">📱 Absender</button><button type="button" data-dev="b" aria-pressed="false">📱 Empfänger</button><small id="demoHint"></small></div>
 <dialog class="board psim" id="printSim" aria-labelledby="h-psim">   <!-- Vorschau (Chat/lokal): so sähe der Ausdruck aus -->
  <div class="pshead"><div><h2 id="h-psim">Druckvorschau</h2><p class="hint" id="psInfo"></p></div><div class="copy"><button type="button" class="btn dark" id="psPrint">Drucken</button><button type="button" class="btn ghost" id="psClose">Schließen</button></div></div>
  <div class="psarea" id="psArea"></div>
@@ -811,17 +828,28 @@ input[type=url].field::placeholder{color:light-dark(#b3b5bb,#6c6f77);opacity:1} 
 <div id="boardPrint" aria-hidden="true"></div>
 
 <dialog class="popup" id="liveDemo" aria-labelledby="h-livedemo">
- <h2 id="h-livedemo">Live teilen – Vorschau</h2>
- <p>Hier in der Vorschau wird nichts wirklich übertragen. So sähe es aus: Diese Nachricht würde geteilt, und die Startseite zeigt oben „Live geteilt“.</p>
+ <h2 id="h-livedemo">Live starten – Vorschau</h2>
+ <p>Hier in der Vorschau wird nichts wirklich übertragen. So sähe es aus: Alle, die den Plan über „Teilen“ bekommen haben (unten der Link), sehen ihn jetzt automatisch als Live-Plan – ein neuer Link ist nicht nötig.</p>
  <pre class="ldtext" id="ldText"></pre>
  <div class="qrbig" id="ldQr"></div>
  <div class="qrmode" role="group" aria-label="Ansicht"><button type="button" data-ldv="s" aria-pressed="true">Als Sender</button><button type="button" data-ldv="f" aria-pressed="false">Als Zuschauer</button></div>
  <p class="hint" id="ldHint">Als Sender: Einstellungen sind gesperrt (bis auf neue Punkte, Route, Infos), Verspätungen trägst du wie gewohnt ein.</p>
  <div class="copy"><button type="button" class="btn ghost" id="ldClose">Zur Ansicht</button></div>
 </dialog>
+<dialog class="popup" id="delDlg" aria-labelledby="h-del">
+ <h2 id="h-del">Geteilten Plan löschen?</h2>
+ <p>Alle, die den Plan von dir haben, sehen ihn dann als <b>gelöscht – nicht mehr aktuell</b>, und der Link soll nicht mehr verwendet werden. Bei dir wird ein neuer, leerer Plan angelegt.</p>
+ <p class="hintsm">Gespeicherte Einträge mit diesem Plan bleiben erhalten, sind aber nicht mehr mit den Empfängern verbunden.</p>
+ <div class="copy"><button type="button" class="btn danger" id="delGo">Löschen</button><button type="button" class="btn ghost" id="delNo">Abbrechen</button></div>
+</dialog>
+<dialog class="popup" id="placeDlg" aria-labelledby="h-place">
+ <h2 id="h-place">Ort</h2>
+ <p class="paddr" id="placeAddr"></p>
+ <div class="copy"><a class="btn" id="placeGo" href="#" target="_blank" rel="noopener noreferrer">In Karten öffnen</a><button type="button" class="btn ghost" id="placeCopy">Kopieren</button><button type="button" class="btn ghost" id="placeClose">Schließen</button></div>
+</dialog>
 <dialog class="popup" id="qrDlg" aria-labelledby="h-qr">
  <h2 id="h-qr">QR-Code zum Zeitplan</h2>
- <div class="qrmode" role="group" aria-label="Art des QR-Codes"><button type="button" data-qr="n" aria-pressed="true">Zeitplan</button><button type="button" data-qr="l" aria-pressed="false">Live</button></div>
+ <div class="qrmode" role="group" aria-label="Art des QR-Codes" hidden><button type="button" data-qr="n" aria-pressed="true">Zeitplan</button><button type="button" data-qr="l" aria-pressed="false">Live</button></div>
  <p id="qrText">Mit der Kamera eines anderen Handys scannen – der Zeitplan öffnet sich mit allen Einstellungen.</p>
  <div class="qrbig" id="qrBig"></div>
  <div class="copy"><button type="button" class="btn ghost" id="qrClose">Schließen</button></div>
@@ -832,6 +860,8 @@ input[type=url].field::placeholder{color:light-dark(#b3b5bb,#6c6f77);opacity:1} 
   <div class="sheetrow">
    <h2 id="h-set">Einstellungen</h2>
    <div class="btns">
+    <button type="button" class="btn ghost danger" id="delCh" hidden title="Geteilten Plan löschen: Alle Empfänger sehen, dass er nicht mehr aktuell ist">Löschen</button>
+    <button type="button" class="btn ghost" id="newCh" hidden title="Neue Kennung: Wer den Plan bisher bekommen hat, erhält keine Änderungen und Live-Übertragungen mehr – nur wer ihn danach neu bekommt">Neue Kennung</button>
     <button type="button" class="btn ghost" id="newPlan">Neu</button>
     <button type="button" class="btn dark" id="closeSet">Fertig</button>
    </div>
@@ -841,8 +871,8 @@ input[type=url].field::placeholder{color:light-dark(#b3b5bb,#6c6f77);opacity:1} 
  </div>
  <div class="sheetbody">
   <div class="roinfo" id="roInfo" hidden>
-   <p><b>Live verfolgt – nur ansehen.</b> Diesen Plan stellt eine andere Person ein; Einstellungen und Verspätungen kannst du hier nicht ändern.</p>
-   <p>Möchtest du selbst etwas ändern, kopiere den Plan. Die Kopie gehört dann dir – die Live-Verfolgung endet.</p>
+   <p id="roTxt"><b>Live verfolgt – nur ansehen.</b> Diesen Plan stellt eine andere Person ein; Einstellungen und Verspätungen kannst du hier nicht ändern.</p>
+   <p id="roTxt2">Möchtest du selbst etwas ändern, kopiere den Plan. Die Kopie gehört dann dir – die Live-Verfolgung endet.</p>
    <button type="button" class="btn dark" id="roCopy">Plan kopieren</button>
   </div>
   <div class="roinfo" id="lockInfo" hidden>
@@ -920,8 +950,9 @@ input[type=url].field::placeholder{color:light-dark(#b3b5bb,#6c6f77);opacity:1} 
   </div>
 
   <div class="sec">
-   <div class="lrow"><label class="lt" for="place">Link zum Ort <span class="opt">(optional – z. B. Adresse oder Ort aus der Karten-App über „Teilen“)</span></label><button type="button" class="clr" data-clr="place" hidden>Leeren</button></div>
-   <input type="url" class="field" id="place" placeholder="https://..." autocomplete="off" spellcheck="false" inputmode="url">
+   <div class="lrow"><label class="lt" for="addr">Ort <span class="opt">(optional – Adresse und/oder Link aus der Karten-App über „Teilen“)</span></label><button type="button" class="clr" data-clr="place" hidden>Leeren</button></div>
+   <input type="text" class="field" id="addr" placeholder="Adresse, z. B. Hauptstr. 5, 58091 Hagen" autocomplete="street-address" maxlength="200">
+   <input type="url" class="field" id="place" placeholder="https://..." autocomplete="off" spellcheck="false" inputmode="url" style="margin-top:8px" aria-label="Link zum Ort">
    <div class="lrow" style="margin-top:12px"><label class="lt" for="route">Link zur Route <span class="opt">(optional – aus der Karten-App über „Teilen“ kopieren)</span></label><button type="button" class="clr" data-clr="route" hidden>Leeren</button></div>
    <input type="url" class="field" id="route" placeholder="https://..." autocomplete="off" spellcheck="false" inputmode="url">
    <div class="lrow" style="margin-top:12px"><label class="lt" for="link">Link für Infos <span class="opt">(optional, z. B. Einladung, Spielplan, Webseite)</span></label><button type="button" class="clr" data-clr="link" hidden>Leeren</button></div>
@@ -946,11 +977,6 @@ input[type=url].field::placeholder{color:light-dark(#b3b5bb,#6c6f77);opacity:1} 
    <p class="hint" id="openLinkMsg" aria-live="polite">Einen geteilten Link (oder den ganzen Text aus den Termin-Notizen) einfügen – der Plan öffnet sich dann hier in der App. Auf iPhone und iPad öffnen Links immer im Browser: Link dort lange drücken → „Kopieren“, dann hier „Aus Zwischenablage öffnen“.</p>
   </div>
 
-  <div class="sec">
-   <span class="lt">Notiztext</span>
-   <label class="chk"><input type="checkbox" id="icons"> Symbole</label>
-   <label class="chk" id="withLinkRow"><input type="checkbox" id="withLink" checked> Link zum Zeitplan</label>
-  </div>
 
  </div>
 </dialog>
@@ -1248,6 +1274,11 @@ function rel(ms){
   if(d) return d + (d === 1 ? ' Tag' : ' Tage') + (h ? ' ' + h + ' Std.' : '');
   return h ? h + ' Std.' + (m ? ' ' + m + ' Min.' : '') : m + ' Min.';
 }
+// Ort: Link (aus der Karten-App) oder Adresse als Text
+function placeClean(x){ return cleanRoute(x); }
+const addrClean = x => String(x || '').replace(/\s+/g, ' ').trim().slice(0, 200);
+const placeIsUrl = () => /^https?:\/\//i.test(state.place || '');
+function placeUrl(){ if(placeIsUrl()) return state.place; const a = state.addr || (state.place || ''); return a ? 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(a) : ''; }   // Link – sonst Kartensuche nach der Adresse
 function cleanRoute(x){
   x = String(x || '').trim();
   const m = x.match(/https?:\/\/[^\s<>"]+/i);
@@ -1269,7 +1300,7 @@ const PREP_IDEAS = ['Aufstehen','Fertig machen','Anziehen','Duschen','Frühstüc
 const ideaList = s => (s.desc || '').split(',').map(x => x.trim()).filter(Boolean);
 const nextHour = () => { const d = new Date(); return pad((d.getHours() + 2) % 24) + ':00'; };
 const vMin = num => num > 0 && num <= 240 ? num : num > 1000 && num <= 1240 ? 1000 - num : 0;   // Link-Wert → Minuten (negativ = früher)
-const freshPlan = (mode = '') => mode === 'a' ? exPlan('leer') : ({date:'', title:'', titleIcon:'', titleIconAuto:false, titleIcoMan:false, notes:'', notesImp:false, route:'', place:'', link:'', linkName:'', rep:'', repDays:0, showPrep:true, losLate:0, mode:'',
+const freshPlan = (mode = '') => mode === 'a' ? exPlan('leer') : ({chId:'', chSent:'', chT:0, chShared:false, chDiff:null, liveId:'', date:'', title:'', titleIcon:'', titleIconAuto:false, titleIcoMan:false, notes:'', notesImp:false, route:'', place:'', addr:'', link:'', linkName:'', rep:'', repDays:0, showPrep:true, losLate:0, mode:'',
   stations:[station({type:'prep', stay:15}), station({type:'termin', fixed:true, time:nextHour(), after:30})]});
 /* Beispiele für den Ablauf – bewusst allgemein gehalten */
 const EXAMPLES = {
@@ -1285,7 +1316,7 @@ const EXAMPLES = {
     {type:'pause', desc:'', stay:15}, {type:'task', desc:'Programmteil 2', stay:45, stayCa:true, icon:'star'},
     {type:'task', desc:'Abschluss', stay:10, icon:'mic'}, {type:'aprep', desc:'Abbau', stay:45, icon:'tools'}, {type:'end', desc:'Ende'}]]
 };
-const exPlan = key => ({date:'', title: EXAMPLES[key][1], titleIcon:'', titleIconAuto:false, titleIcoMan:false, notes:'', notesImp:false, route:'', place:'', link:'', linkName:'', rep:'', repDays:0, showPrep:true, losLate:0, mode:'a', stations: EXAMPLES[key][2]().map(o => station(o))});
+const exPlan = key => ({chId:'', chSent:'', chT:0, chShared:false, chDiff:null, liveId:'', date:'', title: EXAMPLES[key][1], titleIcon:'', titleIconAuto:false, titleIcoMan:false, notes:'', notesImp:false, route:'', place:'', addr:'', link:'', linkName:'', rep:'', repDays:0, showPrep:true, losLate:0, mode:'a', stations: EXAMPLES[key][2]().map(o => station(o))});
 
 /* Alte Einstellungen (vor den Stationen) umwandeln */
 function migrate(L){
@@ -1296,7 +1327,7 @@ function migrate(L){
   return S;
 }
 
-const state = {...freshPlan(), icons:false, withLink:true};
+const state = {...freshPlan(), icons:false, withLink:true, withEdit:true};
 try {
   const saved = JSON.parse(LS.getItem(KEY) || 'null');
   if(saved && Array.isArray(saved.stations)) Object.assign(state, saved);
@@ -1345,7 +1376,7 @@ const save = () => {
   try { LS.setItem(KEY, JSON.stringify(state)); } catch(e) {}
   // wurde der Plan über einen Link geöffnet: Link in der Adresszeile mitführen, damit ein Neuladen nichts verliert (z. B. Verspätungen)
   if(typeof livePublish === 'function') livePublish();   // Live teilen: geänderte Verspätungen senden
-  if(location.hash.length > 1){ try { const h = '#' + encode() + (state.liveId ? '?live=' + state.liveId : ''); if(h !== location.hash) history.replaceState(null, '', location.pathname + location.search + h); } catch(e) {} }
+  if(location.hash.length > 1){ try { const h = '#' + encode() + chQuery(); if(h !== location.hash) history.replaceState(null, '', location.pathname + location.search + h); } catch(e) {} }
 };
 let prepEndAt = 0, prepPeek = false, prepHidden = false;
 const prepOver = () => !!prepEndAt && Date.now() >= prepEndAt;
@@ -1394,7 +1425,7 @@ function encode(){
   if(RC[state.rep]){ t.push('w' + RC[state.rep]); if(state.rep === 'w' && state.repDays) t.push('k' + state.repDays); }
   if(state.icons) t.push('i1');
   if(state.titleIcon && ICON_KEYS.includes(state.titleIcon)) t.push('i' + (1000 + ICON_KEYS.indexOf(state.titleIcon)));
-  if(state.route || state.link || state.place) t.push('r' + ((state.route ? 1 : 0) | (state.link ? 2 : 0) | (state.place ? 4 : 0)));   // 1 Route, 2 Info-Link, 4 Ort
+  if(state.route || state.link || state.place || state.addr) t.push('r' + ((state.route ? 1 : 0) | (state.link ? 2 : 0) | (state.place ? 4 : 0) | (state.addr ? 8 : 0)));   // 1 Route, 2 Info-Link, 4 Ort-Link, 8 Adresse
   { const tw = (state.stations.some(s => s.early && s.whyx && s.whyx.trim()) ? 1 : 0) + ((state.notes || '').trim() ? 2 : 0) + ((state.notes || '').trim() && state.notesImp ? 4 : 0); if(tw) t.push('t' + tw); }   // 1 eigene Gründe, 2 Informationen, 4 wichtig
   if(state.stations.some(s => s.info && s.info.trim())) t.push('l1');
   const code = t.join('');
@@ -1402,8 +1433,8 @@ function encode(){
   // eigene Gründe: hinter den Beschreibungen, angezeigt durch t1 (dann stehen alle Beschreibungen vollständig davor)
   const ownWhy = state.stations.some(s => s.early && s.whyx && s.whyx.trim());
   const ownInfo = state.stations.some(s => s.info && s.info.trim());
-  const extra = [state.title, ...(state.route ? [state.route] : []), ...(state.link ? [state.link, state.linkName || ''] : []), ...(state.place ? [state.place] : []), ...state.stations.map(s => s.desc), ...(ownWhy ? state.stations.map(s => s.early ? s.whyx || '' : '') : []), ...(ownInfo ? state.stations.map(s => s.info || '') : []), ...((state.notes || '').trim() ? [state.notes.trim()] : [])];
-  const keep = (state.route ? 2 : 1) + (state.link ? 2 : 0) + (state.place ? 1 : 0) + (ownWhy ? state.stations.length : 0) + (ownInfo ? state.stations.length : 0) + ((state.notes || '').trim() ? state.stations.length + 1 : 0);   // mit Informationen: alles bis dahin behalten
+  const extra = [state.title, ...(state.route ? [state.route] : []), ...(state.link ? [state.link, state.linkName || ''] : []), ...(state.place ? [state.place] : []), ...(state.addr ? [state.addr] : []), ...state.stations.map(s => s.desc), ...(ownWhy ? state.stations.map(s => s.early ? s.whyx || '' : '') : []), ...(ownInfo ? state.stations.map(s => s.info || '') : []), ...((state.notes || '').trim() ? [state.notes.trim()] : [])];
+  const keep = (state.route ? 2 : 1) + (state.link ? 2 : 0) + (state.place ? 1 : 0) + (state.addr ? 1 : 0) + (ownWhy ? state.stations.length : 0) + (ownInfo ? state.stations.length : 0) + ((state.notes || '').trim() ? state.stations.length + 1 : 0);   // mit Informationen: alles bis dahin behalten
   while(extra.length > keep && !String(extra[extra.length-1]).trim()) extra.pop();
   return extra.some(x => String(x).trim()) ? code + '.' + extra.map(enc).join('.') : code;
 }
@@ -1412,8 +1443,8 @@ function decode(text){
   const m = text.match(/(?<![a-z])zt((?:-?[a-z]\d+)+)/i);
   if(!m) return false;
   const toks = [...m[1].toLowerCase().replace(/-/g,'').matchAll(/([a-z])(\d+)/g)].map(x => [x[1], x[2], parseInt(x[2], 10)]);
-  const n = {date:'', title:'', titleIcon:'', notes:'', notesImp:false, route:'', place:'', link:'', linkName:'', icons:false, buffer:'', rep:'', repDays:0, losLate:0, mode:''};
-  let hasRoute = false, hasLink = false, hasPlace = false, hasOwnWhy = false, hasInfo = false, hasNotes = false, S = [];
+  const n = {chId:'', chT:0, chDiff:null, showPrep:true, date:'', title:'', titleIcon:'', notes:'', notesImp:false, route:'', place:'', addr:'', link:'', linkName:'', icons:false, buffer:'', rep:'', repDays:0, losLate:0, mode:''};
+  let hasRoute = false, hasLink = false, hasPlace = false, hasAddr = false, hasOwnWhy = false, hasInfo = false, hasNotes = false, S = [];
   const common = (k, v, num) => {
     if(k === 'p' && num >= 0 && num <= 600) n.prep = v;   // ältere Links: Vorbereitungszeit
     else if(k === 'm'){ n.showPrep = v !== '0' && v !== '3'; if(v === '2' || v === '3') n.mode = 'a'; }
@@ -1423,7 +1454,7 @@ function decode(text){
     else if(k === 'd' && /^20\d\d(0[1-9]|1[0-2])(0[1-9]|[12]\d|3[01])$/.test(v)) n.date = `${v.slice(0,4)}-${v.slice(4,6)}-${v.slice(6)}`;
     else if(k === 'i' && num >= 1000 && num < 1000 + ICON_KEYS.length) n.titleIcon = ICON_KEYS[num - 1000];   // Symbol zum Titel
     else if(k === 'i') n.icons = v === '1';
-    else if(k === 'r' && num >= 1 && num <= 7){ hasRoute = !!(num & 1); hasLink = !!(num & 2); hasPlace = !!(num & 4); }
+    else if(k === 'r' && num >= 1 && num <= 15){ hasRoute = !!(num & 1); hasLink = !!(num & 2); hasPlace = !!(num & 4); hasAddr = !!(num & 8); }
     else if(k === 't' && num >= 1 && num <= 7){ hasOwnWhy = !!(num & 1); hasNotes = !!(num & 2); n.notesImp = !!(num & 4); }
     else if(k === 'l') hasInfo = v === '1';
     else if(k === 'g' && num > 0 && num <= 120) n.buffer = 'm' + num;
@@ -1483,7 +1514,8 @@ function decode(text){
     n.title = (segs.shift() || '').slice(0, 60);
     if(hasRoute) n.route = cleanRoute(segs.shift() || '');
     if(hasLink){ n.link = cleanRoute(segs.shift() || ''); n.linkName = (segs.shift() || '').slice(0, 40); }
-    if(hasPlace) n.place = cleanRoute(segs.shift() || '');
+    if(hasPlace){ const v = segs.shift() || ''; n.place = cleanRoute(v); if(!n.place) n.addr = addrClean(v); }   // ältere Links: Adresse im Ort-Feld
+    if(hasAddr) n.addr = addrClean(segs.shift() || '');
     segs.slice(0, S.length).forEach((d, i) => { S[i].desc = d.slice(0, 40); });
     if(hasOwnWhy) segs.slice(S.length, 2 * S.length).forEach((d, i) => { S[i].whyx = d.slice(0, 40); });
     if(hasInfo){ const o = (hasOwnWhy ? 2 : 1) * S.length; segs.slice(o, o + S.length).forEach((d, i) => { S[i].info = d.slice(0, 120); }); }
@@ -1493,7 +1525,7 @@ function decode(text){
   Object.assign(state, n);
   return true;
 }
-if(decode(location.hash.slice(1))){ normalize(); state.liveId = liveFromLink(location.hash); }
+if(decode(location.hash.slice(1))){ normalize(); chSet(location.hash); }
 
 /* ---------- Berechnung ---------- */
 // nächster Weg ab Station k – entfallene Stationen werden übersprungen (Wegzeiten addiert)
@@ -1506,6 +1538,14 @@ function liveKey(id){
   return ((a >>> 0).toString(36) + (b >>> 0).toString(36)).slice(0, 9);
 }
 // Live-Kennung aus einem Link; mit passendem Schlüssel „s=…“ darf dieses Gerät auch Verspätungen senden
+// Kanal aus dem Link: „k=“ (geteilter Plan – wird automatisch live, sobald der Sender startet), „live=“ (älter: gleich live), „t=“ (Stand des Plans), „s=“ (Mitsende-Schlüssel)
+function chFromLink(text){
+  const T = String(text), km = T.match(/[?&]k=([a-z0-9]{8,32})/i), lm = T.match(/[?&]live=([a-z0-9]{8,32})/i), tm = T.match(/[?&]t=([a-z0-9]{4,12})/i);
+  const live = liveFromLink(T), ch = live || (km ? km[1].toLowerCase() : '');
+  if(ch && !live){ const sm = T.match(/[?&]s=([a-z0-9]{4,16})/i); if(sm && sm[1].toLowerCase() === liveKey(ch)){ try { const o = JSON.parse(LS.getItem('tpLiveOwn') || '[]'); if(!o.includes(ch)) LS.setItem('tpLiveOwn', JSON.stringify([...o, ch].slice(-20))); } catch(e){} } }
+  return {ch, live, t: tm ? parseInt(tm[1], 36) || 0 : 0};
+}
+function chSet(text){ const L = chFromLink(text); state.chId = L.ch; state.liveId = L.live; state.chT = L.t; }
 function liveFromLink(text){
   const lm = String(text).match(/[?&]live=([a-z0-9]{8,32})/i); if(!lm) return '';
   const id = lm[1].toLowerCase(), km = String(text).match(/[?&]s=([a-z0-9]{4,16})/i);
@@ -1876,17 +1916,17 @@ function transitInfo(c, i){
 
 
 /* Verspätungs-Schnellwahl (auch bei zugeklappter Station sichtbar): Haltestelle, Abflug, Ankunft */
-const DELAYS = [1,2,3,5,7,10,15,20,25,30,40,45,60,90,120];
+const DELAYS = MINS.filter(m => m > 0);   // Verspätung: gleiche Auswahl wie bei der Dauer (1 Min. bis 24 Std.)
 const ICO_LATE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9.5 2.5h5"/></svg>';
 function delayRow(s, i){
   if(!DEP(s.type) || !s.fixed) return '';
   const cur = +s.delay || 0, w = depWord(s.type);
   return `<div class="delay"><span class="dlt">${ICO_LATE}Verspätung</span><span class="dls"><label class="dl${cur ? ' on' : ''}">${w}<select data-f="delay" aria-label="${w}: Verspätung von Station ${i+1}">${lateOpts(cur, 'pünktlich')}</select></label></span></div>`;
 }
-const EARLY = [-60,-45,-30,-25,-20,-15,-10,-7,-5,-3,-2,-1];
-const earlyOpts = (cur, zero, known = false) => EARLY.concat(cur < 0 && !EARLY.includes(cur) ? [cur] : []).sort((a, b) => a - b).map(m => `<option value="${m}"${cur === m ? ' selected' : ''}>−${-m} Min.</option>`).join('') + lateOpts(cur, zero, known);
+const EARLY = DELAYS.map(m => -m).reverse();   // früher: ebenso
+const earlyOpts = (cur, zero, known = false) => EARLY.concat(cur < 0 && !EARLY.includes(cur) ? [cur] : []).sort((a, b) => a - b).map(m => `<option value="${m}"${cur === m ? ' selected' : ''}>−${dur(-m)}</option>`).join('') + lateOpts(cur, zero, known);
 // „–“ = keine Angabe, „pünktlich“ = 0 Min. und bekannt (kein „ca.“ mehr, Rückmeldung erledigt)
-const lateOpts = (cur, zero, known = false) => `<option value="0"${cur || (known && zero !== 'pünktlich') ? '' : ' selected'}>${zero}</option>` + (zero !== 'pünktlich' ? `<option value="p"${!cur && known ? ' selected' : ''}>pünktlich</option>` : '') + DELAYS.concat(cur > 0 && !DELAYS.includes(cur) ? [cur] : []).sort((a, b) => a - b).map(m => `<option value="${m}"${cur === m ? ' selected' : ''}>+${m} Min.</option>`).join('');
+const lateOpts = (cur, zero, known = false) => `<option value="0"${cur || (known && zero !== 'pünktlich') ? '' : ' selected'}>${zero}</option>` + (zero !== 'pünktlich' ? `<option value="p"${!cur && known ? ' selected' : ''}>pünktlich</option>` : '') + DELAYS.concat(cur > 0 && !DELAYS.includes(cur) ? [cur] : []).sort((a, b) => a - b).map(m => `<option value="${m}"${cur === m ? ' selected' : ''}>+${dur(m)}</option>`).join('');
 /* Verspätung auf dem Weg zu Station j: kleine Schnellwahl zwischen den Stationen */
 /* gibt es ein automatisches „Los“ vor dieser (ersten) Station? Nicht bei „Los“, Ankunft oder ohne Weg dorthin */
 const autoLos = s => !!s && s.type !== 'go' && s.type !== 'arrival' && (+s.after > 0 || !!s.buf);
@@ -2169,10 +2209,11 @@ function syncUI(){
   $('notesImp').checked = !!state.notesImp;
   $('route').value = state.route;
   $('place').value = state.place || '';
+  $('addr').value = state.addr || '';
   $('link').value = state.link || ''; $('linkName').value = state.linkName || '';
   $('icons').checked = state.icons;
-  $('withLink').checked = state.withLink;
-  $('withLinkRow').classList.toggle('hide', !APP_URL);
+  $('withEdit').checked = state.withEdit !== false;
+  $('noteShort').checked = !!state.noteShort;
   syncDate();
   renderStations();
 }
@@ -2262,17 +2303,17 @@ function render(){
   $('titleLine').classList.toggle('hide', !ttl);
   document.title = ttl ? `${ttl} – Zeitplaner` : 'Zeitplaner';
   $('routeLink').classList.toggle('hide', !state.route);
-  $('placeLink').classList.toggle('hide', !state.place); if(state.place) $('placeLink').href = state.place;
+  $('placeLink').classList.toggle('hide', !state.place && !state.addr); if(state.place || state.addr){ $('placeLink').href = placeUrl(); $('placeLink').title = state.addr || 'Ort in der Karten-App öffnen'; }
   $('infoLink').classList.toggle('hide', !state.link);
   if(state.link){ $('infoLink').href = state.link; $('infoLinkTxt').textContent = ((state.linkName || '').trim() || 'Infos öffnen') + (state.liveBase && (state.link !== state.liveBase.link || (state.linkName || '') !== state.liveBase.linkName) || (!state.liveBase && liveInfoChg()) ? ' (geändert)' : ''); }
-  const qrKey = JSON.stringify([state.place || '', state.route, state.link || '', state.linkName || '']);
+  const qrKey = JSON.stringify([state.addr || '', state.place || '', state.route, state.link || '', state.linkName || '']);
   if($('qrs').dataset.k !== qrKey){
     $('qrs').dataset.k = qrKey;
-    const qi = [state.place && ['Ort', state.place], state.route && ['Route', state.route], state.link && [(state.linkName || '').trim() || 'Infos', state.link]].filter(Boolean);
+    const qi = [(state.place || state.addr) && ['Ort', placeUrl()], state.route && ['Route', state.route], state.link && [(state.linkName || '').trim() || 'Infos', state.link]].filter(Boolean);
     $('qrs').innerHTML = qi.map(([t, u]) => { try { return `<figure>${QR.svg(u)}<figcaption><b>${esc(t)}</b><span>${esc(u.length > 60 ? u.slice(0, 57) + '…' : u)}</span></figcaption></figure>`; } catch(e){ return ''; } }).join('');
   }
   if(state.route) $('routeLink').href = state.route;
-  { const u = APP_URL ? `${APP_URL}#${encode()}` : '';   // Druck: QR-Code oben rechts – Plan in der App öffnen
+  { const u = APP_URL ? `${APP_URL}#${encode()}${chQuery()}` : '';   // Druck: QR-Code oben rechts – Plan in der App öffnen
     const qs = [u && ['In der App öffnen', u]].filter(Boolean), k = JSON.stringify(qs);
     if($('hqr').dataset.k !== k){ $('hqr').dataset.k = k; $('hqr').innerHTML = qs.map(([t, x]) => { try { return `<figure>${QR.svg(x)}<figcaption>${esc(t)}</figcaption></figure>`; } catch(e){ return ''; } }).join(''); } }
 
@@ -2347,7 +2388,7 @@ function render(){
     if(s.type === 'prep'){
       // Vorbereitung: eigene Zeile, kleine graue Uhrzeit, Beschreibung ersetzt „Vorbereiten“
       if(showP){
-        steps.push({k: label(s), m: c.arr[k], ca: c.arrA[k], prepStep:true, ready: firstPrep && k < L0, pEnd: c.arr[k] + s.stay, info: (s.info || '').trim(),
+        steps.push({k: label(s), m: c.arr[k], ca: c.arrA[k], prepStep:true, pk: k, ready: firstPrep && k < L0, pEnd: c.arr[k] + s.stay, info: (s.info || '').trim(),
           d: `${ca(s.stayCa, dur(s.stay))}${k >= L0 && k < last ? ` · bis ${ca(c.leaveA[k], fmt(c.leave[k]))}` : ''}`, ic:'⏰', fixed: s.fixed && toMin(s.time) !== null,
           note: ` (${ca(s.stayCa, dur(s.stay))})`});
         firstPrep = false;
@@ -2460,7 +2501,9 @@ function render(){
   { const bc = liveBaseC();
     if(bc && !c.rel){
       const pc = {...c.plan, delay: S.map(() => 0), adel: S.map(() => 0), ld: S.map(() => 0), rideT: c.rideT};
-      steps.forEach(st => { const k = st.si !== undefined ? st.si : st.si0; if(st.ev === undefined || k === undefined || bc.arr[k] === undefined || st.anchor) return;
+      steps.forEach(st => { if(st.bin === 'los' && Number.isFinite(bc.dep)){ const o = Math.round(bc.dep), nw = Math.round(c.depart); if(o !== nw && !(st.m !== undefined && Math.round(st.m) !== nw)) st.bw = o; return; }   // Los: geplante Abfahrt vorher/jetzt
+        if(st.prepStep && st.pk !== undefined && bc.arr[st.pk] !== undefined){ const o = Math.round(bc.arr[st.pk]), nw = Math.round(pc.arr[st.pk]); if(Number.isFinite(o) && o !== nw) st.bw = o; return; }   // Vorbereitung
+        const k = st.si !== undefined ? st.si : st.si0; if(st.ev === undefined || k === undefined || bc.arr[k] === undefined || st.anchor) return;
         const o = Math.round(st.tf(bc)), nw = Math.round(st.tf(pc)); if(Number.isFinite(o) && o !== nw && !(st.m !== undefined && Math.round(st.m) !== nw)) st.bw = o; });   // mit Verspätung: stattdessen die neue geplante Zeit (bzw. bei „ca.“ gar keine) durchgestrichen
     } }
   const all = steps, view = [];
@@ -2538,7 +2581,24 @@ function render(){
   $('printDate').textContent = !c.rel && !state.rep && !state.date && word ? `, ${dLong(base)}` : '';
 
   // „ca.“-Zeiten: keine alte Uhrzeit und keine „+10 Min.“ – war ja nur ungefähr; die neue Zeit bleibt rot (nur in der Anzeige)
-  $('plan').innerHTML = steps.map((s0, i) => { const s = s0; const nt = !!s.anchor; return `<li class="${s.cancel ? 'cancel ' : ''}${s.fixed ? 'fixed' : ''}${s.fixed && s.ca ? ' approx' : ''}${s.prepStep || s.orga ? ' ready' : ''}${s.si !== undefined && state.stations[s.si] && state.stations[s.si].type === 'pause' ? ' pse' : ''}${nt ? ' notime' : ''}" data-i="${i}"><span class="tc">${s.depLab ? `<span class="tlab">${s.depLab}</span>` : ''}${!nt && s.bw !== undefined && !s.cancel && !(!s.noWas && s.was !== undefined && s.was !== s.m) ? `<s class="bw" title="ursprüngliche Zeit (vor Änderungen am Plan)">${fmtD(s.bw)}</s>` : ''}${!nt && !s.noWas && s.was !== undefined && s.was !== s.m ? `<s class="was">${fmtD(s.was)}</s>` : ''}<time${!nt && s.was !== undefined && s.was !== s.m ? ` class="moved${s.m < s.was ? ' earlier' : ''}"` : ''}>${s.dotIcon ? `<span class="pdot ico" data-ic="${s.dotIcon}">${DOT_ICONS[s.dotIcon]}</span>` : `<span class="pdot${s.stop ? ' small' : ''}"></span>`}${nt ? '' : `<span class="tv${s.ca && !s.fixed ? ' approx' : ''}">${s.ca ? '<span class="ca-s">ca.</span>' : ''}${fmtD(s.m)}</span>`}</time>${relWord(s.m) && !nt ? `<span class="rv">${relWord(s.m)}</span>` : ''}${s.expA !== undefined ? `<span class="exp">erwartet<b>${fmtD(s.expA)}</b></span>` : ''}${s.m2 !== undefined ? `<span class="t2">${s.rideArr ? 'Ankunft' : 'bis'}${s.latest ? ' max' : ''}${s.ca2 ? ' ca.' : ''} ${s.bw2 !== undefined && !s.cancel && !(!s.noWas2 && s.was2 !== undefined && s.was2 !== s.m2) ? `<s class="bw">${fmtD(s.bw2)}</s>` : ''}${s.was2 !== undefined && s.was2 !== s.m2 ? `${s.noWas2 ? '' : `<s>${fmtD(s.was2)}</s> `}<b class="moved${s.m2 < s.was2 ? ' earlier' : ''}">` : '<b>'}${fmtD(s.m2)}</b></span>` : ''}</span><div><span class="k">${esc(s.k)}${s.mainRow && state.liveId && S[s.si] && S[s.si].added ? '<span class="newtag" title="Nachträglich hinzugekommen">neu</span>' : ''}${dayNote(s.m)}${s.cancel ? '<span class="lateb cancb">entfällt</span>' : ''}${s.tooLate ? `<span class="lateb">${esc(s.tooLate)}</span>` : ''}${s.wait ? `<span class="lateb waitb">${esc(s.wait)}</span>` : ''}${s.late ? `<span class="lateb${s.late < 0 ? ' earlyb' : ''}">${s.late > 0 ? '+' : '−'}${Math.abs(s.late)} Min.</span>` : ''}</span>${s.al ? `<span class="al">${esc(s.al)}</span>` : ''}${s.d ? `<span class="d">${esc(relText(s.d))}</span>` : ''}${s.info ? `<span class="in">${esc(s.info)}</span>` : ''}${binMode && !relMode && !s.cancel && (s.bin || s.canLeave) ? binButtons(s, i) : ''}${binMode ? delayCtl(s, s.si !== undefined && s.bin !== 'los' && steps.findIndex(x => x.si === s.si && x.bin !== 'los') === i, s.si !== undefined && s.bin !== 'los' && !s.merge && steps.reduce((m, x, j) => x.si === s.si && x.bin !== 'los' && !x.merge ? j : m, -1) === i) : ''}</div><span class="cd"></span></li>`; }).join('');
+  $('plan').innerHTML = steps.map((s0, i) => { const s = s0; const nt = !!s.anchor; return `<li class="${s.cancel ? 'cancel ' : ''}${s.fixed ? 'fixed' : ''}${s.fixed && s.ca ? ' approx' : ''}${s.prepStep || s.orga ? ' ready' : ''}${s.si !== undefined && state.stations[s.si] && state.stations[s.si].type === 'pause' ? ' pse' : ''}${nt ? ' notime' : ''}" data-i="${i}"><span class="tc">${s.depLab ? `<span class="tlab">${s.depLab}</span>` : ''}${!nt && s.bw !== undefined && !s.cancel && !(!s.noWas && s.was !== undefined && s.was !== s.m) ? `<s class="bw" title="ursprüngliche Zeit (vor Änderungen am Plan)">${fmtD(s.bw)}</s>` : ''}${!nt && !s.noWas && s.was !== undefined && s.was !== s.m ? `<s class="was">${fmtD(s.was)}</s>` : ''}<time${!nt && s.was !== undefined && s.was !== s.m ? ` class="moved${s.m < s.was ? ' earlier' : ''}"` : ''}>${s.dotIcon ? `<span class="pdot ico" data-ic="${s.dotIcon}">${DOT_ICONS[s.dotIcon]}</span>` : `<span class="pdot${s.stop ? ' small' : ''}"></span>`}${nt ? '' : `<span class="tv${s.ca && !s.fixed ? ' approx' : ''}">${s.ca ? '<span class="ca-s">ca.</span>' : ''}${fmtD(s.m)}</span>`}</time>${relWord(s.m) && !nt ? `<span class="rv">${relWord(s.m)}</span>` : ''}${s.expA !== undefined ? `<span class="exp">erwartet<b>${fmtD(s.expA)}</b></span>` : ''}${s.m2 !== undefined ? `<span class="t2">${s.rideArr ? 'Ankunft' : 'bis'}${s.latest ? ' max' : ''}${s.ca2 ? ' ca.' : ''} ${s.bw2 !== undefined && !s.cancel && !(!s.noWas2 && s.was2 !== undefined && s.was2 !== s.m2) ? `<s class="bw">${fmtD(s.bw2)}</s>` : ''}${s.was2 !== undefined && s.was2 !== s.m2 ? `${s.noWas2 ? '' : `<s>${fmtD(s.was2)}</s> `}<b class="moved${s.m2 < s.was2 ? ' earlier' : ''}">` : '<b>'}${fmtD(s.m2)}</b></span>` : ''}</span><div><span class="k">${esc(s.k)}${s.mainRow && S[s.si] && ((state.liveId && S[s.si].added) || (!state.liveId && state.chDiff && state.chDiff.st && !state.chDiff.st[chKey(S, s.si)])) ? '<span class="newtag" title="Nachträglich hinzugekommen">neu</span>' : ''}${dayNote(s.m)}${s.cancel ? '<span class="lateb cancb">entfällt</span>' : ''}${s.tooLate ? `<span class="lateb">${esc(s.tooLate)}</span>` : ''}${s.wait ? `<span class="lateb waitb">${esc(s.wait)}</span>` : ''}${s.late ? `<span class="lateb${s.late < 0 ? ' earlyb' : ''}">${s.late > 0 ? '+' : '−'}${Math.abs(s.late)} Min.</span>` : ''}</span>${s.al ? `<span class="al">${esc(s.al)}</span>` : ''}${s.d ? `<span class="d">${esc(relText(s.d))}</span>` : ''}${s.info ? `<span class="in">${esc(s.info)}</span>` : ''}${binMode && !relMode && !s.cancel && (s.bin || s.canLeave) ? binButtons(s, i) : ''}${binMode ? delayCtl(s, s.si !== undefined && s.bin !== 'los' && steps.findIndex(x => x.si === s.si && x.bin !== 'los') === i, s.si !== undefined && s.bin !== 'los' && !s.merge && steps.reduce((m, x, j) => x.si === s.si && x.bin !== 'los' && !x.merge ? j : m, -1) === i) : ''}</div><span class="cd"></span></li>`; }).join('');
+  // geteilter Plan, vom Absender aktualisiert: entfernte Stationen als durchgestrichene Zeile an ihrer alten Stelle
+  if(!state.liveId && state.chDiff && Array.isArray(state.chDiff.keys)){
+    const D = state.chDiff, nk = S.map((x, k) => chKey(S, k)), lis = [...$('plan').querySelectorAll('li[data-i]')];
+    D.keys.forEach((key, j) => {
+      if(nk.includes(key)) return;
+      let p = j - 1; while(p >= 0 && !nk.includes(D.keys[p])) p--;
+      const k = p >= 0 ? nk.indexOf(D.keys[p]) : -1, b = D.st && D.st[key], t = b && Number.isFinite(b.arr) && !c.rel ? fmtD(b.arr) : '';
+      const li = document.createElement('li'); li.className = 'gone'; li.title = 'Vom Absender entfernt';
+      li.innerHTML = `<span class="tc"><time><span class="pdot small"></span>${t ? `<span class="tv"><s>${t}</s></span>` : ''}</time></span><div><span class="k"><s>${esc(D.names[j] || 'Station')}</s><span class="lateb goneb">entfernt</span></span></div>`;
+      // Platz: nach der Uhrzeit (alte Ankunftszeit), sonst nach der Station, die vorher davor stand
+      let before = null, after = null;
+      if(b && Number.isFinite(b.arr) && !c.rel) before = lis.find(el => { const st = steps[+el.dataset.i]; const ot = st && (st.bw !== undefined ? st.bw : st.m); return Number.isFinite(ot) && ot > b.arr; }) || null;   // alte Zeiten vergleichen (verschobene Stationen stehen sonst falsch)
+      else if(k >= 0) lis.forEach(el => { const st = steps[+el.dataset.i]; if(st && (st.si === k || st.si0 === k)) after = el; });
+      while(before && before.previousElementSibling && before.previousElementSibling.classList.contains('gone')) before = before.previousElementSibling;   // mehrere entfernte: Reihenfolge behalten
+      if(before) before.before(li); else if(after) after.after(li); else if(b && Number.isFinite(b.arr) && !c.rel) $('plan').appendChild(li); else { const first = lis[0]; if(first) first.before(li); else $('plan').appendChild(li); }
+    });
+  }
 
   if(!edited){
     const lines = [];
@@ -2577,11 +2637,23 @@ function render(){
     }
     if((state.notes || '').trim()) lines.push('', ...state.notes.trim().split(/\r?\n/));   // Informationen aus den Einstellungen
     const ic = x => state.icons ? x + ' ' : '';
-    if(state.place) lines.push('', `${ic('📍')}Ort: ${state.place}`);
-    if(state.route) lines.push(...(state.place ? [] : ['']), `${ic('🗺️')}Route: ${state.route}`);
-    if(state.link) lines.push(...(state.route || state.place ? [] : ['']), `${ic('ℹ️')}${(state.linkName || '').trim() || 'Infos'}: ${state.link}`);
-    if(state.withLink && APP_URL) lines.push('', `${ic('🔗')}Zeitplan öffnen: ${APP_URL}#${encode()}`);
-    $('note').value = lines.join('\n');
+    if(state.addr) lines.push('', `${ic('📍')}Ort: ${state.addr}`);
+    if(state.place) lines.push(...(state.addr ? [] : ['']), `${ic(state.addr ? '🗺️' : '📍')}${state.addr ? 'Karte' : 'Ort'}: ${state.place}`);
+    if(state.route) lines.push(...(state.place || state.addr ? [] : ['']), `${ic('🗺️')}Route: ${state.route}`);
+    if(state.link) lines.push(...(state.route || state.place || state.addr ? [] : ['']), `${ic('ℹ️')}${(state.linkName || '').trim() || 'Infos'}: ${state.link}`);
+    if(APP_URL) lines.push('', `${ic('🔗')}Zeitplan öffnen: ${APP_URL}#${encode()}${chQuery()}`);
+    let own = false; try { own = chOwn(); } catch(e){}
+    const editOk = !!(APP_URL && state.chId && own); $('withEditRow').classList.toggle('hide', !editOk);   // Bearbeitungslink nur für den Absender
+    const editL = editOk && state.withEdit !== false ? `Bearbeiten (nur für dich): ${APP_URL}#${encode()}${chQuery()}&s=${liveKey(state.chId)}` : '';
+    if(editL) lines.push(`${ic('✏️')}${editL}`);
+    let out = lines;
+    if(state.noteShort){   // Kurzfassung wie beim Teilen
+      out = shareIntro().split('\n');
+      if(APP_URL) out.push(`${APP_URL}#${encode()}${chQuery()}`); else if(/^👉/.test(out[out.length - 1] || '')) out.pop();
+      if(editL) out.push('', `✏️ ${editL}`);
+      if(!state.icons) out = out.map(l => l.replace(/^(?:\p{Extended_Pictographic}|\p{Emoji_Presentation})\uFE0F?\s*/u, ''));
+    }
+    $('note').value = out.join('\n');
   }
   tick();
   save();
@@ -2736,7 +2808,7 @@ function tick(){
   splitNow();
   if(steps.length && !am() && prepHidden !== (prepOver() && !prepPeek)){ render(); return; }   // Vorbereitung gerade vorbei
   if(am() && orgaNext && now >= orgaNext && state.showPrep !== false && !prepPeek){ render(); return; }   // Orga-Punkt gerade vorbei
-  const items = [...document.querySelectorAll('#plan li')];
+  const items = [...document.querySelectorAll('#plan li:not(.gone)')];
   if(!steps.length || !items.length){
     $('cdReady').textContent = '–'; $('cdDep').textContent = '–';
     $('track').style.height = $('fill').style.height = '0'; $('nowdot').classList.add('hide');
@@ -2811,7 +2883,7 @@ function dragClear(key, L0){   // alles ab Ereignis „key“ zurücksetzen; dav
     if(2 * j + 2 >= key){ x.delay = 0; x.knownL = false; x.knownD = false; } else { if(rL(x)) x.knownL = true; if(rD(x)) x.knownD = true; }
   });
 }
-const dragYs = () => { const fr = $('flow').getBoundingClientRect().top; return [...document.querySelectorAll('#plan li')].map(li => { const d = li.querySelector('.pdot') || li.querySelector('time'), r = d.getBoundingClientRect(); return r.top - fr + r.height / 2; }); };
+const dragYs = () => { const fr = $('flow').getBoundingClientRect().top; return [...document.querySelectorAll('#plan li:not(.gone)')].map(li => { const d = li.querySelector('.pdot') || li.querySelector('time'), r = d.getBoundingClientRect(); return r.top - fr + r.height / 2; }); };
 $('nowdot').addEventListener('pointerdown', e => {
   if(!binMode || relMode || !steps.length || !lastPlan) return;
   e.preventDefault();
@@ -2897,7 +2969,7 @@ document.addEventListener('visibilitychange', () => { if(!document.hidden) rende
 const ro = new ResizeObserver(() => tick()); ro.observe($('flow'));
 
 /* ---------- Eingaben ---------- */
-const update = () => { edited = false; $('copyMsg').textContent = ''; render(); try { syncClr(); } catch(e){} try { const n = $('tplName'); if(!tplNameEdited && document.activeElement !== n){ const v = tplSuggest(); if(n.value !== v) n.value = v; } } catch(e){} };   // Namensvorschlag immer aktuell (z. B. beim Tippen des Titels)
+const update = () => { edited = false; $('copyMsg').textContent = ''; if(chEdit){ const fresh = Date.now() - chEdit < 400; chEdit = false; try { if(fresh && !liveApplying) chFork(); } catch(e){} }  /* nur direkt nach einer Eingabe in den Einstellungen */ render(); try { chInfo(); } catch(e){} try { syncClr(); } catch(e){} try { const n = $('tplName'); if(!tplNameEdited && document.activeElement !== n){ const v = tplSuggest(); if(n.value !== v) n.value = v; } } catch(e){} };   // Namensvorschlag immer aktuell (z. B. beim Tippen des Titels)
 $('title').addEventListener('input', e => { state.title = e.target.value; if(!state.titleIcoMan && !(state.titleIcon && !state.titleIconAuto)){ const g = iconGuess(state.title); if(g !== (state.titleIconAuto ? state.titleIcon : '')){ if(g || state.titleIconAuto){ state.titleIcon = g; state.titleIconAuto = !!g; renderTitleIco(); } } } update(); });   // Symbol zum Titel automatisch, solange nicht selbst gewählt
 /* Symbol zum Titel (optional) – erscheint vor dem Titel oben, im Aushang, Druck und Text */
 function tIcoSvg(){ const k = state.titleIcon; return k && k !== 'dot' && DOT_ICONS[k] ? DOT_ICONS[k] : ''; }
@@ -2914,16 +2986,16 @@ $('titleIco').addEventListener('click', e => {
 });
 $('notes').addEventListener('input', e => { state.notes = e.target.value.slice(0, 1000); update(); });
 // „Leeren“ bei Route, Info-Link (mit Beschreibung) und Informationen – rückgängig machbar
-const CLR = {place: ['place'], route: ['route'], link: ['link', 'linkName'], notes: ['notes']};
+const CLR = {place: ['addr', 'place'], route: ['route'], link: ['link', 'linkName'], notes: ['notes']};
 function syncClr(){ document.querySelectorAll('button[data-clr]').forEach(b => { b.hidden = !CLR[b.dataset.clr].some(f => String(state[f] || '').trim()); }); }
 document.addEventListener('click', e => {
   const b = e.target.closest('button[data-clr]'); if(!b) return;
   undoState = JSON.stringify(state);
   CLR[b.dataset.clr].forEach(f => { state[f] = ''; const el = $(f); if(el) el.value = ''; });
   update(); syncClr(); $(CLR[b.dataset.clr][0]).focus();
-  showUndo(b.dataset.clr === 'notes' ? 'Informationen geleert.' : b.dataset.clr === 'route' ? 'Link zur Route geleert.' : b.dataset.clr === 'place' ? 'Link zum Ort geleert.' : 'Link für Infos geleert.');
+  showUndo(b.dataset.clr === 'notes' ? 'Informationen geleert.' : b.dataset.clr === 'route' ? 'Link zur Route geleert.' : b.dataset.clr === 'place' ? 'Ort geleert.' : 'Link für Infos geleert.');
 });
-['place', 'route', 'link', 'linkName', 'notes'].forEach(id => $(id).addEventListener('input', () => syncClr()));
+['addr', 'place', 'route', 'link', 'linkName', 'notes'].forEach(id => $(id).addEventListener('input', () => syncClr()));
 syncClr();
 $('notesImp').addEventListener('change', e => { state.notesImp = e.target.checked; update(); });
 // Formatierungs-Knöpfe: Auswahl einrahmen bzw. Zeilen mit Zeichen beginnen
@@ -2941,7 +3013,8 @@ document.querySelector('.ntools').addEventListener('click', e => {
   t.focus(); state.notes = t.value.slice(0, 1000); update();
 });
 $('route').addEventListener('input', e => { state.route = cleanRoute(e.target.value); update(); });
-$('place').addEventListener('input', e => { state.place = cleanRoute(e.target.value); update(); });
+$('place').addEventListener('input', e => { state.place = placeClean(e.target.value); update(); });
+$('addr').addEventListener('input', e => { state.addr = addrClean(e.target.value); update(); });
 $('place').addEventListener('blur', () => { $('place').value = state.place || ''; });
 $('link').addEventListener('input', e => { state.link = cleanRoute(e.target.value); update(); });
 $('link').addEventListener('blur', () => { $('link').value = state.link || ''; });
@@ -2959,7 +3032,8 @@ $('repDays').addEventListener('click', e => {
 });
 $('route').addEventListener('blur', () => { $('route').value = state.route; });
 $('icons').addEventListener('change', e => { state.icons = e.target.checked; update(); });
-$('withLink').addEventListener('change', e => { state.withLink = e.target.checked; update(); });
+$('noteShort').addEventListener('change', e => { state.noteShort = e.target.checked; update(); });
+$('withEdit').addEventListener('change', e => { state.withEdit = e.target.checked; update(); });
 
 document.querySelectorAll('input[name=dateMode]').forEach(r => r.addEventListener('change', e => {
   if(e.target.value === 'none'){ state.date = ''; calOpen = false; }
@@ -3128,7 +3202,7 @@ const TPL_KEY = 'zeitplan-vorlagen';
 // aufgeklappt oder zu – merkt sich der Browser
 try { $('tplDet').open = LS.getItem('tpTplOpen') === '1'; } catch(e) {}
 $('tplDet').addEventListener('toggle', () => { try { LS.setItem('tpTplOpen', $('tplDet').open ? '1' : '0'); } catch(e) {} });
-const TPL_FIELDS = ['date','title','titleIcon','titleIconAuto','titleIcoMan','notes','notesImp','route','place','link','linkName','rep','repDays','showPrep','mode','stations','liveId','liveBase'];   // liveBase: ursprüngliche Zeiten der Live-Übertragung   // liveId: Live-Übertragung später wieder aufrufen   // ohne Datum
+const TPL_FIELDS = ['chId','chSent','chT','chEndAt','chShared','chDiff','date','title','titleIcon','titleIconAuto','titleIcoMan','notes','notesImp','route','place','addr','link','linkName','rep','repDays','showPrep','mode','stations','liveId','liveBase'];   // liveBase: ursprüngliche Zeiten der Live-Übertragung   // liveId: Live-Übertragung später wieder aufrufen   // ohne Datum
 const loadTpls = () => { try { const t = JSON.parse(LS.getItem(TPL_KEY) || '[]'); return Array.isArray(t) ? t : []; } catch(e) { return []; } };
 const saveTpls = t => { try { LS.setItem(TPL_KEY, JSON.stringify(t)); return true; } catch(e) { return false; } };
 function renderTpls(){
@@ -3136,7 +3210,7 @@ function renderTpls(){
   const t = loadTpls();
   const now = Date.now(), W = t.map((x, i) => ({x, i, w: tplWhen(x)})), U = tplUsedMap();
   const dated = W.filter(o => o.w).sort((a, b) => (a.w.past - b.w.past) || (a.w.past ? b.w.t - a.w.t : a.w.t - b.w.t)), free = W.filter(o => !o.w).sort((a, b) => (U[b.x.name] || 0) - (U[a.x.name] || 0));   // mit Datum: nächster zuerst (vorbei ans Ende) · ohne Datum: zuletzt aufgerufen zuerst
-  const tile = ({x, i, w}) => `<span class="tpl${state.liveId && x.data && x.data.liveId === state.liveId ? ' cur' : ''}${x.data && x.data.liveId ? ' ' + liveDot(x.data.liveId) : ''}"><button type="button" class="use${x.data && x.data.liveId ? ' lv ' + liveDot(x.data.liveId) : ''}" data-i="${i}" title="${x.data && x.data.liveId ? 'Live-Übertragung öffnen' : 'Laden'}"${tplRen === i ? ' hidden' : ''}>${esc(x.name)}${w ? `<small class="tcd${w.past ? ' past' : ''}">${esc(w.txt)}</small>` : ''}</button>${tplRen === i ? `<input class="rin" data-r="${i}" value="${esc(x.name)}" maxlength="40" aria-label="Neuer Name" enterkeyhint="done">` : ''}<button type="button" class="ren" data-i="${i}" title="${tplRen === i ? 'Namen übernehmen' : 'Umbenennen'}" aria-label="${esc(x.name)} umbenennen">${tplRen === i ? '✓' : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg>'}</button><button type="button" class="over" data-i="${i}" title="Mit den aktuellen Einstellungen überschreiben" aria-label="${esc(x.name)} mit den aktuellen Einstellungen überschreiben"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h11l3 3v13H5z"/><path d="M8 4v5h7V4"/><path d="M8 20v-6h8v6"/></svg></button>${tplCanShare(x) ? `<button type="button" class="shr" data-i="${i}" title="Link teilen – das andere Gerät darf auch Verspätungen eintragen" aria-label="${esc(x.name)} teilen – das andere Gerät darf auch Verspätungen eintragen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7.5 7.5 12 3l4.5 4.5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg></button>` : ''}<button type="button" class="del" data-i="${i}" aria-label="${esc(x.name)} löschen">✕</button></span>`;
+  const tile = ({x, i, w}) => `<span class="tpl${state.liveId && x.data && (x.data.liveId || x.data.chId) === state.liveId ? ' cur' : ''}${tplDot(x) ? ' ' + tplDot(x) : ''}"><button type="button" class="use${tplDot(x) ? ' lv ' + tplDot(x) : ''}" data-i="${i}" title="${tplDot(x) === 'on' ? 'Live-Übertragung öffnen' : 'Laden'}"${tplRen === i ? ' hidden' : ''}>${esc(x.name)}${w ? `<small class="tcd${w.past ? ' past' : ''}">${esc(w.txt)}</small>` : ''}</button>${tplRen === i ? `<input class="rin" data-r="${i}" value="${esc(x.name)}" maxlength="40" aria-label="Neuer Name" enterkeyhint="done">` : ''}<button type="button" class="ren" data-i="${i}" title="${tplRen === i ? 'Namen übernehmen' : 'Umbenennen'}" aria-label="${esc(x.name)} umbenennen">${tplRen === i ? '✓' : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg>'}</button><button type="button" class="over" data-i="${i}" title="Mit den aktuellen Einstellungen überschreiben" aria-label="${esc(x.name)} mit den aktuellen Einstellungen überschreiben"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h11l3 3v13H5z"/><path d="M8 4v5h7V4"/><path d="M8 20v-6h8v6"/></svg></button>${tplCanShare(x) ? `<button type="button" class="shr" data-i="${i}" title="Link teilen – das andere Gerät darf auch Verspätungen eintragen" aria-label="${esc(x.name)} teilen – das andere Gerät darf auch Verspätungen eintragen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7.5 7.5 12 3l4.5 4.5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg></button>` : ''}<button type="button" class="del" data-i="${i}" aria-label="${esc(x.name)} löschen">✕</button></span>`;
   $('tplList').innerHTML = dated.map(tile).join('') + (dated.length && free.length ? '<span class="tplsep" role="separator" aria-label="ohne Datum"><span>ohne Datum</span></span>' : '') + free.map(tile).join('');
   $('tplEmpty').classList.toggle('hide', t.length > 0);
   { const b = $('liveSave'); if(b) b.textContent = state.liveId && t.some(x => x.data && x.data.liveId === state.liveId) ? 'Speichern ✓' : 'Speichern'; }   // Knopf in der Live-Zeile
@@ -3184,12 +3258,15 @@ function liveDot(id){
     liveStat[id] = {s: k ? k.s : 'off', t: Date.now(), p: true};
     fetch(LIVE_HOST + liveTopic(id) + '/json?poll=1&since=12h').then(r => r.ok ? r.text() : Promise.reject()).then(txt => {
       let last = null; txt.split('\n').forEach(l => { try { const m = JSON.parse(l); if(m.event === 'message' && m.message) last = m.message; } catch(e){} });
-      let st = 'off'; if(last){ st = 'on'; try { const o = JSON.parse(last); if(o && o.end) st = 'end'; } catch(e){} }
+      let st = 'off'; if(last){ st = 'on'; try { const o = JSON.parse(last); if(o && o.end) st = 'end'; else if(o && o.u) st = 'off'; } catch(e){} }   // letzte Meldung „Änderungen senden“: nicht live
       const ch = !liveStat[id] || liveStat[id].s !== st; liveStat[id] = {s: st, t: Date.now()}; if(ch) renderTpls();
     }).catch(() => { liveStat[id] = {s: liveStat[id] ? liveStat[id].s : 'off', t: Date.now()}; });
   }
+  if(LIVE_DEMO){ const L = demoBus[liveTopic(id)] || []; if(!L.length) return 'off'; try { const o = JSON.parse(L[L.length - 1].msg); return o.end ? 'end' : o.u ? 'off' : 'on'; } catch(e){ return 'off'; } }
   return liveStat[id] ? liveStat[id].s : 'off';
 }
+// Punkt bei gespeicherten Einträgen: eigene/verfolgte Live-Übertragung wie bisher; geteilter Plan (Kanal) nur, wenn dort gerade live gesendet wird
+function tplDot(x){ const d = x && x.data; if(!d) return ''; if(d.liveId) return liveDot(d.liveId); if(d.chId){ const v = d.chId === state.chId && state.liveId ? liveDot(state.liveId) : liveDot(d.chId); return v === 'on' ? 'on' : ''; } return ''; }
 function tplCanShare(x){ const id = x && x.data && x.data.liveId; return !id || (id === state.liveId ? isLiveOwner() : liveOwned().includes(id) && !(LIVE_DEMO && liveDemoFollow)); }   // laufende Übertragung: nur als Sender (auch in der Vorschau-Zuschauer-Ansicht nicht)   // fremde (nur verfolgte) Live-Übertragung: kein Teilen – sonst bekäme man so das Mitsende-Recht
 function tplSuggest(){
   const m = state.liveId && loadTpls().find(x => x.data && x.data.liveId === state.liveId); if(m) return m.name;
@@ -3272,10 +3349,13 @@ function tplLoad(x){
   delete state.liveView;
   if(!x.data.liveBase) delete state.liveBase;
   if(!('titleIcon' in x.data)) state.titleIcon = '';
+  if(!('chId' in x.data)){ state.chId = ''; state.chSent = ''; state.chT = 0; }
+  if(!('chDiff' in x.data)) state.chDiff = null;
   if(!('date' in x.data)) state.date = '';   // ohne gespeichertes Datum: nächster passender Tag
   tplUse(x.name);
   if(!('titleIcoMan' in x.data)){ state.titleIcoMan = !!state.titleIcon; state.titleIconAuto = false; }
   if(!('place' in x.data)) state.place = '';
+  if(!('addr' in x.data)) state.addr = '';
   TPL_FIELDS.forEach(f => { if(f in x.data) state[f] = JSON.parse(JSON.stringify(x.data[f])); });
   if('prep' in x.data){ state.prep = x.data.prep; state.prepCustom = x.data.prepCustom; }
   if(x.data.buffer) state.buffer = x.data.buffer;   // ältere Vorlagen: Puffer für alle Wege
@@ -3296,18 +3376,16 @@ function tplLoad(x){
 // gespeicherten Plan als Link teilen: mit Live-Kennung und Mitsende-Schlüssel – das andere Gerät darf dann auch Verspätungen eintragen
 async function tplShare(t, i){
   const x = t[i]; if(!x || !tplCanShare(x)) return;
-  let id = x.data.liveId;
-  if(!/^[a-z0-9]{8,32}$/.test(id || '')){   // noch keine Live-Übertragung: neue Kennung anlegen und mit speichern
-    const r = new Uint8Array(12); crypto.getRandomValues(r);
-    id = [...r].map(v => 'abcdefghijkmnpqrstuvwxyz23456789'[v % 32]).join('');
-    x.data.liveId = id; saveTpls(t);
-    try { LS.setItem('tpLiveOwn', JSON.stringify([...liveOwned(), id].slice(-20))); } catch(e){}
+  let id = x.data.liveId || x.data.chId;
+  if(!/^[a-z0-9]{8,32}$/.test(id || '') || !liveOwned().includes(id)){   // noch kein eigener Kanal: neue Kennung anlegen und mit speichern
+    id = newCh(); x.data.chId = id; x.data.chT = Date.now(); x.data.chShared = true; saveTpls(t);
+    if(x.data.liveId) x.data.liveId = id;
   }
   const keep = {...state};   // Plan nur kurz einsetzen, um den Link zu bauen – danach alles wie vorher
   let code = '';
   try { TPL_FIELDS.forEach(f => { if(f in x.data) state[f] = JSON.parse(JSON.stringify(x.data[f])); }); state.mode = x.data.mode || ''; state.stations = (state.stations || []).map(s => station(s)); normalize(); code = encode(); }
   finally { Object.keys(state).forEach(k => { if(!(k in keep)) delete state[k]; }); Object.assign(state, keep); }
-  const url = `${APP_URL}#${code}?live=${id}&s=${liveKey(id)}`;   // Mitsende-Schlüssel passt nur zu dieser Kennung
+  const url = `${APP_URL}#${code}?${x.data.liveId ? 'live' : 'k'}=${id}&s=${liveKey(id)}`;   // Mitsende-Schlüssel passt nur zu dieser Kennung (läuft gerade live: gleich live)
   const text = `${x.name} – Zeitplan zum gemeinsamen Eintragen: Über diesen Link siehst du die Verspätungen live und kannst selbst welche eintragen.`;
   if(navigator.share){
     try { await navigator.share({title: x.name, text, url}); tplMsg(''); return; }
@@ -3332,6 +3410,25 @@ $('exList').addEventListener('click', e => {
   const b = e.target.closest('button[data-ex]'); if(!b || !EXAMPLES[b.dataset.ex]) return;
   loadPlan(exPlan(b.dataset.ex), `Beispiel „${EXAMPLES[b.dataset.ex][0]}“ geladen.`);
 });
+$('delCh').addEventListener('click', () => $('delDlg').showModal());
+$('delNo').addEventListener('click', () => $('delDlg').close());
+$('delDlg').addEventListener('click', e => { if(e.target === $('delDlg')) $('delDlg').close(); });
+$('delGo').addEventListener('click', () => {
+  const id = state.chId; if(!id || !chOwn()) { $('delDlg').close(); return; }
+  const body = JSON.stringify({v: 1, del: 1, t: Date.now()});
+  const done = () => {
+    $('delDlg').close();
+    if(state.liveId){ state.liveId = ''; liveEnd(); }
+    chDelMark(id);
+    try { const t = loadTpls(); let ch = false; t.forEach(x => { if(x.data && (x.data.chId === id || x.data.liveId === id)){ x.data.chId = ''; x.data.chSent = ''; x.data.chT = 0; x.data.chShared = false; x.data.liveId = ''; delete x.data.chDiff; ch = true; } }); if(ch) saveTpls(t); } catch(e){}
+    Object.assign(state, freshPlan(state.mode)); state.liveId = '';
+    if(location.hash || location.search) history.replaceState(null, '', location.pathname);
+    liveConnect(); calOpen = false; syncUI(); update(); try { renderTpls(); } catch(e){} sheet.scrollTop = 0;
+    toast(LIVE_DEMO ? 'Plan gelöscht (Vorschau) – zum Ansehen unten auf „Empfänger“ umschalten.' : 'Plan gelöscht – alle Empfänger sehen, dass er nicht mehr aktuell ist.');
+  };
+  if(LIVE_DEMO){ demoPost(liveTopic(id), body); done(); return; }
+  fetch(LIVE_HOST + liveTopic(id), {method: 'POST', body}).then(r => { if(r.ok) done(); else toast('Löschen gerade nicht möglich – bitte später noch einmal.'); }).catch(() => toast('Löschen gerade nicht möglich – keine Verbindung.'));
+});
 $('newPlan').addEventListener('click', () => {
   undoState = JSON.stringify(state);
   Object.assign(state, freshPlan(state.mode));
@@ -3347,7 +3444,7 @@ $('undoBtn').addEventListener('click', () => {
 
 function loadFrom(text, msgEl){
   if(decode(text)){
-    normalize(); state.liveId = liveFromLink(text); liveConnect(); edited = false; calView = null; calOpen = false; syncUI(); render();
+    normalize(); chSet(text); liveConnect(); edited = false; calView = null; calOpen = false; syncUI(); render();
     if(msgEl) msgEl.textContent = 'Plan geladen.';
     return true;
   }
@@ -3398,6 +3495,7 @@ function icsText(){
     `DTEND:${loc(endAt > losStep.at ? endAt : new Date(+losStep.at + 60000))}`,
     `SUMMARY:${escI(P.ttl || label(S[S.length - 1]))}`,
     `DESCRIPTION:${escI($('note').value)}`];
+  if(state.addr) lines.push(`LOCATION:${escI(state.addr)}`);   // Adresse → Ort im Kalendereintrag
   if(state.route) lines.push(`URL:${state.route}`);
   if(state.rep){
     const start = state.date ? fromIso(state.date) : new Date();
@@ -3455,8 +3553,8 @@ $('icsBtn').addEventListener('click', () => {
     if(isAndroid()){   // Android: „Neuer Termin“ der Kalender-App, schon ausgefüllt
       const e = calEvent(), q = encodeURIComponent, desc = e.desc + (e.url ? '\n' + e.url : '');
       const g = d => d.toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
-      const web = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${q(e.title)}&dates=${g(e.start)}/${g(e.end)}&details=${q(desc)}${e.rrule ? '&recur=' + q('RRULE:' + e.rrule) : ''}`;
-      location.href = `intent:#Intent;action=android.intent.action.INSERT;type=vnd.android.cursor.dir/event;S.title=${q(e.title)};l.beginTime=${+e.start};l.endTime=${+e.end};S.description=${q(desc)}${e.rrule ? ';S.rrule=' + q(e.rrule) : ''};S.browser_fallback_url=${q(web)};end`;
+      const web = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${q(e.title)}&dates=${g(e.start)}/${g(e.end)}&details=${q(desc)}${state.addr ? '&location=' + q(state.addr) : ''}${e.rrule ? '&recur=' + q('RRULE:' + e.rrule) : ''}`;
+      location.href = `intent:#Intent;action=android.intent.action.INSERT;type=vnd.android.cursor.dir/event;S.title=${q(e.title)};l.beginTime=${+e.start};l.endTime=${+e.end};S.description=${q(desc)}${state.addr ? ';S.eventLocation=' + q(state.addr) : ''}${e.rrule ? ';S.rrule=' + q(e.rrule) : ''};S.browser_fallback_url=${q(web)};end`;
       msg.textContent = 'In der Kalender-App auf „Speichern“ tippen. (Lange drücken lädt die Datei.)';
       return;
     }
@@ -3514,10 +3612,12 @@ function shareIntro(live){
 function planUrl(msg){
   if(!APP_URL){ msg.textContent = 'Einen Link gibt es erst, wenn die App online liegt (z. B. auf GitHub Pages) – nicht bei einer lokal geöffneten Datei.'; return ''; }
   if(!lastPlan){ msg.textContent = 'Erst einen Zeitplan anlegen.'; return ''; }
-  return `${APP_URL}#${encode()}`;
+  chEnsure();
+  return `${APP_URL}#${encode()}${chQuery()}`;
 }
 /* Teilen: Kurzinfo zum Termin + Link */
 $('shareBtn').addEventListener('click', async () => {
+  if(LIVE_DEMO){ if(!lastPlan) return; chEnsure(); demoInbox = encode() + chQuery(); demoBar(); $('copyMsg').textContent = 'Vorschau: Link an den „Empfänger“ geschickt – unten auf „Empfänger“ umschalten, um ihn zu öffnen.'; return; }
   const msg = $('copyMsg'), url = planUrl(msg); if(!url) return;
   const title = lastPlan.ttl || 'Zeitplan', text = shareIntro();
   if(navigator.share){
@@ -3530,25 +3630,149 @@ $('shareBtn').addEventListener('click', async () => {
 /* QR-Code mit dem Link zum Zeitplan */
 function qrShow(live){
   const msg = $('copyMsg'), url0 = planUrl(msg); if(!url0) return false;
-  if(live) liveEnsure();
-  const url = live ? `${url0}?live=${state.liveId}` : url0;
+  const url = url0;   // der Plan-Link wird automatisch live, sobald du „Live starten“ tippst
   try { $('qrBig').innerHTML = QR.svg(url); } catch(e){ msg.textContent = 'Der Link ist zu lang für einen QR-Code.'; return false; }
   $('qrDlg').querySelectorAll('[data-qr]').forEach(b => b.setAttribute('aria-pressed', (b.dataset.qr === 'l') === !!live));
-  $('qrText').textContent = live ? 'Live-QR-Code: Der Zeitplan öffnet sich – und deine Verspätungen werden dort automatisch mit angezeigt.' : 'Mit der Kamera eines anderen Handys scannen – der Zeitplan öffnet sich mit allen Einstellungen.';
+  $('qrText').textContent = 'Mit der Kamera eines anderen Handys scannen – der Zeitplan öffnet sich mit allen Einstellungen. Startest du später „Live“, wird er dort automatisch zum Live-Plan.';
   msg.textContent = ''; return true;
 }
 $('qrBtn').addEventListener('click', () => { if(qrShow(isLiveOwner())) $('qrDlg').showModal(); });
 $('qrDlg').querySelectorAll('[data-qr]').forEach(b => b.addEventListener('click', () => qrShow(b.dataset.qr === 'l')));
 $('qrClose').addEventListener('click', () => $('qrDlg').close());
+/* Ort: mit Adresse erst ein Fenster mit der Adresse, nur Link → direkt öffnen */
+$('placeLink').addEventListener('click', e => {
+  if(!state.addr) return;
+  e.preventDefault();
+  $('placeAddr').textContent = state.addr;
+  $('placeGo').href = placeUrl();
+  $('placeGo').textContent = placeIsUrl() ? 'Link zum Ort öffnen' : 'In Karten öffnen';
+  $('placeDlg').showModal();
+});
+$('placeGo').addEventListener('click', () => setTimeout(() => $('placeDlg').close(), 300));
+$('placeCopy').addEventListener('click', async () => { try { await navigator.clipboard.writeText(state.addr); $('placeCopy').textContent = 'Kopiert ✓'; } catch(_){ const r = document.createRange(); r.selectNodeContents($('placeAddr')); getSelection().removeAllRanges(); getSelection().addRange(r); } setTimeout(() => { $('placeCopy').textContent = 'Kopieren'; }, 1500); });
+$('placeClose').addEventListener('click', () => $('placeDlg').close());
+$('placeDlg').addEventListener('click', e => { if(e.target === $('placeDlg')) $('placeDlg').close(); });
 $('qrDlg').addEventListener('click', e => { if(e.target === $('qrDlg')) $('qrDlg').close(); });
 /* ---------- Live teilen: nur die Verspätungen gehen über ntfy.sh (der Plan selbst steckt im Link) ----------
    Kanal „zeitplaner-<Kennung>“; der Dienst hält Nachrichten nur einige Stunden – für Verspätungen genügt das. */
 const LIVE_HOST = 'https://ntfy.sh/';
 const liveTopic = id => 'zeitplaner-' + id;
 const liveOwned = () => { try { return JSON.parse(LS.getItem('tpLiveOwn') || '[]'); } catch(e){ return []; } };
+/* Kanal eines geteilten Plans: jeder geteilte Link trägt ihn mit („k=“). Über ihn kommen „Änderungen senden“ und – nach „Live starten“ – die Live-Übertragung zu allen, die den Plan haben. */
+function newCh(){ const r = new Uint8Array(12); crypto.getRandomValues(r); const id = [...r].map(x => 'abcdefghijkmnpqrstuvwxyz23456789'[x % 32]).join(''); try { LS.setItem('tpLiveOwn', JSON.stringify([...liveOwned(), id].slice(-20))); } catch(x){} return id; }
+const chOwn = () => !!state.chId && liveOwned().includes(state.chId);
+/* vom Absender gelöschte Pläne (Kennungen) – bleibt auf dem Gerät gemerkt, auch wenn ntfy.sh die Nachricht nicht mehr hat */
+const chDelList = () => { try { const a = JSON.parse(LS.getItem('tpChDel') || '[]'); return Array.isArray(a) ? a : []; } catch(e){ return []; } };
+function chDelMark(id){ if(!id) return; const a = chDelList().filter(x => x !== id); a.push(id); try { LS.setItem('tpChDel', JSON.stringify(a.slice(-100))); } catch(e){} }
+const chGone = () => !!state.chId && !chOwn() && chDelList().includes(state.chId);
+function chSig(){ const ic = state.icons; state.icons = false; try { return encode(); } finally { state.icons = ic; } }   // Stand des Plans ohne reine Anzeige-Einstellungen (Symbole im Text)
+function chEnsure(){ state.chShared = true; if(!state.chId){ state.chId = newCh(); state.chSent = chSig(); state.chT = Date.now(); save(); setTimeout(liveConnect, 0); setTimeout(() => { try { render(); } catch(e){} }, 0); } return state.chId; }   // erstes Teilen: Kanal anlegen
+function chQuery(){ return state.liveId ? `?live=${state.liveId}` : state.chId ? `?k=${state.chId}${state.chT ? '&t=' + Math.round(state.chT).toString(36) : ''}` : ''; }
+// Empfänger ändert den Plan selbst: daraus wird ein eigener Plan mit neuem Kanal (Änderungen des Senders kommen dann nicht mehr an)
+function chFork(){
+  if(!state.chId || chOwn() || state.liveId) return false;
+  state.chId = newCh(); state.chSent = chSig(); state.chT = Date.now(); state.chShared = false; liveConnect();
+  toast('Du hast den Plan geändert – er ist jetzt dein eigener. Änderungen oder Live-Übertragungen des Absenders kommen hier nicht mehr an.');
+  return true;
+}
+var chEdit = false;   // Bearbeitung in den Einstellungen (nicht: Laden, Empfangen)
+['input', 'change', 'click'].forEach(ev => document.addEventListener(ev, e => {
+  const t = e.target; if(!t || !t.closest) return;
+  if(!t.closest('#sheet .sheetbody') || t.closest('#tplDet, #clipBtn, #roInfo, #lockInfo, summary, [data-act=adv], [data-act=icomore], [data-act=ticomore], .stsum, .clr')) return;
+  if(ev === 'click' && !t.closest('button, input[type=checkbox], input[type=radio]')) return;
+  chEdit = Date.now();
+}, true));
+// Station wiedererkennen (für „neu“ und alte Zeiten nach einer Aktualisierung): Art + Bezeichnung + wievielte gleiche
+function chKey(S, k){ const x = S[k], l = x.type + '|' + label(x); let n = 0; for(let j = 0; j < k; j++) if(S[j].type + '|' + label(S[j]) === l) n++; return l + '|' + n; }
+function chSnap(){
+  const c = compute(), P = (c && (c.plan || c)) || null, S = state.stations, st = {};
+  if(P && !c.rel) S.forEach((x, k) => { st[chKey(S, k)] = {arr: P.arr[k], leave: P.leave[k], early: P.early[k], delay: 0, adel: 0, rideT: c.rideT ? c.rideT[k] || 0 : 0, ld: 0}; });
+  return {st, dep: c && !c.rel && Number.isFinite(c.depart) ? c.depart : undefined, keys: S.map((x, k) => chKey(S, k)), names: S.map(x => label(x)), notes: state.notes || '', link: state.link || '', linkName: state.linkName || '', title: state.title || '', date: state.date || '', place: state.place || '', addr: state.addr || '', route: state.route || ''};
+}
+function chSummary(){
+  const D = state.chDiff; if(!D) return '';
+  const S = state.stations, keys = S.map((x, k) => chKey(S, k)), out = [];
+  const nw = keys.filter(k => !D.keys.includes(k)).length, gone = D.keys.map((k, i) => keys.includes(k) ? null : D.names[i]).filter(Boolean);
+  const bc = liveBaseC(), c = compute(), P = c && (c.plan || c); let moved = 0;
+  if(bc && P) S.forEach((x, k) => { if(bc.arr[k] !== undefined && (Math.round(bc.arr[k]) !== Math.round(P.arr[k]) || Math.round(bc.leave[k]) !== Math.round(P.leave[k]))) moved++; });
+  if(D.title !== (state.title || '')) out.push('Titel');
+  if(D.date !== (state.date || '')) out.push('Datum');
+  if(moved) out.push(moved === 1 ? '1 Zeit' : `${moved} Zeiten`);
+  if(nw) out.push(nw === 1 ? '1 neue Station' : `${nw} neue Stationen`);
+  if(gone.length) out.push(`entfernt: ${gone.slice(0, 3).join(', ')}${gone.length > 3 ? ' …' : ''}`);
+  if(liveInfoChg()) out.push('Informationen/Link');
+  if(D.place !== (state.place || '') || D.route !== (state.route || '') || (D.addr || '') !== (state.addr || '')) out.push('Ort/Route');
+  return out.join(' · ');
+}
+// „Änderungen senden“: geteilten Plan ohne Live-Übertragung an alle schicken
+function chInfo(){
+  { const b = $('newCh'); if(b) b.hidden = !state.chId || !!state.liveId || !chOwn(); }   // Einstellungen: „Neue Kennung“ nur bei geteiltem Plan (nicht während live)
+  { const b = $('delCh'); if(b) b.hidden = !state.chId || !chOwn() || !state.chShared; }
+  const el = $('chInfo'); if(!el) return;
+  const gone = chGone(); document.body.classList.toggle('chgone', gone); el.classList.toggle('chdel', gone);
+  if(gone){ el.hidden = false; el.classList.remove('chupd', 'chview');
+    if(el.dataset.v !== 'del'){ el.dataset.v = 'del'; el.innerHTML = '<span class="ldot" aria-hidden="true"></span><span>Gelöscht – dieser Plan ist nicht mehr aktuell. Den Link bitte nicht mehr verwenden.</span>'; }
+    return; }
+  if(!state.liveId && state.chDiff && !chOwn()){   // Empfänger: Plan wurde vom Absender aktualisiert – Änderungen markiert
+    const sum = chSummary(), k = 'd' + sum; el.hidden = false; el.classList.add('chupd');
+    if(el.dataset.v !== k){ el.dataset.v = k; el.innerHTML = `<span class="ldot" aria-hidden="true"></span><span${sum ? ` title="Geändert: ${esc(sum)}"` : ''}>Aktualisiert</span><span class="lbtns"><button type="button" id="chSeen">Gesehen</button></span>`; }
+    return;
+  }
+  el.classList.remove('chupd');
+  const show = chOwn() && !!state.chShared && !state.liveId && !!lastPlan && chSig() !== state.chSent;
+  el.hidden = !show; if(!show){ el.dataset.v = ''; el.classList.remove('chview'); return; }
+  /* nur Vorbereitung/Orga ein- oder ausgeblendet? Dann ist am Plan selbst nichts geändert */
+  const sp = state.showPrep; let view = false;
+  state.showPrep = sp === false; try { view = chSig() === state.chSent; } finally { state.showPrep = sp; }
+  el.classList.toggle('chview', view);
+  const w = am() ? 'Orga' : 'Vorbereitung', k = view ? 'v' + (sp === false ? 0 : 1) + w : '1';
+  if(el.dataset.v !== k){ el.dataset.v = k; el.innerHTML = view
+    ? `<span class="ldot" aria-hidden="true"></span><span title="Am Plan selbst hat sich nichts geändert. Senden blendet die ${w} auch bei den Empfängern ${sp === false ? 'aus' : 'ein'}.">Nur Ansicht: ${w} ${sp === false ? 'ausgeblendet' : 'eingeblendet'}</span><span class="lbtns"><button type="button" id="chSend">Ansicht senden</button></span>`
+    : '<span class="ldot" aria-hidden="true"></span><span>Geändert, noch nicht gesendet</span><span class="lbtns"><button type="button" id="chSend">Änderungen senden</button></span>'; }
+}
+$('newCh').addEventListener('click', () => {   // geteilten Plan vom bisherigen Kanal lösen – ab dem nächsten Teilen gilt die neue Kennung
+  if(!state.chId || state.liveId) return;
+  undoState = JSON.stringify(state);
+  const t = Date.now(); state.chId = newCh(); state.chSent = chSig(); state.chT = t; state.chShared = false; state.chEndAt = 0; delete state.chDiff;
+  save(); liveConnect(); update();
+  showUndo('Neue Kennung – bisherige Empfänger sind abgekoppelt.');
+});
+document.addEventListener('click', e => { if(!e.target.closest('#chSeen')) return; delete state.chDiff; save(); render(); chInfo(); });
+document.addEventListener('click', e => {
+  if(!e.target.closest('#chSend') || !chOwn()) return;
+  const t = Date.now(), p = encode(), body = JSON.stringify({v: 1, u: 1, p, t});
+  const ok = () => { state.chSent = chSig(); state.chT = t; save(); chInfo(); toast(LIVE_DEMO ? 'Änderungen gesendet (Vorschau) – zum Ansehen unten auf „Empfänger“ umschalten.' : 'Änderungen an alle gesendet – sie sehen sie, sobald sie die App öffnen.'); };
+  if(LIVE_DEMO){ demoPost(liveTopic(state.chId), body); ok(); return; }
+  fetch(LIVE_HOST + liveTopic(state.chId), {method: 'POST', body}).then(r => { if(r.ok) ok(); else toast('Senden gerade nicht möglich – bitte später noch einmal.'); }).catch(() => toast('Senden gerade nicht möglich – keine Verbindung.'));
+});
 // Vorschau (z. B. im Chat oder als lokale Datei): Live teilen wird nur nachgestellt – nichts geht an ntfy.sh
 const LIVE_DEMO = /claude|anthropic/i.test(location.hostname) || !/^https?:$/.test(location.protocol) || /[?&]livedemo=1/.test(location.search);
-let liveDemoFollow = false;   // Vorschau: Ansicht wie bei einem Zuschauer
+let liveDemoFollow = false;   // Vorschau: Ansicht wie bei einem Zuschauer (alt)
+/* Vorschau: zwei Geräte (Absender/Empfänger) in einer Seite – statt ntfy.sh ein Nachrichtenspeicher im Arbeitsspeicher */
+const demoBus = {}, demoDevs = {}; let demoDev = 'a', demoInbox = '';
+function demoPost(topic, body){ (demoBus[topic] = demoBus[topic] || []).push({msg: body, time: Date.now() / 1000}); }
+function demoSwitch(to){
+  if(!LIVE_DEMO || to === demoDev) return;
+  chEdit = false;
+  demoDevs[demoDev] = {state: JSON.stringify(state), own: LS.getItem('tpLiveOwn') || '[]', tpl: LS.getItem(TPL_KEY) || '[]', used: LS.getItem('zeitplan-used') || '{}'};
+  demoDev = to; const d = demoDevs[to];
+  Object.keys(state).forEach(k => delete state[k]);
+  Object.assign(state, d ? JSON.parse(d.state) : freshPlan(''));
+  try { LS.setItem('tpLiveOwn', d ? d.own : '[]'); LS.setItem(TPL_KEY, d ? d.tpl : '[]'); LS.setItem('zeitplan-used', d ? d.used : '{}'); } catch(e){}
+  if(binMode){ binMode = false; syncBin(); }
+  if($('sheet').open) $('sheet').close();
+  try { for(const k in liveStat) delete liveStat[k]; } catch(e){}
+  normalize();
+  if(to === 'b' && demoInbox){ const l = demoInbox; demoInbox = ''; loadFrom(l); toast('Empfänger: Link geöffnet – der Plan ist da.'); }
+  else { liveConnect(); syncUI(); }
+  save(); update(); renderTpls(); demoBar();
+}
+function demoBar(){
+  const el = $('demoDev'); if(!el) return; el.hidden = !LIVE_DEMO; if(!LIVE_DEMO) return;
+  el.querySelectorAll('[data-dev]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.dev === demoDev)));
+  $('demoHint').textContent = demoInbox ? 'Neuer Link für den Empfänger – umschalten zum Öffnen' : demoDev === 'a' ? 'Du bist der Absender' : 'Du bist der Empfänger';
+}
+document.addEventListener('click', e => { const b = e.target.closest('[data-dev]'); if(b) demoSwitch(b.dataset.dev); });
 const isLiveOwner = () => !!state.liveId && !liveDemoFollow && liveOwned().includes(state.liveId);
 const livePayload = () => { const b = liveBaseC(), rnd = x => x === undefined || x === null || !Number.isFinite(x) ? null : Math.round(x * 10) / 10;
   return JSON.stringify({v: 1, p: encode(), id: state.stations.map(s => s.lid || ''), ad: state.stations.map(s => s.added ? 1 : 0), ic: liveInfoChg() ? 1 : 0,
@@ -3559,20 +3783,49 @@ function livePublish(force){
   if(!isLiveOwner() || liveApplying || (!liveReady && !force)) return;   // erst senden, wenn der bisherige Stand empfangen ist
   const p = livePayload(); if(!force && p === liveSent) return;
   clearTimeout(liveTimer);
+  const lid = state.liveId;
   liveTimer = setTimeout(() => {
-    if(LIVE_DEMO){ liveSent = p; liveAt = Date.now(); liveErr = false; liveInfo(); return; }   // Vorschau: nur so tun als ob
-    fetch(LIVE_HOST + liveTopic(state.liveId), {method: 'POST', body: p})
+    if(!lid || state.liveId !== lid || !isLiveOwner()) return;   // inzwischen beendet bzw. gewechselt
+    if(LIVE_DEMO){ demoPost(liveTopic(lid), p); liveSent = p; liveAt = Date.now(); liveErr = false; liveInfo(); return; }   // Vorschau: in den Nachrichtenspeicher
+    fetch(LIVE_HOST + liveTopic(lid), {method: 'POST', body: p})
       .then(r => { liveErr = !r.ok; if(r.ok){ liveSent = p; liveAt = Date.now(); } liveInfo(); })
       .catch(() => { liveErr = true; liveInfo(); });
   }, force ? 0 : 700);
 }
-function liveApply(txt){
+function liveApply(txt, tm = 0){
   let o; try { o = JSON.parse(txt); } catch(e){ return; }
-  if(o && o.v === 1 && o.end){ liveOver = true; liveNone = false; liveInfo(); return; }   // Sender hat „Beenden“ gedrückt
+  if(!o || o.v !== 1) return;
+  if(o.del){   // Absender hat den Plan gelöscht
+    if(chOwn()) return;
+    const was = chGone(); chDelMark(state.chId);
+    if(state.liveId){ state.liveId = ''; liveOver = false; liveNone = false; }
+    delete state.chDiff; save(); render(); chInfo(); liveInfo(); try { renderTpls(); } catch(e){}
+    if(!was) toast('Der Absender hat diesen Plan gelöscht – er ist nicht mehr aktuell.');
+    return;
+  }
+  if(chGone()) return;   // gelöscht: nichts mehr übernehmen
+  if(o.u){   // „Änderungen senden“: neuer Stand des Plans (nur übernehmen, wenn neuer als der eigene)
+    if(chOwn() || state.liveId || !(+o.t > (+state.chT || 0)) || typeof o.p !== 'string') return;
+    const ch = state.chId, same = o.p === encode(), old = state.chDiff || (same ? null : chSnap());   // Stand vor der (ersten ungesehenen) Änderung merken
+    liveApplying = true;
+    try { if(!same && decode(o.p)){ normalize(); } state.chId = ch; state.chT = +o.t; state.liveId = ''; if(old) state.chDiff = old; save(); syncUI(); render(); chInfo(); } finally { liveApplying = false; }
+    if(!same) toast('Der Plan wurde vom Absender aktualisiert.');
+    return;
+  }
+  if(o.end){   // Sender hat „Beenden“ gedrückt
+    if(state.liveId && isLiveOwner()){ if(tm && tm <= (+state.chEndAt || 0)) return; state.chEndAt = tm || Date.now() / 1000; state.liveId = ''; liveEnd(); state.chSent = chSig(); save(); liveConnect(); update(); toast('Die Live-Übertragung wurde beendet.'); return; }   // zweites Sender-Gerät
+    if(state.liveId){ liveOver = true; liveNone = false; liveInfo(); } return;
+  }
+  if(!state.liveId){   // Live-Übertragung auf dem Kanal gestartet: geteilter Plan wird automatisch zum Live-Plan
+    if(!state.chId) return;
+    if(chOwn()){ if(!tm || tm <= (+state.chEndAt || 0) || liveDemoFollow) return; state.liveId = state.chId; save(); toast('Live-Übertragung läuft – du sendest mit.'); }   // Mitsender: einsteigen, wenn ein anderes Gerät startet
+    else
+    { state.liveId = state.chId; delete state.chDiff; liveOver = false; liveNone = false; save(); toast('Live-Übertragung gestartet – du siehst die Verspätungen jetzt automatisch.'); }
+  }
   if(o && o.v === 1){ liveOver = false; liveNone = false; }
   if(o && o.v === 1 && typeof o.p === 'string' && o.p !== encode()){   // Plan geändert (neue Stationen, Route, Infos): übernehmen
-    const id = state.liveId, base = state.liveBase;
-    if(decode(o.p)){ normalize(); state.liveId = id; if(base) state.liveBase = base; }
+    const id = state.liveId, base = state.liveBase, ch = state.chId, cs = state.chSent, ct = state.chT;
+    if(decode(o.p)){ normalize(); state.liveId = id; state.chId = ch || id; if(cs !== undefined) state.chSent = cs; state.chT = ct; if(base) state.liveBase = base; }
   }
   if(o && Array.isArray(o.id)) state.stations.forEach((s, i) => { if(o.id[i]) s.lid = o.id[i]; s.added = !!(o.ad && o.ad[i]); });
   if(o && o.v === 1) state.liveView = {bp: o.bp || null, ic: +o.ic || 0};
@@ -3589,14 +3842,19 @@ function liveApply(txt){
 function liveConnect(){
   if(liveES){ liveES.close(); liveES = null; }
   liveGot = false; liveErr = false; liveReady = true; liveNone = false; liveOver = false;
-  if(state.liveId && typeof EventSource !== 'undefined' && !LIVE_DEMO){   // auch eigene: ein zweites Gerät kann ebenfalls Verspätungen eintragen
-    liveES = new EventSource(LIVE_HOST + liveTopic(state.liveId) + '/sse?since=12h');
-    liveES.onmessage = e => { try { const m = JSON.parse(e.data); if(m.event === 'message' && m.message) liveApply(m.message); } catch(x){} };
+  const topic = state.liveId || state.chId;   // geteilter Plan: Kanal immer abhören (Änderungen, Live-Start); laufende Übertragung: wie bisher
+  if(topic && LIVE_DEMO){   // Vorschau: gespeicherte Nachrichten wie bei ntfy.sh nachspielen
+    const myDev = demoDev;
+    setTimeout(() => { if(demoDev !== myDev) return; (demoBus[liveTopic(topic)] || []).slice().forEach(m => liveApply(m.msg, m.time)); liveGot = liveGot || false; if(state.liveId && !liveGot && !liveOver && !isLiveOwner()) liveNone = true; liveInfo(); try { renderTpls(); } catch(e){} }, 60);
+  }
+  if(topic && typeof EventSource !== 'undefined' && !LIVE_DEMO && !document.hidden){   // auch eigene: ein zweites Gerät kann ebenfalls Verspätungen eintragen
+    liveES = new EventSource(LIVE_HOST + liveTopic(topic) + '/sse?since=12h');
+    liveES.onmessage = e => { try { const m = JSON.parse(e.data); if(m.event === 'message' && m.message) liveApply(m.message, +m.time || 0); } catch(x){} };
     if(isLiveOwner()){ liveReady = false; clearTimeout(liveTimer); }
     const ready = () => { if(!liveReady){ liveReady = true; livePublish(); } };
     liveES.onopen = () => { liveErr = false; liveInfo(); setTimeout(ready, 2500); setTimeout(() => { if(liveES && !liveGot && !liveOver && !isLiveOwner()){ liveNone = true; liveInfo(); } }, 3000); };   // nichts Gespeichertes gekommen: noch nicht begonnen bzw. schon vorbei   // gespeicherte Meldungen kommen direkt nach dem Öffnen
     setTimeout(ready, 15000);
-    liveES.onerror = () => { ready(); if(!isLiveOwner()){ liveErr = true; liveInfo(); } };   // beim Sender zeigt „Fehler“ nur Probleme beim Senden
+    liveES.onerror = () => { ready(); if(state.liveId && !isLiveOwner()){ liveErr = true; liveInfo(); } };   // beim Sender zeigt „Fehler“ nur Probleme beim Senden
   }
   liveInfo();
 }
@@ -3608,18 +3866,19 @@ function livePlanOver(){
 }
 function liveInfo(){
   syncRO();
+  try { chInfo(); const b = $('liveBtnT'); if(b) b.textContent = isLiveOwner() ? 'Live läuft' : 'Live starten'; } catch(e){}
   const el = $('liveInfo'); if(!el) return;
   if(!state.liveId){ el.hidden = true; return; }
   const own = isLiveOwner(), at = liveAt ? new Date(liveAt).toLocaleTimeString('de-DE', {hour:'2-digit', minute:'2-digit'}) : '';
-  let t = own ? (liveErr ? 'Live geteilt – Senden gerade nicht möglich, nächster Versuch bei der nächsten Änderung' : `Live geteilt – deine Verspätungen werden übertragen${at ? ` · zuletzt ${at}` : ''}`)
-                : (liveErr ? (liveGot ? `Live – Stand ${at} · Verbindung wird erneuert` : 'Live – keine Verbindung, wird erneut versucht') : liveGot ? `Live – Verspätungen aktuell · ${at}` : 'Live – noch keine Verspätung gemeldet');
-  if(LIVE_DEMO) t = (own ? 'Live geteilt (Vorschau – nichts wird wirklich gesendet)' : 'Live – Zuschauer-Ansicht (Vorschau)') + (at && own ? ` · zuletzt ${at}` : '');
+  let t = own ? (liveErr ? 'Live · Senden gestört' : `Live${at ? ` · ${at}` : ''}`)
+                : (liveErr ? (liveGot ? `Live · Stand ${at}` : 'Live · keine Verbindung') : liveGot ? `Live · ${at}` : 'Live');
+  if(LIVE_DEMO) t = own ? `Live (Vorschau)${at ? ` · ${at}` : ''}` : 'Live (Vorschau)';
   const off = !own && liveNone && !liveOver, over = !own && liveOver;
-  if(over) t = 'Live-Übertragung beendet';
-  else if(off) t = livePlanOver() ? 'Live-Übertragung beendet' : 'Live-Übertragung noch nicht begonnen';
+  if(over) t = 'Live beendet';
+  else if(off) t = livePlanOver() ? 'Live beendet' : 'Noch nicht live';
   try { const d = off ? 'off' : over ? 'end' : 'on'; if(liveInfo.d !== d){ liveInfo.d = d; renderTpls(); } } catch(e){}   // Punkt unter „Gespeichert“ mitziehen
   el.hidden = false; el.classList.toggle('err', liveErr && !LIVE_DEMO && !off && !over); el.classList.toggle('off', off); el.classList.toggle('end', over);
-  el.innerHTML = `<span class="ldot" aria-hidden="true"></span><span>${esc(t)}</span><span class="lbtns">${own ? `<button type="button" id="liveSave" title="Unter „Gespeichert“ ablegen – später wieder aufrufen">${loadTpls().some(x => x.data && x.data.liveId === state.liveId) ? 'Speichern ✓' : 'Speichern'}</button>` : ''}<button type="button" id="liveStop">${own ? 'Beenden' : 'Nicht mehr folgen'}</button></span>`;
+  el.innerHTML = `<span class="ldot" aria-hidden="true"></span><span>${esc(t)}</span><span class="lbtns">${own ? `<button type="button" id="liveSave" title="Unter „Gespeichert“ ablegen – später wieder aufrufen">${loadTpls().some(x => x.data && x.data.liveId === state.liveId) ? 'Speichern ✓' : 'Speichern'}</button>` : ''}${own ? '<button type="button" id="liveStop">Beenden</button>' : ''}</span>`;   /* Empfänger: kein „Nicht mehr folgen“ – dafür einfach einen neuen Plan anlegen */
 }
 // Live-Übertragung direkt speichern (gleicher Eintrag wie unter „Gespeichert“; schon gespeichert: wird aktualisiert)
 document.addEventListener('click', e => {
@@ -3636,14 +3895,22 @@ document.addEventListener('click', e => {
   if(!e.target.closest('#liveStop')) return;
   if(LIVE_DEMO && liveDemoFollow){ liveDemoFollow = false; }   // Vorschau: Zuschauer-Ansicht beendet die nachgestellte Übertragung
   const own = isLiveOwner();
-  if(own){ try { LS.setItem('tpLiveOwn', JSON.stringify(liveOwned().filter(x => x !== state.liveId))); } catch(x){}
-    if(!LIVE_DEMO){ clearTimeout(liveTimer); fetch(LIVE_HOST + liveTopic(state.liveId), {method: 'POST', body: JSON.stringify({v: 1, end: 1})}).catch(() => {}); } }   // Zuschauer: „Live-Übertragung beendet“ (roter Punkt)
+  if(own){
+    if(LIVE_DEMO){ clearTimeout(liveTimer); demoPost(liveTopic(state.liveId), JSON.stringify({v: 1, end: 1})); }
+    else { clearTimeout(liveTimer); fetch(LIVE_HOST + liveTopic(state.liveId), {method: 'POST', body: JSON.stringify({v: 1, end: 1})}).catch(() => {}); } }   // Zuschauer: „Live-Übertragung beendet“ (roter Punkt)
   if(own && state.liveId){ try { liveStat[state.liveId] = {s: 'end', t: Date.now()}; } catch(x){} }   // Punkt unter „Gespeichert“ sofort rot
-  state.liveId = ''; liveEnd(); save(); liveConnect(); update(); try { renderTpls(); } catch(x){}
-  toast(own ? 'Live teilen beendet – Zuschauer sehen keine neuen Verspätungen mehr.' : 'Du folgst dem Plan nicht mehr live.');
+  state.liveId = ''; liveEnd(); if(own){ state.chSent = chSig(); state.chEndAt = Date.now() / 1000; } else state.chId = ''; save(); liveConnect(); update(); try { renderTpls(); } catch(x){}
+  toast(own ? 'Live-Übertragung beendet – die anderen sehen keine neuen Verspätungen mehr.' : 'Du folgst dem Plan nicht mehr live.');
 });
 // Live-Link eines anderen geöffnet (ohne Mitsende-Recht): nur ansehen – Einstellungen gesperrt, keine Verspätungen
 const liveFollower = () => !!state.liveId && !isLiveOwner();
+const chRecv = () => liveFollower() || (!!state.chId && !chOwn());   // Empfänger eines geteilten Plans (auch live): nur ansehen
+function syncRecv(){   // Empfänger: kein „Bin da“/Verspätungen, kein „Live starten“, Vorbereitung-Knopf gesperrt
+  const r = chRecv();
+  const bb = $('binBtn'); if(bb){ bb.classList.toggle('hide', r); if(r && binMode){ binMode = false; syncBin(); } }   /* Klasse statt hidden: .setbtn setzt display */
+  const lb = $('liveBtn'); if(lb) lb.classList.toggle('hide', r);
+  const pb = $('prepBtn'); if(pb){ pb.disabled = r; if(r) pb.title = pb.getAttribute('aria-label') + ' (nur der Absender)'; }
+}
 function liveLock(){ return !!state.liveId && isLiveOwner(); }   // eigene Live-Übertragung läuft: Einstellungen gesperrt (bis auf Hinzufügen, Route, Infos)
 function newLid(){ return Math.random().toString(36).slice(2, 10); }
 // Stand beim Start der Live-Übertragung: geplante Zeiten (ohne Verspätung) je Station und Infos – für „alte Zeit“ und „geändert“
@@ -3651,24 +3918,30 @@ function liveSnap(){
   const c = compute(), P = c.plan || c, st = {};
   state.stations.forEach((x, k) => { if(!x.lid) x.lid = newLid(); delete x.added;
     st[x.lid] = {arr: P.arr[k], leave: P.leave[k], early: P.early[k], delay: 0, adel: 0, rideT: c.rideT[k] || 0, ld: 0}; });   // geplant, ohne Verspätung
-  state.liveBase = {st, notes: state.notes || '', link: state.link || '', linkName: state.linkName || '', noFix: !state.stations.some(x => x.fixed && toMin(x.time) !== null), rel: !!c.rel};   // noFix: es gab keine feste Uhrzeit – dann dürfen feste Uhrzeiten auch live gesetzt werden
+  state.liveBase = {st, dep: Number.isFinite(c.depart) ? c.depart : undefined, notes: state.notes || '', link: state.link || '', linkName: state.linkName || '', noFix: !state.stations.some(x => x.fixed && toMin(x.time) !== null), rel: !!c.rel};   // noFix: es gab keine feste Uhrzeit – dann dürfen feste Uhrzeiten auch live gesetzt werden
 }
 var BK = ['arr', 'leave', 'early', 'delay', 'adel', 'rideT', 'ld'];
 function liveBaseC(){   // Grundlage für die alten Zeiten, Index wie die aktuellen Stationen
-  if(!state.liveId) return null;
+  if(!state.liveId){   // geteilter Plan, vom Absender aktualisiert: alte Zeiten aus dem Stand vor der Änderung
+    const D = state.chDiff; if(!D || !D.st) return null;
+    const o = {}; BK.forEach(key => { o[key] = state.stations.map((x, k) => { const b = D.st[chKey(state.stations, k)]; return b ? b[key] : undefined; }); }); o.dep = D.dep; return o;
+  }
   if(state.liveBase && state.liveBase.rel) return null;   // ohne Uhrzeit gestartet: keine „alten Zeiten“
-  if(state.liveBase && state.liveBase.st){ const o = {}; BK.forEach(key => { o[key] = state.stations.map(x => { const b = x.lid && state.liveBase.st[x.lid]; return b ? b[key] : undefined; }); }); return o; }
+  if(state.liveBase && state.liveBase.st){ const o = {}; BK.forEach(key => { o[key] = state.stations.map(x => { const b = x.lid && state.liveBase.st[x.lid]; return b ? b[key] : undefined; }); }); o.dep = state.liveBase.dep; return o; }
   const v = state.liveView && state.liveView.bp; if(!v || !Array.isArray(v.arr) || v.arr.length !== state.stations.length) return null;
   const o = {}; BK.forEach(key => { o[key] = (v[key] || []).map(x => x === null ? undefined : x); }); return o;
 }
-function liveInfoChg(){ return !!state.liveId && (state.liveBase ? (state.notes || '') !== state.liveBase.notes || (state.link || '') !== state.liveBase.link || (state.linkName || '') !== state.liveBase.linkName : !!(state.liveView && state.liveView.ic)); }
+function liveInfoChg(){ if(!state.liveId && state.chDiff) return (state.notes || '') !== (state.chDiff.notes || '') || (state.link || '') !== (state.chDiff.link || '') || (state.linkName || '') !== (state.chDiff.linkName || ''); return !!state.liveId && (state.liveBase ? (state.notes || '') !== state.liveBase.notes || (state.link || '') !== state.liveBase.link || (state.linkName || '') !== state.liveBase.linkName : !!(state.liveView && state.liveView.ic)); }
 function liveEnd(){ state.stations.forEach((x, k) => { const pv = state.stations[k-1]; if(x.prevGap !== undefined && x.prevGap !== null && x.prevGap !== '' && pv) pv.before = Math.max(0, Math.min(1440, +x.prevGap)); delete x.prevGap; });   // Ablauf: wird zu „Abstand danach“ beim Punkt davor
   state.stations.forEach((x, k) => { const nx = state.stations[k+1]; if(x.nextAfter !== undefined && x.nextAfter !== null && x.nextAfter !== '' && nx) nx.after = Math.max(0, Math.min(1440, +x.nextAfter)); delete x.nextAfter; });   // „Zeit bis zur nächsten Station“ wird zu „Zeit bis hierhin“ der folgenden
   delete state.liveBase; delete state.liveView; state.stations.forEach(x => { delete x.added; delete x.lid; }); }
 function syncRO(){
-  const ro = liveFollower(), lk = liveLock(), body = document.querySelector('#sheet .sheetbody'); if(!body) return;
+  const fol = liveFollower(), ro = chRecv(), lk = liveLock(), body = document.querySelector('#sheet .sheetbody'); if(!body) return;
   if(lk && !state.liveBase) liveSnap();
   $('roInfo').hidden = !ro; $('lockInfo').hidden = !lk;
+  if(ro){ $('roTxt').innerHTML = fol ? '<b>Live verfolgt – nur ansehen.</b> Diesen Plan stellt eine andere Person ein; Einstellungen und Verspätungen kannst du hier nicht ändern.' : '<b>Geteilter Plan – nur ansehen.</b> Diesen Plan stellt die Person ein, die ihn dir geschickt hat; Änderungen bekommst du automatisch.';
+    $('roTxt2').textContent = fol ? 'Möchtest du selbst etwas ändern, kopiere den Plan. Die Kopie gehört dann dir – die Live-Verfolgung endet.' : 'Möchtest du selbst etwas ändern, kopiere den Plan. Die Kopie gehört dann dir – Änderungen des Absenders kommen dann nicht mehr an.'; }
+  syncRecv();
   const keep = lk ? new Set([$('lockInfo'), $('route').closest('.sec'), $('stations').closest('.sec'), $('tplDet')])   // „Gespeichert“: Live-Übertragung abspeichern
                   : new Set([$('roInfo'), $('clipBtn'), $('tplDet'), $('openLink') && $('openLink').closest('.sec')]);
   [...body.children].forEach(el => { const off = (ro || lk) && !keep.has(el); el.inert = off; el.classList.toggle('ro-off', off); });
@@ -3699,34 +3972,32 @@ function syncRO(){
 $('lockStop').addEventListener('click', () => { const b = $('liveStop'); if(b) b.click(); });
 $('roCopy').addEventListener('click', () => {
   liveDemoFollow = false;
-  state.liveId = ''; liveEnd(); save(); liveConnect(); update();
+  state.liveId = ''; liveEnd(); state.chId = newCh(); state.chSent = chSig(); state.chT = Date.now(); state.chShared = false; save(); liveConnect(); update();
   if(location.hash) history.replaceState(null, '', location.pathname + location.search + '#' + encode());
-  toast('Plan kopiert – du kannst ihn jetzt frei einstellen. Die Live-Verfolgung ist beendet.');
+  delete state.chDiff; save(); syncRO(); chInfo();
+  toast('Plan kopiert – du kannst ihn jetzt frei einstellen.');
 });
 // Live-Kennung anlegen (falls noch keine eigene) und Übertragung starten
 function liveEnsure(){
   if(!isLiveOwner()){
-    const r = new Uint8Array(12); crypto.getRandomValues(r);
-    state.liveId = [...r].map(x => 'abcdefghijkmnpqrstuvwxyz23456789'[x % 32]).join('');
-    try { LS.setItem('tpLiveOwn', JSON.stringify([...liveOwned(), state.liveId].slice(-20))); } catch(x){}
+    if(!chOwn()){ state.chId = newCh(); state.chT = Date.now(); }   // kein eigener Kanal (z. B. empfangener Plan): eigenen anlegen
+    state.liveId = state.chId; state.chSent = chSig();
     liveSnap(); save(); liveConnect(); livePublish(true);
   }
 }
-$('liveBtn').addEventListener('click', async () => {
-  const msg = $('copyMsg'); if(!LIVE_DEMO && !planUrl(msg)) return;
+// „Live starten“: kein neuer Link – alle, die den Plan schon haben, sehen ihn automatisch live
+$('liveBtn').addEventListener('click', () => {
+  const msg = $('copyMsg');
   if(!lastPlan){ msg.textContent = 'Erst einen Zeitplan anlegen.'; return; }
+  if(isLiveOwner()){ toast('Die Live-Übertragung läuft bereits.'); return; }
+  const shared = chOwn();
   liveEnsure();
-  const url = `${APP_URL || 'https://…/termin-planer/'}#${encode()}?live=${state.liveId}`, text = shareIntro(true);
-  if(LIVE_DEMO){ liveDemoShow(text, url); return; }
-  if(navigator.share){
-    try { await navigator.share({title: (lastPlan && lastPlan.ttl) || 'Zeitplan', text, url}); msg.textContent = ''; return; }
-    catch(e){ if(e.name === 'AbortError') return; }
-  }
-  try { await navigator.clipboard.writeText(`${text}\n${url}`); msg.textContent = 'Kurzinfo mit Live-Link kopiert.'; }
-  catch(e){ msg.textContent = 'Live-Link: ' + url; }
+  if(LIVE_DEMO){ msg.textContent = shared ? 'Live gestartet (Vorschau) – unten auf „Empfänger“ umschalten: dort wird der Plan automatisch zum Live-Plan.' : 'Live gestartet (Vorschau) – den Plan hat noch niemand: erst „Teilen“, dann unten auf „Empfänger“ umschalten.'; return; }
+  msg.textContent = shared ? 'Live gestartet – alle, die den Plan von dir haben, sehen ihn jetzt live (sobald sie die App öffnen).' : 'Live gestartet – den Plan hat noch niemand: schick ihn über „Teilen“, dann sehen ihn die anderen gleich live.';
 });
-document.addEventListener('visibilitychange', () => { if(!document.hidden && state.liveId && (!liveES || liveES.readyState === 2)) liveConnect(); });
+document.addEventListener('visibilitychange', () => { if(document.hidden){ if(liveES && !state.liveId){ liveES.close(); liveES = null; } } else if((state.liveId || state.chId) && (!liveES || liveES.readyState === 2)) liveConnect(); });   // geteilter Plan: im Hintergrund nicht lauschen, beim Zurückholen nachsehen
 setTimeout(liveConnect, 0);
+setTimeout(() => { try { demoBar(); } catch(e){} }, 0);   // Vorschau: Geräte-Umschalter
 
 /* Vorbereitungen ein-/ausblenden (wird im Link gespeichert) */
 function liveDemoShow(text, url){
@@ -3756,6 +4027,7 @@ function syncPrepBtn(){
   const svg = b.querySelector('svg'), ic = A ? 'clip' : 'hanger';
   if(svg.dataset.ic !== ic){ svg.dataset.ic = ic; svg.innerHTML = (A ? ICO_CLIP : ICO_HANGER) + '<path class="slash" d="M3.5 3.5l17 17"/>'; }
   b.classList.toggle('hide', A ? !hasOrga() : !state.stations.some(s => s.type === 'prep'));
+  syncRecv();
 }
 /* QR-Code (Byte-Modus, Fehlerkorrektur M) – nach dem Verfahren von Project Nayuki (MIT), stark gekürzt, ohne Internet */
 const QR = (() => {
@@ -3832,6 +4104,7 @@ function syncBin(){
   b.title = am() ? (binMode ? '„Gestartet“/„Fertig“ ausblenden' : 'Läuft: „Gestartet“ und „Fertig“ antippen') : binMode ? '„Bin da“ und Verspätungen ausblenden' : 'Unterwegs: „Bin da“ und Verspätungen'; b.setAttribute('aria-label', b.title);
 }
 $('binBtn').addEventListener('click', () => {
+  if(!binMode && chRecv()) return;
   if(!binMode && liveFollower()){ toast('Live verfolgt – Verspätungen trägt nur die Person ein, die den Plan teilt. Zum selbst Eintragen in den Einstellungen „Plan kopieren“.'); return; }
   binMode = !binMode; syncBin(); render();
   if(binMode) toast(relMode ? `Ohne feste Uhrzeit gibt es kein „${am() ? 'Gestartet' : 'Bin da'}“.` : am() ? 'Tippe bei einem Punkt auf „Gestartet“ oder „Fertig“ oder stelle Verspätung bzw. früher dran direkt ein – die Zeiten danach passen sich an.' : 'Tippe unterwegs bei der Station auf „Bin da“ oder stelle Verspätung bzw. früher dran direkt ein – die Zeiten danach passen sich an.');
@@ -3842,7 +4115,7 @@ $('binBtn').addEventListener('click', () => {
     if(e.pointerType === 'mouse' && e.button > 0) return;
     if(e.target.closest('button, a, input, select, textarea, label, summary, [contenteditable], .sbar, #split') || $('sheet').open){ t0 = 0; return; }
     const now = e.timeStamp, near = Math.hypot(e.clientX - x0, e.clientY - y0) < 40;
-    if(t0 && now - t0 < 380 && near){ t0 = 0; $('binBtn').click(); return; }
+    if(t0 && now - t0 < 380 && near){ t0 = 0; if(!chRecv()) $('binBtn').click(); return; }
     t0 = now; x0 = e.clientX; y0 = e.clientY;
   });
 }
@@ -4074,6 +4347,7 @@ document.addEventListener('visibilitychange', () => { if(keepOn && document.visi
 syncWake();
 
 $('prepBtn').addEventListener('click', () => {
+  if(chRecv()) return;
   if(am()){   // Ablauf: alle Orga-Punkte aus ↔ alle wieder da (auch erledigte)
     if(state.showPrep === false){ state.showPrep = true; prepPeek = true; }
     else if(orgaDone && !prepPeek) prepPeek = true;
@@ -4085,8 +4359,10 @@ $('prepBtn').addEventListener('click', () => {
 });
 
 /* Version und Änderungen – bei jeder neuen Version hier UND in sw.js (CACHE) anpassen */
-const APP_VERSION = '8.30';   // größere Änderung: erste Zahl +1 (z. B. 3.9 → 4.0), kleine Änderung: zweite Zahl +1 (3.9 → 3.10)
+const APP_VERSION = '9.1';   // größere Änderung: erste Zahl +1 (z. B. 3.9 → 4.0), kleine Änderung: zweite Zahl +1 (3.9 → 3.10)
 const CHANGES = [
+  ['9.1', '13.12.2026', ['Empfänger eines geteilten Plans können nur ansehen: Einstellungen gesperrt (mit „Plan kopieren“), kein Verspätungs-Knopf, kein Doppeltippen, kein „Live starten“, Vorbereitung-Knopf gesperrt, kein „Nicht mehr folgen“', 'Neu: „Löschen“ für den Absender – Empfänger sehen den Plan grau mit dem Hinweis, dass er nicht mehr aktuell ist', 'Nur Vorbereitung ein-/ausgeblendet: grauer Hinweis „Nur Ansicht“ statt „Geändert“', 'Knöpfe oben in den Einstellungen kompakter in einer Zeile']],
+  ['9.0', '13.12.2026', ['Neues Teilen: Jeder geteilte Plan hat eine eigene Kennung – „Änderungen senden“ aktualisiert den Plan bei allen Empfängern, auch ohne neuen Link', '„Live starten“ macht aus dem geteilten Plan einen Live-Plan; Empfänger folgen automatisch, Beenden und erneutes Starten bleibt dieselbe Übertragung', 'Ändert ein Empfänger den Plan selbst, wird daraus automatisch ein eigener Plan', 'Empfänger sehen Änderungen markiert: alte Zeiten durchgestrichen (auch bei Los und Vorbereitung), „neu“, „geändert“ und gestrichene Stationen an der richtigen Stelle; „Aktualisiert“ mit „Gesehen“', '„Neue Kennung“ in den Einstellungen koppelt bisherige Empfänger ab', 'Notiztext: Häkchen „Symbole“, „Kurz“ und „Bearbeitungslink“ direkt über dem Text', 'Ort: Adresse und/oder Link; die Adresse kommt automatisch als Ort in den Kalendereintrag, „Ort öffnen“ zeigt sie in einem Fenster', 'Verspätung mit derselben Zeitauswahl wie die Dauer', 'Kürzere Live-Texte; Kopfzeile der Einstellungen bricht sauber um', 'Vorschau im Chat: Absender und Empfänger durchspielen']],
   ['8.30', '08.12.2026', ['Gespeichert: nach Datum sortiert (nächster Termin oben) mit Angabe, wann es losgeht; Einträge ohne Datum unten, zuletzt aufgerufene zuerst', 'Das Datum wird jetzt mitgespeichert', 'Symbol zum Titel auch in der kleinen Kopfzeile beim Runterscrollen']],
   ['8.29', '08.12.2026', ['Automatische Symbolwahl: rund 550 Schlagwörter im Titel und in den Bezeichnungen (z. B. Zahnarzt, Weihnachtsmarkt, Kino, Geburtstag) – ein selbst gewähltes Symbol bleibt', 'Neue Symbole Zahnarzt und Friseur; Filmklappe, Marktbude, Tatze, Schneeflocke und Würfel deutlicher; passendere Emojis', 'Handy: „Vorbereiten um“ und „Los um“ stehen nebeneinander', 'Beendete Live-Übertragung: Punkt unter „Gespeichert“ sofort rot, beim Antippen wird daraus wieder ein normaler Plan']],
   ['8.28', '08.12.2026', ['Symbol zum Titel (optional) und eigene Symbole auch bei vorgegebenen Kategorien (unter „Weitere Optionen“)', '16 neue Symbole, u. a. Weihnachtsmarkt, Kino, Pfeife, Theater, Museum – lange Listen mit „mehr anzeigen“', 'Neues Feld „Link zum Ort“ (Knopf „Ort öffnen“, QR-Code beim Drucken)', 'Gespeichert: umbenennen per Stift, Namensvorschlag passt sich sofort an, bei Live „Name - Live“; während einer Übertragung auch zu normalen Plänen wechseln', 'Informationen mit Überschrift und deutlicherem Rahmen, über dem Übersichtsbalken; „Leeren“-Knöpfe bei Links und Informationen', 'Rückweg: Zeit wird mit der Summe aller Wege vorbelegt', 'Neuer Standardablauf „Feier / Fest“', 'Druckvorschau in der Vorschau im Chat']],
@@ -4175,7 +4451,7 @@ $('changes').addEventListener('click', e => { if(e.target === $('changes')) $('c
 /* Ablauf als Bild (A4-Hochformat) zeichnen – zum Teilen/Drucken, wo window.print() nicht geht */
 async function planImage(){
   try { await document.fonts.ready; } catch(e){}
-  const W = 1240, M = 90, rows = [...document.querySelectorAll('#plan li')];
+  const W = 1240, M = 90, rows = [...document.querySelectorAll('#plan li:not(.gone)')];
   const c = document.createElement('canvas'), x = c.getContext('2d');
   const F = (w, px, fam = 'Red Hat Text') => `${w} ${px}px "${fam}", sans-serif`;
   const wrap = (t, maxW, font) => { x.font = font; const out = []; let line = '';
@@ -4190,7 +4466,7 @@ async function planImage(){
   const TX = 330, TW = W - M - TX;
   const layout = it => { const d = it.desc ? wrap(it.desc, TW, F(400, 26)) : []; const hL = (it.lab ? 30 : 0) + (it.was ? 30 : 0) + 58 + (it.t2 ? 34 : 0); return {d, h: Math.max(hL, 46 + d.length * 34) + 34}; };
   const L = items.map(layout), head = 300, warn = $('warn').innerText.trim();
-  const qrList = [state.place && ['Ort', state.place], state.route && ['Route', state.route], state.link && [(state.linkName || '').trim() || 'Infos', state.link]].filter(Boolean);
+  const qrList = [(state.place || state.addr) && ['Ort', placeUrl()], state.route && ['Route', state.route], state.link && [(state.linkName || '').trim() || 'Infos', state.link]].filter(Boolean);
   const qrImgs = await Promise.all(qrList.map(([t, u]) => new Promise(res => { try { const im = new Image(); im.onload = () => res([t, u, im]); im.onerror = () => res(null); im.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(QR.svg(u).replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400" ')); } catch(e){ res(null); } }))).then(a => a.filter(Boolean));
   const H = Math.max(1754, head + (warn ? 90 : 0) + L.reduce((a, l) => a + l.h, 0) + 140 + (qrImgs.length ? 300 : 0));
   c.width = W; c.height = H;
