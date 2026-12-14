@@ -425,6 +425,11 @@ dialog.sheet[open]{animation:slide .25s ease}
 .tpldet>summary::after{content:"";width:8px;height:8px;margin-left:auto;margin-right:6px;border-right:2.2px solid var(--muted);border-bottom:2.2px solid var(--muted);transform:rotate(45deg) translateY(-3px);transition:transform .15s}
 .tpldet[open]>summary::after{transform:rotate(225deg) translateY(-1px)}
 .sec.tpldet[open]>summary{margin-bottom:6px}
+.sec.tpldet{padding:4px 12px 12px;border:1.5px solid var(--line);border-radius:14px;background:var(--soft);box-shadow:0 1px 3px rgba(0,0,0,.06);margin-top:6px}   /* „Gespeichert“ als eigene Box */
+.sec.tpldet:not([open]){padding-bottom:4px}
+.sec.tpldet>summary{font-size:1.05rem}
+.sec.tpldet>summary::before{content:"";width:18px;height:18px;flex:0 0 18px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z'/%3E%3C/svg%3E") center/contain no-repeat}
+.sec.tpldet .tplsep::before,.sec.tpldet .tplsep::after{border-top-color:light-dark(#cfd1d6,#4a4d55)}
 .sec>legend,.sec>.lt{font-weight:700;margin-bottom:6px;padding:0;display:block;font-size:15px}
 .opt{font-weight:400;color:var(--muted)}
 .field{width:100%;font:500 16px "Red Hat Text",sans-serif;min-height:44px;padding:8px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
@@ -3217,7 +3222,9 @@ function renderTpls(){
   const own = liveOwned();
   const tplOwnIc = x => x.data && x.data.chId && x.data.chShared && own.includes(x.data.chId) ? '<span class="ownic" title="Geteilter Plan – du hast Bearbeitungsrechte (Absender)" aria-label="Bearbeitungsrechte"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7.5" cy="15.5" r="4.5"/><path d="M10.7 12.3 20 3M16 7l3 3M18.5 4.5 21 7"/></svg></span>' : '';   // Schlüssel: Absender
   const tile = ({x, i, w}) => `<span class="tpl${state.liveId && x.data && (x.data.liveId || x.data.chId) === state.liveId ? ' cur' : ''}${tplDot(x) ? ' ' + tplDot(x) : ''}"><button type="button" class="use${tplDot(x) ? ' lv ' + tplDot(x) : ''}" data-i="${i}" title="${tplDot(x) === 'on' ? 'Live-Übertragung öffnen' : 'Laden'}"${tplRen === i ? ' hidden' : ''}>${tplOwnIc(x)}${esc(x.name)}${w ? `<small class="tcd${w.past ? ' past' : ''}">${esc(w.txt)}</small>` : ''}</button>${tplRen === i ? `<input class="rin" data-r="${i}" value="${esc(x.name)}" maxlength="40" aria-label="Neuer Name" enterkeyhint="done">` : ''}<button type="button" class="ren" data-i="${i}" title="${tplRen === i ? 'Namen übernehmen' : 'Umbenennen'}" aria-label="${esc(x.name)} umbenennen">${tplRen === i ? '✓' : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg>'}</button><button type="button" class="over" data-i="${i}" title="Mit den aktuellen Einstellungen überschreiben" aria-label="${esc(x.name)} mit den aktuellen Einstellungen überschreiben"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h11l3 3v13H5z"/><path d="M8 4v5h7V4"/><path d="M8 20v-6h8v6"/></svg></button>${tplCanShare(x) ? `<button type="button" class="shr" data-i="${i}" title="Bearbeitungslink teilen – wer ihn öffnet, ist Mitabsender: Änderungen gleichen sich automatisch ab, Verspätungen und Live gehen auch" aria-label="Bearbeitungslink für ${esc(x.name)} teilen – wer ihn öffnet, ist Mitabsender, Änderungen gleichen sich automatisch ab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7.5 7.5 12 3l4.5 4.5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg></button>` : ''}<button type="button" class="del" data-i="${i}" aria-label="${esc(x.name)} löschen">✕</button></span>`;
-  $('tplList').innerHTML = dated.map(tile).join('') + (dated.length && free.length ? '<span class="tplsep" role="separator" aria-label="ohne Datum"><span>ohne Datum</span></span>' : '') + free.map(tile).join('');
+  const sep = t => `<span class="tplsep" role="separator" aria-label="${t}"><span>${t}</span></span>`;
+  const next = dated.filter(o => !o.w.past), past = dated.filter(o => o.w.past);   // kommend · vorbei · ohne Datum – jeweils abgegrenzt
+  $('tplList').innerHTML = next.map(tile).join('') + (past.length && next.length ? sep('vorbei') : '') + past.map(tile).join('') + (free.length && dated.length ? sep('ohne Datum') : '') + free.map(tile).join('');
   $('tplEmpty').classList.toggle('hide', t.length > 0);
   
   if(!tplNameEdited || !$('tplName').value.trim()){ $('tplName').value = tplSuggest(); tplNameEdited = false; }   // Namensvorschlag steht immer drin
@@ -3249,7 +3256,7 @@ function tplWhen(x){
       if(!state.date || !/^\d{4}-\d{2}-\d{2}$/.test(state.date)) return null;
       const d = new Date(state.date + 'T00:00'), t0 = new Date(); t0.setHours(0, 0, 0, 0);
       const days = Math.round((d - t0) / 864e5), dd = d.toLocaleDateString('de-DE', {day: '2-digit', month: '2-digit'});
-      r = days < 0 ? {t: +d, past: true, txt: `vorbei · ${dd}`} : {t: +d + 12 * 36e5, past: false, txt: days === 0 ? 'heute' : days === 1 ? 'morgen' : `in ${days} Tagen`};
+      r = days < 0 ? {t: +d, past: true, txt: d.toLocaleDateString('de-DE', {weekday: 'short', day: '2-digit', month: '2-digit'})} : {t: +d + 12 * 36e5, past: false, txt: days === 0 ? 'heute' : days === 1 ? 'morgen' : `in ${days} Tagen`};
       return r;
     }
     const S = state.stations, last = S.length - 1, b = baseDay(c.arr[last] + 360); if(!b || !b.d || b.auto) return null;
@@ -3260,7 +3267,7 @@ function tplWhen(x){
     const nx = ev.find(e => e[1] > now);
     if(nx) r = {t: nx[1], past: false, txt: `${nx[0]} ${tplIn(nx[1] - now)}`};
     else if(ms(end) > now) r = {t: ev[0][1], past: false, txt: 'läuft gerade'};
-    else r = {t: ms(end), past: true, txt: `vorbei · ${b.d.toLocaleDateString('de-DE', {day: '2-digit', month: '2-digit'})}`};
+    else r = {t: ms(end), past: true, txt: b.d.toLocaleDateString('de-DE', {weekday: 'short', day: '2-digit', month: '2-digit'})};   /* „vorbei“ steht schon als Trenner darüber */
   } catch(e){ r = null; }
   finally { Object.keys(state).forEach(k => { if(!(k in keep)) delete state[k]; }); Object.assign(state, keep); }
   return r;
@@ -4443,8 +4450,9 @@ $('prepBtn').addEventListener('click', () => {
 });
 
 /* Version und Änderungen – bei jeder neuen Version hier UND in sw.js (CACHE) anpassen */
-const APP_VERSION = '9.3';   // größere Änderung: erste Zahl +1 (z. B. 3.9 → 4.0), kleine Änderung: zweite Zahl +1 (3.9 → 3.10)
+const APP_VERSION = '9.4';   // größere Änderung: erste Zahl +1 (z. B. 3.9 → 4.0), kleine Änderung: zweite Zahl +1 (3.9 → 3.10)
 const CHANGES = [
+  ['9.4', '14.12.2026', ['Gespeichert: vergangene Termine unter eigenem Trenner „vorbei“ (mit Datum), dann „ohne Datum“', 'Bereich „Gespeichert“ als eigene, deutlich abgesetzte Box mit Lesezeichen-Symbol']],
   ['9.3', '14.12.2026', ['Mehrere Absender (Bearbeitungslink auf einem zweiten Gerät): Änderungen gleichen sich automatisch ab', 'Gespeicherte Pläne werden wiedererkannt: keine doppelten Einträge, angekommene und eigene Änderungen werden automatisch mitgespeichert', '„Speichern“ direkt im Ablauf, solange der eigene Plan noch nicht gespeichert ist – neben „Änderungen senden“ bzw. „Beenden“', 'Gespeichert: Pläne mit Datum, aber ohne feste Uhrzeit stehen bei ihrem Tag; Karten in voller Breite; Schlüssel-Symbol bei Bearbeitungsrechten', 'Teilen-Knopf unter „Gespeichert“ mit passendem Hinweis (Bearbeitungslink)']],
   ['9.2', '13.12.2026', ['Notiztext: Mit „Bearbeitungslink“ steht nur noch ein Link zum Plan im Text – der Bearbeitungslink ersetzt den normalen Link']],
   ['9.1', '13.12.2026', ['Empfänger eines geteilten Plans können nur ansehen: Einstellungen gesperrt (mit „Plan kopieren“), kein Verspätungs-Knopf, kein Doppeltippen, kein „Live starten“, Vorbereitung-Knopf gesperrt, kein „Nicht mehr folgen“', 'Neu: „Löschen“ für den Absender – Empfänger sehen den Plan grau mit dem Hinweis, dass er nicht mehr aktuell ist', 'Nur Vorbereitung ein-/ausgeblendet: grauer Hinweis „Nur Ansicht“ statt „Geändert“', 'Knöpfe oben in den Einstellungen kompakter in einer Zeile']],
