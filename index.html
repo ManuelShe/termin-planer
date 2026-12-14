@@ -242,6 +242,7 @@ body:has(.demodev:not([hidden])){padding-bottom:90px}body:has(.demodev:not([hidd
 .liveinfo{display:grid;grid-template-columns:auto 1fr;align-items:start;gap:6px 10px;padding-left:2px;margin:-8px 0 14px;font-size:14px;font-weight:700;color:var(--muted)}
 .liveinfo[hidden]{display:none}
 .liveinfo button{grid-column:2;justify-self:start}
+.liveinfo.saveinfo{display:block}.liveinfo.saveinfo[hidden]{display:none}
 .liveinfo .lbtns{grid-column:2;display:flex;flex-wrap:wrap;gap:8px}.liveinfo .lbtns button{grid-column:auto}
 .liveinfo .ldot{display:inline-block;flex:none;margin-top:6px;width:9px;height:9px;border-radius:50%;background:#2fae5a;box-shadow:0 0 0 0 rgba(47,174,90,.6);animation:livep 2s infinite}
 .liveinfo.err .ldot{background:var(--red);animation:none}
@@ -596,6 +597,8 @@ details.more summary{cursor:pointer;font-weight:700;min-height:44px;display:flex
 .tpl .del{width:36px;color:var(--muted);border-left:1.5px solid var(--line)}
 .tpl .del:hover{color:var(--red);background:var(--soft)}
 .tplsave{flex-wrap:nowrap}.tplsave .field{flex:1}
+.tpl .ownic{display:inline-grid;place-items:center;width:17px;height:17px;margin-right:6px;vertical-align:-3px;color:#c9771a}.tpl .ownic svg{width:15px;height:15px}
+#tplList .tpl{flex:1 1 100%;display:flex}#tplList .tpl .use{flex:1;min-width:0;max-width:none;text-align:left}#tplList .tpl .rin{flex:1;width:auto;max-width:none}   /* gespeicherte Karten: volle Breite */
 input[type=url].field::placeholder{color:light-dark(#b3b5bb,#6c6f77);opacity:1}   /* Link-Felder: „https://...“ leicht grau */
 .exl{margin:10px 0 0}.exl .tpl{border-style:dashed}
 .wdays{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin-top:8px}
@@ -748,6 +751,7 @@ input[type=url].field::placeholder{color:light-dark(#b3b5bb,#6c6f77);opacity:1} 
    <p class="summary" id="summary"></p>
    <p class="liveinfo" id="liveInfo" hidden></p>
    <p class="liveinfo chinfo" id="chInfo" hidden></p>
+   <p class="liveinfo saveinfo" id="saveInfo" hidden><button type="button" id="planSave" title="Unter „Gespeichert“ ablegen – Änderungen werden danach automatisch mitgespeichert">Speichern</button></p>
    <a class="routebtn hide" id="placeLink" href="#" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Ort öffnen</a>
    <a class="routebtn hide" id="routeLink" href="#" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="19" r="2.5"/><circle cx="18" cy="5" r="2.5"/><path d="M8.5 19H16a3.5 3.5 0 0 0 0-7H8a3.5 3.5 0 0 1 0-7h7.5"/></svg>Route öffnen</a>
    <a class="routebtn hide" id="infoLink" href="#" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.5h.01"/></svg><span id="infoLinkTxt">Infos</span></a>
@@ -1300,7 +1304,7 @@ const PREP_IDEAS = ['Aufstehen','Fertig machen','Anziehen','Duschen','Frühstüc
 const ideaList = s => (s.desc || '').split(',').map(x => x.trim()).filter(Boolean);
 const nextHour = () => { const d = new Date(); return pad((d.getHours() + 2) % 24) + ':00'; };
 const vMin = num => num > 0 && num <= 240 ? num : num > 1000 && num <= 1240 ? 1000 - num : 0;   // Link-Wert → Minuten (negativ = früher)
-const freshPlan = (mode = '') => mode === 'a' ? exPlan('leer') : ({chId:'', chSent:'', chT:0, chShared:false, chDiff:null, liveId:'', date:'', title:'', titleIcon:'', titleIconAuto:false, titleIcoMan:false, notes:'', notesImp:false, route:'', place:'', addr:'', link:'', linkName:'', rep:'', repDays:0, showPrep:true, losLate:0, mode:'',
+const freshPlan = (mode = '') => mode === 'a' ? exPlan('leer') : ({chId:'', chSent:'', chT:0, chShared:false, chDiff:null, liveId:'', date:'', title:'', titleIcon:'', titleIconAuto:false, titleIcoMan:false, notes:'', notesImp:false, route:'', place:'', addr:'', link:'', sid:'', linkName:'', rep:'', repDays:0, showPrep:true, losLate:0, mode:'',
   stations:[station({type:'prep', stay:15}), station({type:'termin', fixed:true, time:nextHour(), after:30})]});
 /* Beispiele für den Ablauf – bewusst allgemein gehalten */
 const EXAMPLES = {
@@ -1316,7 +1320,7 @@ const EXAMPLES = {
     {type:'pause', desc:'', stay:15}, {type:'task', desc:'Programmteil 2', stay:45, stayCa:true, icon:'star'},
     {type:'task', desc:'Abschluss', stay:10, icon:'mic'}, {type:'aprep', desc:'Abbau', stay:45, icon:'tools'}, {type:'end', desc:'Ende'}]]
 };
-const exPlan = key => ({chId:'', chSent:'', chT:0, chShared:false, chDiff:null, liveId:'', date:'', title: EXAMPLES[key][1], titleIcon:'', titleIconAuto:false, titleIcoMan:false, notes:'', notesImp:false, route:'', place:'', addr:'', link:'', linkName:'', rep:'', repDays:0, showPrep:true, losLate:0, mode:'a', stations: EXAMPLES[key][2]().map(o => station(o))});
+const exPlan = key => ({chId:'', chSent:'', chT:0, chShared:false, chDiff:null, liveId:'', date:'', title: EXAMPLES[key][1], titleIcon:'', titleIconAuto:false, titleIcoMan:false, notes:'', notesImp:false, route:'', place:'', addr:'', link:'', sid:'', linkName:'', rep:'', repDays:0, showPrep:true, losLate:0, mode:'a', stations: EXAMPLES[key][2]().map(o => station(o))});
 
 /* Alte Einstellungen (vor den Stationen) umwandeln */
 function migrate(L){
@@ -1443,7 +1447,7 @@ function decode(text){
   const m = text.match(/(?<![a-z])zt((?:-?[a-z]\d+)+)/i);
   if(!m) return false;
   const toks = [...m[1].toLowerCase().replace(/-/g,'').matchAll(/([a-z])(\d+)/g)].map(x => [x[1], x[2], parseInt(x[2], 10)]);
-  const n = {chId:'', chT:0, chDiff:null, showPrep:true, date:'', title:'', titleIcon:'', notes:'', notesImp:false, route:'', place:'', addr:'', link:'', linkName:'', icons:false, buffer:'', rep:'', repDays:0, losLate:0, mode:''};
+  const n = {chId:'', chT:0, chO:0, chDiff:null, showPrep:true, date:'', title:'', titleIcon:'', notes:'', notesImp:false, route:'', place:'', addr:'', link:'', sid:'', linkName:'', icons:false, buffer:'', rep:'', repDays:0, losLate:0, mode:''};
   let hasRoute = false, hasLink = false, hasPlace = false, hasAddr = false, hasOwnWhy = false, hasInfo = false, hasNotes = false, S = [];
   const common = (k, v, num) => {
     if(k === 'p' && num >= 0 && num <= 600) n.prep = v;   // ältere Links: Vorbereitungszeit
@@ -1545,7 +1549,7 @@ function chFromLink(text){
   if(ch && !live){ const sm = T.match(/[?&]s=([a-z0-9]{4,16})/i); if(sm && sm[1].toLowerCase() === liveKey(ch)){ try { const o = JSON.parse(LS.getItem('tpLiveOwn') || '[]'); if(!o.includes(ch)) LS.setItem('tpLiveOwn', JSON.stringify([...o, ch].slice(-20))); } catch(e){} } }
   return {ch, live, t: tm ? parseInt(tm[1], 36) || 0 : 0};
 }
-function chSet(text){ const L = chFromLink(text); state.chId = L.ch; state.liveId = L.live; state.chT = L.t; }
+function chSet(text){ const L = chFromLink(text); state.chId = L.ch; state.liveId = L.live; state.chT = L.t; state.chO = 0; if(L.ch){ try { if(JSON.parse(LS.getItem('tpLiveOwn') || '[]').includes(L.ch)) state.chShared = true; } catch(e){} } }   // Bearbeitungslink: geteilter Plan, mit Abgleich unter den Absendern
 function liveFromLink(text){
   const lm = String(text).match(/[?&]live=([a-z0-9]{8,32})/i); if(!lm) return '';
   const id = lm[1].toLowerCase(), km = String(text).match(/[?&]s=([a-z0-9]{4,16})/i);
@@ -2969,7 +2973,7 @@ document.addEventListener('visibilitychange', () => { if(!document.hidden) rende
 const ro = new ResizeObserver(() => tick()); ro.observe($('flow'));
 
 /* ---------- Eingaben ---------- */
-const update = () => { edited = false; $('copyMsg').textContent = ''; if(chEdit){ const fresh = Date.now() - chEdit < 400; chEdit = false; try { if(fresh && !liveApplying) chFork(); } catch(e){} }  /* nur direkt nach einer Eingabe in den Einstellungen */ render(); try { chInfo(); } catch(e){} try { syncClr(); } catch(e){} try { const n = $('tplName'); if(!tplNameEdited && document.activeElement !== n){ const v = tplSuggest(); if(n.value !== v) n.value = v; } } catch(e){} };   // Namensvorschlag immer aktuell (z. B. beim Tippen des Titels)
+const update = () => { edited = false; $('copyMsg').textContent = ''; if(chEdit){ const fresh = Date.now() - chEdit < 400; chEdit = false; try { if(fresh && !liveApplying) chFork(); } catch(e){} }  /* nur direkt nach einer Eingabe in den Einstellungen */ render(); try { chInfo(); } catch(e){} try { chSyncQueue(); } catch(e){} try { tplAuto(); saveInfo(); } catch(e){} try { syncClr(); } catch(e){} try { const n = $('tplName'); if(!tplNameEdited && document.activeElement !== n){ const v = tplSuggest(); if(n.value !== v) n.value = v; } } catch(e){} };   // Namensvorschlag immer aktuell (z. B. beim Tippen des Titels)
 $('title').addEventListener('input', e => { state.title = e.target.value; if(!state.titleIcoMan && !(state.titleIcon && !state.titleIconAuto)){ const g = iconGuess(state.title); if(g !== (state.titleIconAuto ? state.titleIcon : '')){ if(g || state.titleIconAuto){ state.titleIcon = g; state.titleIconAuto = !!g; renderTitleIco(); } } } update(); });   // Symbol zum Titel automatisch, solange nicht selbst gewählt
 /* Symbol zum Titel (optional) – erscheint vor dem Titel oben, im Aushang, Druck und Text */
 function tIcoSvg(){ const k = state.titleIcon; return k && k !== 'dot' && DOT_ICONS[k] ? DOT_ICONS[k] : ''; }
@@ -3202,7 +3206,7 @@ const TPL_KEY = 'zeitplan-vorlagen';
 // aufgeklappt oder zu – merkt sich der Browser
 try { $('tplDet').open = LS.getItem('tpTplOpen') === '1'; } catch(e) {}
 $('tplDet').addEventListener('toggle', () => { try { LS.setItem('tpTplOpen', $('tplDet').open ? '1' : '0'); } catch(e) {} });
-const TPL_FIELDS = ['chId','chSent','chT','chEndAt','chShared','chDiff','date','title','titleIcon','titleIconAuto','titleIcoMan','notes','notesImp','route','place','addr','link','linkName','rep','repDays','showPrep','mode','stations','liveId','liveBase'];   // liveBase: ursprüngliche Zeiten der Live-Übertragung   // liveId: Live-Übertragung später wieder aufrufen   // ohne Datum
+const TPL_FIELDS = ['sid','chId','chSent','chT','chO','chEndAt','chShared','chDiff','date','title','titleIcon','titleIconAuto','titleIcoMan','notes','notesImp','route','place','addr','link','linkName','rep','repDays','showPrep','mode','stations','liveId','liveBase'];   // liveBase: ursprüngliche Zeiten der Live-Übertragung   // liveId: Live-Übertragung später wieder aufrufen   // ohne Datum
 const loadTpls = () => { try { const t = JSON.parse(LS.getItem(TPL_KEY) || '[]'); return Array.isArray(t) ? t : []; } catch(e) { return []; } };
 const saveTpls = t => { try { LS.setItem(TPL_KEY, JSON.stringify(t)); return true; } catch(e) { return false; } };
 function renderTpls(){
@@ -3210,16 +3214,29 @@ function renderTpls(){
   const t = loadTpls();
   const now = Date.now(), W = t.map((x, i) => ({x, i, w: tplWhen(x)})), U = tplUsedMap();
   const dated = W.filter(o => o.w).sort((a, b) => (a.w.past - b.w.past) || (a.w.past ? b.w.t - a.w.t : a.w.t - b.w.t)), free = W.filter(o => !o.w).sort((a, b) => (U[b.x.name] || 0) - (U[a.x.name] || 0));   // mit Datum: nächster zuerst (vorbei ans Ende) · ohne Datum: zuletzt aufgerufen zuerst
-  const tile = ({x, i, w}) => `<span class="tpl${state.liveId && x.data && (x.data.liveId || x.data.chId) === state.liveId ? ' cur' : ''}${tplDot(x) ? ' ' + tplDot(x) : ''}"><button type="button" class="use${tplDot(x) ? ' lv ' + tplDot(x) : ''}" data-i="${i}" title="${tplDot(x) === 'on' ? 'Live-Übertragung öffnen' : 'Laden'}"${tplRen === i ? ' hidden' : ''}>${esc(x.name)}${w ? `<small class="tcd${w.past ? ' past' : ''}">${esc(w.txt)}</small>` : ''}</button>${tplRen === i ? `<input class="rin" data-r="${i}" value="${esc(x.name)}" maxlength="40" aria-label="Neuer Name" enterkeyhint="done">` : ''}<button type="button" class="ren" data-i="${i}" title="${tplRen === i ? 'Namen übernehmen' : 'Umbenennen'}" aria-label="${esc(x.name)} umbenennen">${tplRen === i ? '✓' : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg>'}</button><button type="button" class="over" data-i="${i}" title="Mit den aktuellen Einstellungen überschreiben" aria-label="${esc(x.name)} mit den aktuellen Einstellungen überschreiben"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h11l3 3v13H5z"/><path d="M8 4v5h7V4"/><path d="M8 20v-6h8v6"/></svg></button>${tplCanShare(x) ? `<button type="button" class="shr" data-i="${i}" title="Link teilen – das andere Gerät darf auch Verspätungen eintragen" aria-label="${esc(x.name)} teilen – das andere Gerät darf auch Verspätungen eintragen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7.5 7.5 12 3l4.5 4.5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg></button>` : ''}<button type="button" class="del" data-i="${i}" aria-label="${esc(x.name)} löschen">✕</button></span>`;
+  const own = liveOwned();
+  const tplOwnIc = x => x.data && x.data.chId && x.data.chShared && own.includes(x.data.chId) ? '<span class="ownic" title="Geteilter Plan – du hast Bearbeitungsrechte (Absender)" aria-label="Bearbeitungsrechte"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7.5" cy="15.5" r="4.5"/><path d="M10.7 12.3 20 3M16 7l3 3M18.5 4.5 21 7"/></svg></span>' : '';   // Schlüssel: Absender
+  const tile = ({x, i, w}) => `<span class="tpl${state.liveId && x.data && (x.data.liveId || x.data.chId) === state.liveId ? ' cur' : ''}${tplDot(x) ? ' ' + tplDot(x) : ''}"><button type="button" class="use${tplDot(x) ? ' lv ' + tplDot(x) : ''}" data-i="${i}" title="${tplDot(x) === 'on' ? 'Live-Übertragung öffnen' : 'Laden'}"${tplRen === i ? ' hidden' : ''}>${tplOwnIc(x)}${esc(x.name)}${w ? `<small class="tcd${w.past ? ' past' : ''}">${esc(w.txt)}</small>` : ''}</button>${tplRen === i ? `<input class="rin" data-r="${i}" value="${esc(x.name)}" maxlength="40" aria-label="Neuer Name" enterkeyhint="done">` : ''}<button type="button" class="ren" data-i="${i}" title="${tplRen === i ? 'Namen übernehmen' : 'Umbenennen'}" aria-label="${esc(x.name)} umbenennen">${tplRen === i ? '✓' : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg>'}</button><button type="button" class="over" data-i="${i}" title="Mit den aktuellen Einstellungen überschreiben" aria-label="${esc(x.name)} mit den aktuellen Einstellungen überschreiben"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h11l3 3v13H5z"/><path d="M8 4v5h7V4"/><path d="M8 20v-6h8v6"/></svg></button>${tplCanShare(x) ? `<button type="button" class="shr" data-i="${i}" title="Bearbeitungslink teilen – wer ihn öffnet, ist Mitabsender: Änderungen gleichen sich automatisch ab, Verspätungen und Live gehen auch" aria-label="Bearbeitungslink für ${esc(x.name)} teilen – wer ihn öffnet, ist Mitabsender, Änderungen gleichen sich automatisch ab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7.5 7.5 12 3l4.5 4.5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg></button>` : ''}<button type="button" class="del" data-i="${i}" aria-label="${esc(x.name)} löschen">✕</button></span>`;
   $('tplList').innerHTML = dated.map(tile).join('') + (dated.length && free.length ? '<span class="tplsep" role="separator" aria-label="ohne Datum"><span>ohne Datum</span></span>' : '') + free.map(tile).join('');
   $('tplEmpty').classList.toggle('hide', t.length > 0);
-  { const b = $('liveSave'); if(b) b.textContent = state.liveId && t.some(x => x.data && x.data.liveId === state.liveId) ? 'Speichern ✓' : 'Speichern'; }   // Knopf in der Live-Zeile
+  
   if(!tplNameEdited || !$('tplName').value.trim()){ $('tplName').value = tplSuggest(); tplNameEdited = false; }   // Namensvorschlag steht immer drin
 }
 // zuletzt aufgerufen (für die Reihenfolge der Einträge ohne Datum)
 function tplUsedMap(){ try { return JSON.parse(LS.getItem('zeitplan-used') || '{}') || {}; } catch(e){ return {}; } }
 function tplUse(name, from){ try { const u = tplUsedMap(); if(from && from !== name){ delete u[from]; } u[name] = Date.now(); LS.setItem('zeitplan-used', JSON.stringify(u)); } catch(e){} }
 // gespeicherter Plan mit Datum (bzw. Wiederholung): wann geht es los – Vorbereitung, Los/Start oder läuft gerade
+/* angekommene Änderungen (anderer Absender / „Änderungen senden“) auch in gespeicherte Einträge mit derselben Kennung übernehmen */
+const tplSame = x => !!(x && x.data && ((state.sid && x.data.sid === state.sid) || (state.chId && x.data.chId === state.chId) || (state.liveId && x.data.liveId === state.liveId)));   // gespeicherter Eintrag gehört zu diesem Plan
+const newSid = () => 's' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+let tplAutoT = 0;
+function tplAuto(){ if(liveApplying || chRecv()) return; clearTimeout(tplAutoT); tplAutoT = setTimeout(() => { try { if(!chRecv() && loadTpls().some(tplSame)) tplSyncCur(); } catch(e){} }, 600); }   // eigene Änderungen am gespeicherten Plan mitspeichern
+function tplSyncCur(){
+  if(!state.sid && !state.chId && !state.liveId) return;
+  const t = loadTpls(); let ch = false;
+  t.forEach(x => { if(tplSame(x)){ const data = {}; TPL_FIELDS.forEach(f => { if(state[f] !== undefined) data[f] = JSON.parse(JSON.stringify(state[f])); }); x.data = data; ch = true; } });
+  if(ch){ saveTpls(t); try { renderTpls(); } catch(e){} }
+}
 function tplWhen(x){
   if(!x || !x.data || !(x.data.date || x.data.rep)) return null;
   const keep = {...state}; let r = null;
@@ -3227,7 +3244,14 @@ function tplWhen(x){
     TPL_FIELDS.forEach(f => { if(f in x.data) state[f] = JSON.parse(JSON.stringify(x.data[f])); });
     if(!('date' in x.data)) state.date = '';
     state.mode = x.data.mode || ''; state.stations = (state.stations || []).map(st => station(st)); delete state.liveBase; normalize();
-    const c = compute(); if(!c || c.rel) return null;
+    const c = compute(); if(!c) return null;
+    if(c.rel){   // ohne feste Uhrzeit, aber mit Datum: nach dem Tag einsortieren
+      if(!state.date || !/^\d{4}-\d{2}-\d{2}$/.test(state.date)) return null;
+      const d = new Date(state.date + 'T00:00'), t0 = new Date(); t0.setHours(0, 0, 0, 0);
+      const days = Math.round((d - t0) / 864e5), dd = d.toLocaleDateString('de-DE', {day: '2-digit', month: '2-digit'});
+      r = days < 0 ? {t: +d, past: true, txt: `vorbei · ${dd}`} : {t: +d + 12 * 36e5, past: false, txt: days === 0 ? 'heute' : days === 1 ? 'morgen' : `in ${days} Tagen`};
+      return r;
+    }
     const S = state.stations, last = S.length - 1, b = baseDay(c.arr[last] + 360); if(!b || !b.d || b.auto) return null;
     const ms = m => +at(b.d, m), now = Date.now(), A = state.mode === 'a';
     const hasPrep = !A && state.showPrep !== false && S.some(st => st.type === 'prep') && Number.isFinite(c.ready);
@@ -3270,6 +3294,7 @@ function tplDot(x){ const d = x && x.data; if(!d) return ''; if(d.liveId) return
 function tplCanShare(x){ const id = x && x.data && x.data.liveId; return !id || (id === state.liveId ? isLiveOwner() : liveOwned().includes(id) && !(LIVE_DEMO && liveDemoFollow)); }   // laufende Übertragung: nur als Sender (auch in der Vorschau-Zuschauer-Ansicht nicht)   // fremde (nur verfolgte) Live-Übertragung: kein Teilen – sonst bekäme man so das Mitsende-Recht
 function tplSuggest(){
   const m = state.liveId && loadTpls().find(x => x.data && x.data.liveId === state.liveId); if(m) return m.name;
+  const k = loadTpls().find(x => x.data && ((state.chId && x.data.chId === state.chId) || (state.sid && x.data.sid === state.sid))); if(k) return k.name;   // geteilter Plan schon gespeichert: gleicher Eintrag
   const S = state.stations || [], f = S.find(x => x.fixed && x.type !== 'prep') || S.filter(x => x.type !== 'back' && x.type !== 'prep').pop() || S[S.length - 1];
   let name = state.title.trim() ? state.title.trim().slice(0, 40) : f ? label(f).slice(0, 40) : 'Mein Plan';
   if(state.liveId){ const t = loadTpls(); if(t.some(x => x.name.toLowerCase() === name.toLowerCase())){ const base = `${name.slice(0, 33)} - Live`; name = base; for(let n = 2; t.some(x => x.name.toLowerCase() === name.toLowerCase()); n++) name = `${base} ${n}`; } }   // laufende Übertragung: gespeicherten Plan gleichen Namens nicht überschreiben
@@ -3286,12 +3311,15 @@ function showUndo(text){
 $('tplSave').addEventListener('click', () => {
   const name = ($('tplName').value.trim() || state.title.trim()).slice(0, 40);
   if(!name){ tplMsg('Bitte einen Namen zum Speichern eingeben.'); $('tplName').focus(); return; }
+  const t = loadTpls(); let i = t.findIndex(x => x.name.toLowerCase() === name.toLowerCase());
+  if(i < 0 && state.chId) i = t.findIndex(x => x.data && x.data.chId === state.chId);   // gleicher geteilter Plan (z. B. Titel geändert): Eintrag aktualisieren statt doppelt
+  if(i < 0 && state.sid && !tplNameEdited) i = t.findIndex(x => x.data && x.data.sid === state.sid);
+  if(i < 0 || !state.sid || (t[i].data && t[i].data.sid !== state.sid)) state.sid = (i >= 0 && t[i].data && t[i].data.sid) || newSid();
   const data = {}; TPL_FIELDS.forEach(f => { if(state[f] !== undefined) data[f] = JSON.parse(JSON.stringify(state[f])); });
-  const t = loadTpls(), i = t.findIndex(x => x.name.toLowerCase() === name.toLowerCase());
   tplUse(name);
   if(i >= 0) t[i] = {name, data}; else { if(t.length >= 20){ tplMsg('Es sind höchstens 20 gespeicherte Pläne möglich – bitte erst einen löschen.'); return; } t.push({name, data}); }
   tplMsg(saveTpls(t) ? (i >= 0 ? `„${name}“ aktualisiert.` : `„${name}“ gespeichert.`) + (state.liveId ? ' Die Live-Übertragung ist mit gespeichert.' : '') : 'Speichern ist in diesem Browser nicht möglich.');
-  tplNameEdited = false; renderTpls();
+  tplNameEdited = false; save(); renderTpls(); saveInfo();
 });
 $('tplName').addEventListener('keydown', e => { if(e.key === 'Enter'){ e.preventDefault(); $('tplSave').click(); } });
 $('tplList').addEventListener('click', e => {
@@ -3344,6 +3372,7 @@ $('tplMsg').addEventListener('click', e => {
   const x = loadTpls().find(y => y.name === name); if(x) tplLoad(x);
 });
 function tplLoad(x){
+  if(!x.data.sid){ x.data.sid = newSid(); try { const t = loadTpls(), i = t.findIndex(y => y.name === x.name); if(i >= 0){ t[i].data.sid = x.data.sid; saveTpls(t); } } catch(e){} }   // ältere Einträge: Kennung zum Wiedererkennen
   const ended = /^[a-z0-9]{8,32}$/.test(x.data.liveId || '') && x.data.liveId !== state.liveId && liveDot(x.data.liveId) === 'end';   // beendete Live-Übertragung: als normalen Plan laden
   undoState = JSON.stringify(state);
   delete state.liveView;
@@ -3351,6 +3380,7 @@ function tplLoad(x){
   if(!('titleIcon' in x.data)) state.titleIcon = '';
   if(!('chId' in x.data)){ state.chId = ''; state.chSent = ''; state.chT = 0; }
   if(!('chDiff' in x.data)) state.chDiff = null;
+  if(!('chO' in x.data)) state.chO = 0;
   if(!('date' in x.data)) state.date = '';   // ohne gespeichertes Datum: nächster passender Tag
   tplUse(x.name);
   if(!('titleIcoMan' in x.data)){ state.titleIcoMan = !!state.titleIcon; state.titleIconAuto = false; }
@@ -3415,7 +3445,7 @@ $('delNo').addEventListener('click', () => $('delDlg').close());
 $('delDlg').addEventListener('click', e => { if(e.target === $('delDlg')) $('delDlg').close(); });
 $('delGo').addEventListener('click', () => {
   const id = state.chId; if(!id || !chOwn()) { $('delDlg').close(); return; }
-  const body = JSON.stringify({v: 1, del: 1, t: Date.now()});
+  const body = JSON.stringify({v: 1, del: 1, t: Date.now(), d: myDev()});
   const done = () => {
     $('delDlg').close();
     if(state.liveId){ state.liveId = ''; liveEnd(); }
@@ -3666,12 +3696,12 @@ const chDelList = () => { try { const a = JSON.parse(LS.getItem('tpChDel') || '[
 function chDelMark(id){ if(!id) return; const a = chDelList().filter(x => x !== id); a.push(id); try { LS.setItem('tpChDel', JSON.stringify(a.slice(-100))); } catch(e){} }
 const chGone = () => !!state.chId && !chOwn() && chDelList().includes(state.chId);
 function chSig(){ const ic = state.icons; state.icons = false; try { return encode(); } finally { state.icons = ic; } }   // Stand des Plans ohne reine Anzeige-Einstellungen (Symbole im Text)
-function chEnsure(){ state.chShared = true; if(!state.chId){ state.chId = newCh(); state.chSent = chSig(); state.chT = Date.now(); save(); setTimeout(liveConnect, 0); setTimeout(() => { try { render(); } catch(e){} }, 0); } return state.chId; }   // erstes Teilen: Kanal anlegen
+function chEnsure(){ state.chShared = true; if(!state.chId){ state.chId = newCh(); state.chSent = chSig(); state.chT = Date.now(); save(); try { chSyncBase(); } catch(e){} setTimeout(liveConnect, 0); setTimeout(() => { try { render(); } catch(e){} }, 0); } return state.chId; }   // erstes Teilen: Kanal anlegen
 function chQuery(){ return state.liveId ? `?live=${state.liveId}` : state.chId ? `?k=${state.chId}${state.chT ? '&t=' + Math.round(state.chT).toString(36) : ''}` : ''; }
 // Empfänger ändert den Plan selbst: daraus wird ein eigener Plan mit neuem Kanal (Änderungen des Senders kommen dann nicht mehr an)
 function chFork(){
   if(!state.chId || chOwn() || state.liveId) return false;
-  state.chId = newCh(); state.chSent = chSig(); state.chT = Date.now(); state.chShared = false; liveConnect();
+  state.chId = newCh(); state.chSent = chSig(); state.chT = Date.now(); state.chShared = false; state.sid = ''; liveConnect();
   toast('Du hast den Plan geändert – er ist jetzt dein eigener. Änderungen oder Live-Übertragungen des Absenders kommen hier nicht mehr an.');
   return true;
 }
@@ -3708,6 +3738,7 @@ function chSummary(){
 function chInfo(){
   { const b = $('newCh'); if(b) b.hidden = !state.chId || !!state.liveId || !chOwn(); }   // Einstellungen: „Neue Kennung“ nur bei geteiltem Plan (nicht während live)
   { const b = $('delCh'); if(b) b.hidden = !state.chId || !chOwn() || !state.chShared; }
+  queueMicrotask(() => { try { saveInfo(); } catch(e){} });   // nach dem Aufbau der Zeile
   const el = $('chInfo'); if(!el) return;
   const gone = chGone(); document.body.classList.toggle('chgone', gone); el.classList.toggle('chdel', gone);
   if(gone){ el.hidden = false; el.classList.remove('chupd', 'chview');
@@ -3740,11 +3771,44 @@ $('newCh').addEventListener('click', () => {   // geteilten Plan vom bisherigen 
 document.addEventListener('click', e => { if(!e.target.closest('#chSeen')) return; delete state.chDiff; save(); render(); chInfo(); });
 document.addEventListener('click', e => {
   if(!e.target.closest('#chSend') || !chOwn()) return;
-  const t = Date.now(), p = encode(), body = JSON.stringify({v: 1, u: 1, p, t});
-  const ok = () => { state.chSent = chSig(); state.chT = t; save(); chInfo(); toast(LIVE_DEMO ? 'Änderungen gesendet (Vorschau) – zum Ansehen unten auf „Empfänger“ umschalten.' : 'Änderungen an alle gesendet – sie sehen sie, sobald sie die App öffnen.'); };
+  const t = Date.now(), p = encode(), body = JSON.stringify({v: 1, u: 1, p, t, d: myDev()});
+  const ok = () => { state.chSent = chSig(); state.chT = t; save(); tplSyncCur(); chInfo(); toast(LIVE_DEMO ? 'Änderungen gesendet (Vorschau) – zum Ansehen unten auf „Empfänger“ umschalten.' : 'Änderungen an alle gesendet – sie sehen sie, sobald sie die App öffnen.'); };
   if(LIVE_DEMO){ demoPost(liveTopic(state.chId), body); ok(); return; }
   fetch(LIVE_HOST + liveTopic(state.chId), {method: 'POST', body}).then(r => { if(r.ok) ok(); else toast('Senden gerade nicht möglich – bitte später noch einmal.'); }).catch(() => toast('Senden gerade nicht möglich – keine Verbindung.'));
 });
+/* Mehrere Absender (Bearbeitungslink auf einem zweiten Gerät): Änderungen gleichen sich automatisch ab.
+   Nachricht {o:1} – nur Absender übernehmen sie, Empfänger ignorieren sie (für die gibt es weiter „Änderungen senden“). */
+const DEV_ID = (() => { let d = ''; try { d = LS.getItem('tpDev') || ''; if(!d){ d = Math.random().toString(36).slice(2, 10); LS.setItem('tpDev', d); } } catch(e){ d = Math.random().toString(36).slice(2, 10); } return d; })();
+const myDev = () => LIVE_DEMO ? 'demo-' + demoDev : DEV_ID;
+let chOSig = null, chOId = '', chOTimer = 0;
+function chSyncBase(){ chOId = state.chId || ''; chOSig = state.chId ? chSig() : null; }   // aktueller Stand gilt als abgeglichen
+function chSyncQueue(){
+  if(liveApplying) return;
+  if((state.chId || '') !== chOId){ chSyncBase(); return; }   // anderer Plan geladen: nichts senden
+  if(!state.chId || !state.chShared || state.liveId || !chOwn() || chGone()) return;
+  if(chSig() === chOSig) return;
+  clearTimeout(chOTimer); chOTimer = setTimeout(chSyncSend, 1200);
+}
+function chSyncSend(){
+  if(!state.chId || !state.chShared || state.liveId || !chOwn() || state.chId !== chOId) return;
+  const sig = chSig(); if(sig === chOSig) return;
+  const t = Date.now(), id = state.chId, body = JSON.stringify({v: 1, o: 1, p: encode(), t, d: myDev(), ss: state.chSent === sig ? 1 : 0});
+  const ok = () => { if(state.chId !== id) return; chOSig = sig; state.chO = t; save(); };
+  if(LIVE_DEMO){ demoPost(liveTopic(id), body); ok(); return; }
+  fetch(LIVE_HOST + liveTopic(id), {method: 'POST', body}).then(r => { if(r.ok) ok(); }).catch(() => {});   /* klappt es nicht: beim nächsten Ändern erneut */
+}
+function chOwnerApply(o, kind){   // Stand eines anderen Absender-Geräts übernehmen
+  const ch = state.chId, sent = state.chSent, ct = state.chT, ce = state.chEndAt, same = o.p === encode();
+  liveApplying = true;
+  try {
+    if(!same && decode(o.p)) normalize();
+    state.chId = ch; state.chShared = true; state.chEndAt = ce; state.liveId = ''; delete state.chDiff;
+    if(kind === 'u'){ state.chT = +o.t; state.chSent = chSig(); }
+    else { state.chT = ct; state.chSent = o.ss ? chSig() : sent; state.chO = +o.t; }
+    chOId = ch; chOSig = chSig(); save(); tplSyncCur(); syncUI(); render(); chInfo();
+  } finally { liveApplying = false; }
+  if(!same) toast(kind === 'u' ? 'Das andere Gerät hat Änderungen an alle gesendet.' : 'Vom anderen Gerät aktualisiert.');
+}
 // Vorschau (z. B. im Chat oder als lokale Datei): Live teilen wird nur nachgestellt – nichts geht an ntfy.sh
 const LIVE_DEMO = /claude|anthropic/i.test(location.hostname) || !/^https?:$/.test(location.protocol) || /[?&]livedemo=1/.test(location.search);
 let liveDemoFollow = false;   // Vorschau: Ansicht wie bei einem Zuschauer (alt)
@@ -3786,9 +3850,9 @@ function livePublish(force){
   const lid = state.liveId;
   liveTimer = setTimeout(() => {
     if(!lid || state.liveId !== lid || !isLiveOwner()) return;   // inzwischen beendet bzw. gewechselt
-    if(LIVE_DEMO){ demoPost(liveTopic(lid), p); liveSent = p; liveAt = Date.now(); liveErr = false; liveInfo(); return; }   // Vorschau: in den Nachrichtenspeicher
+    if(LIVE_DEMO){ demoPost(liveTopic(lid), p); liveSent = p; liveAt = Date.now(); liveErr = false; try { tplSyncCur(); } catch(e){} liveInfo(); return; }   // Vorschau: in den Nachrichtenspeicher
     fetch(LIVE_HOST + liveTopic(lid), {method: 'POST', body: p})
-      .then(r => { liveErr = !r.ok; if(r.ok){ liveSent = p; liveAt = Date.now(); } liveInfo(); })
+      .then(r => { liveErr = !r.ok; if(r.ok){ liveSent = p; liveAt = Date.now(); try { tplSyncCur(); } catch(e){} } liveInfo(); })
       .catch(() => { liveErr = true; liveInfo(); });
   }, force ? 0 : 700);
 }
@@ -3796,7 +3860,7 @@ function liveApply(txt, tm = 0){
   let o; try { o = JSON.parse(txt); } catch(e){ return; }
   if(!o || o.v !== 1) return;
   if(o.del){   // Absender hat den Plan gelöscht
-    if(chOwn()) return;
+    if(chOwn()){ if(!o.d || o.d === myDev()) return; try { LS.setItem('tpLiveOwn', JSON.stringify(liveOwned().filter(x => x !== state.chId))); } catch(e){} }   /* anderes Absender-Gerät hat gelöscht */
     const was = chGone(); chDelMark(state.chId);
     if(state.liveId){ state.liveId = ''; liveOver = false; liveNone = false; }
     delete state.chDiff; save(); render(); chInfo(); liveInfo(); try { renderTpls(); } catch(e){}
@@ -3804,11 +3868,19 @@ function liveApply(txt, tm = 0){
     return;
   }
   if(chGone()) return;   // gelöscht: nichts mehr übernehmen
+  if(o.o){   // Abgleich unter Absendern
+    if(!chOwn() || state.liveId || o.d === myDev() || !(+o.t > (+state.chO || 0)) || typeof o.p !== 'string') return;
+    chOwnerApply(o, 'o'); return;
+  }
+  if(o.u && chOwn()){   // ein anderes Absender-Gerät hat „Änderungen senden“ gedrückt
+    if(state.liveId || !o.d || o.d === myDev() || !(+o.t > (+state.chT || 0)) || typeof o.p !== 'string') return;
+    chOwnerApply(o, 'u'); return;
+  }
   if(o.u){   // „Änderungen senden“: neuer Stand des Plans (nur übernehmen, wenn neuer als der eigene)
     if(chOwn() || state.liveId || !(+o.t > (+state.chT || 0)) || typeof o.p !== 'string') return;
     const ch = state.chId, same = o.p === encode(), old = state.chDiff || (same ? null : chSnap());   // Stand vor der (ersten ungesehenen) Änderung merken
     liveApplying = true;
-    try { if(!same && decode(o.p)){ normalize(); } state.chId = ch; state.chT = +o.t; state.liveId = ''; if(old) state.chDiff = old; save(); syncUI(); render(); chInfo(); } finally { liveApplying = false; }
+    try { if(!same && decode(o.p)){ normalize(); } state.chId = ch; state.chT = +o.t; state.liveId = ''; if(old) state.chDiff = old; save(); tplSyncCur(); syncUI(); render(); chInfo(); } finally { liveApplying = false; }
     if(!same) toast('Der Plan wurde vom Absender aktualisiert.');
     return;
   }
@@ -3837,6 +3909,7 @@ function liveApply(txt, tm = 0){
   liveAt = Date.now(); liveGot = true;
   try { render(); if($('sheet').open) renderStations(); } finally { liveApplying = false; }
   if(isLiveOwner()) liveSent = livePayload();   // nicht zurücksenden
+  try { tplSyncCur(); } catch(e){}   // gespeicherter Eintrag bleibt aktuell
   liveInfo();
 }
 function liveConnect(){
@@ -3865,6 +3938,7 @@ function livePlanOver(){
   return +at(P.base, Math.max(...v)) < Date.now();
 }
 function liveInfo(){
+  queueMicrotask(() => { try { saveInfo(); } catch(e){} });
   syncRO();
   try { chInfo(); const b = $('liveBtnT'); if(b) b.textContent = isLiveOwner() ? 'Live läuft' : 'Live starten'; } catch(e){}
   const el = $('liveInfo'); if(!el) return;
@@ -3878,18 +3952,28 @@ function liveInfo(){
   else if(off) t = livePlanOver() ? 'Live beendet' : 'Noch nicht live';
   try { const d = off ? 'off' : over ? 'end' : 'on'; if(liveInfo.d !== d){ liveInfo.d = d; renderTpls(); } } catch(e){}   // Punkt unter „Gespeichert“ mitziehen
   el.hidden = false; el.classList.toggle('err', liveErr && !LIVE_DEMO && !off && !over); el.classList.toggle('off', off); el.classList.toggle('end', over);
-  el.innerHTML = `<span class="ldot" aria-hidden="true"></span><span>${esc(t)}</span><span class="lbtns">${own ? `<button type="button" id="liveSave" title="Unter „Gespeichert“ ablegen – später wieder aufrufen">${loadTpls().some(x => x.data && x.data.liveId === state.liveId) ? 'Speichern ✓' : 'Speichern'}</button>` : ''}${own ? '<button type="button" id="liveStop">Beenden</button>' : ''}</span>`;   /* Empfänger: kein „Nicht mehr folgen“ – dafür einfach einen neuen Plan anlegen */
+  el.innerHTML = `<span class="ldot" aria-hidden="true"></span><span>${esc(t)}</span><span class="lbtns">${own ? '<button type="button" id="liveStop">Beenden</button>' : ''}</span>`;   /* Empfänger: kein „Nicht mehr folgen“ – dafür einfach einen neuen Plan anlegen */
 }
 // Live-Übertragung direkt speichern (gleicher Eintrag wie unter „Gespeichert“; schon gespeichert: wird aktualisiert)
-document.addEventListener('click', e => {
-  if(!e.target.closest('#liveSave') || !state.liveId) return;
-  const t = loadTpls(); let i = t.findIndex(x => x.data && x.data.liveId === state.liveId), name = i >= 0 ? t[i].name : tplSuggest();
-  if(i < 0 && t.some(x => x.name.toLowerCase() === name.toLowerCase())){ const base = `${name.slice(0, 33)} - Live`; name = base; for(let n = 2; t.some(x => x.name.toLowerCase() === name.toLowerCase()); n++) name = `${base} ${n}`; }   // Name schon vergeben (z. B. der Plan ohne Live): „Name - Live“, ggf. durchnummeriert
-  if(i < 0 && t.length >= 20){ toast('Es sind höchstens 20 gespeicherte Pläne möglich – bitte erst einen löschen.'); return; }
+/* „Speichern“ im Ablauf: nur beim eigenen Plan bzw. Absender, solange der Plan nicht unter „Gespeichert“ liegt */
+const planSaveBtn = $('planSave');
+function saveInfo(){
+  const el = $('saveInfo'); if(!el || !planSaveBtn) return;
+  let show = false; try { show = !!lastPlan && !chRecv() && !chGone() && !loadTpls().some(tplSame);   /* Empfänger: nur „Speichern“ in den Einstellungen */ } catch(e){}
+  /* steht schon eine Zeile mit Knöpfen da (Live, „Änderungen senden“): „Speichern“ daneben setzen */
+  const host = show && [$('liveInfo'), $('chInfo')].map(x => x && !x.hidden && x.querySelector('.lbtns')).find(Boolean);
+  if(host){ if(planSaveBtn.parentNode !== host){ if(host.closest('#liveInfo')) host.prepend(planSaveBtn); else host.appendChild(planSaveBtn); } el.hidden = true; }   /* Live: „Speichern“ vor „Beenden“ */
+  else { if(planSaveBtn.parentNode !== el) el.appendChild(planSaveBtn); el.hidden = !show; }
+}
+$('planSave').addEventListener('click', () => {
+  const t = loadTpls(); let name = tplSuggest();
+  if(t.some(x => x.name.toLowerCase() === name.toLowerCase())){ const base = state.liveId ? `${name.slice(0, 33)} - Live` : name.slice(0, 36); name = state.liveId ? base : `${base} 2`; for(let n = state.liveId ? 2 : 3; t.some(x => x.name.toLowerCase() === name.toLowerCase()); n++) name = state.liveId ? `${base} ${n}` : `${base} ${n}`; }   // Name schon vergeben: „Name - Live“ bzw. „Name 2“
+  if(t.length >= 20){ toast('Es sind höchstens 20 gespeicherte Pläne möglich – bitte erst einen löschen.'); return; }
+  state.sid = newSid();
   const data = {}; TPL_FIELDS.forEach(f => { if(state[f] !== undefined) data[f] = JSON.parse(JSON.stringify(state[f])); });
-  if(i >= 0) t[i] = {name, data}; else t.push({name, data});
-  if(!saveTpls(t)){ toast('Speichern ist in diesem Browser nicht möglich.'); return; }
-  renderTpls(); update(); toast(`Live-Übertragung als „${name}“ ${i >= 0 ? 'aktualisiert' : 'gespeichert'}.`);
+  t.push({name, data});
+  if(!saveTpls(t)){ state.sid = ''; toast('Speichern ist in diesem Browser nicht möglich.'); return; }
+  tplUse(name); save(); renderTpls(); saveInfo(); toast(`Als „${name}“ gespeichert – Änderungen werden ab jetzt automatisch mitgespeichert.`);
 });
 document.addEventListener('click', e => {
   if(!e.target.closest('#liveStop')) return;
@@ -3972,7 +4056,7 @@ function syncRO(){
 $('lockStop').addEventListener('click', () => { const b = $('liveStop'); if(b) b.click(); });
 $('roCopy').addEventListener('click', () => {
   liveDemoFollow = false;
-  state.liveId = ''; liveEnd(); state.chId = newCh(); state.chSent = chSig(); state.chT = Date.now(); state.chShared = false; save(); liveConnect(); update();
+  state.liveId = ''; liveEnd(); state.chId = newCh(); state.chSent = chSig(); state.chT = Date.now(); state.chShared = false; state.sid = ''; save(); liveConnect(); update();
   if(location.hash) history.replaceState(null, '', location.pathname + location.search + '#' + encode());
   delete state.chDiff; save(); syncRO(); chInfo();
   toast('Plan kopiert – du kannst ihn jetzt frei einstellen.');
@@ -4359,8 +4443,9 @@ $('prepBtn').addEventListener('click', () => {
 });
 
 /* Version und Änderungen – bei jeder neuen Version hier UND in sw.js (CACHE) anpassen */
-const APP_VERSION = '9.2';   // größere Änderung: erste Zahl +1 (z. B. 3.9 → 4.0), kleine Änderung: zweite Zahl +1 (3.9 → 3.10)
+const APP_VERSION = '9.3';   // größere Änderung: erste Zahl +1 (z. B. 3.9 → 4.0), kleine Änderung: zweite Zahl +1 (3.9 → 3.10)
 const CHANGES = [
+  ['9.3', '14.12.2026', ['Mehrere Absender (Bearbeitungslink auf einem zweiten Gerät): Änderungen gleichen sich automatisch ab', 'Gespeicherte Pläne werden wiedererkannt: keine doppelten Einträge, angekommene und eigene Änderungen werden automatisch mitgespeichert', '„Speichern“ direkt im Ablauf, solange der eigene Plan noch nicht gespeichert ist – neben „Änderungen senden“ bzw. „Beenden“', 'Gespeichert: Pläne mit Datum, aber ohne feste Uhrzeit stehen bei ihrem Tag; Karten in voller Breite; Schlüssel-Symbol bei Bearbeitungsrechten', 'Teilen-Knopf unter „Gespeichert“ mit passendem Hinweis (Bearbeitungslink)']],
   ['9.2', '13.12.2026', ['Notiztext: Mit „Bearbeitungslink“ steht nur noch ein Link zum Plan im Text – der Bearbeitungslink ersetzt den normalen Link']],
   ['9.1', '13.12.2026', ['Empfänger eines geteilten Plans können nur ansehen: Einstellungen gesperrt (mit „Plan kopieren“), kein Verspätungs-Knopf, kein Doppeltippen, kein „Live starten“, Vorbereitung-Knopf gesperrt, kein „Nicht mehr folgen“', 'Neu: „Löschen“ für den Absender – Empfänger sehen den Plan grau mit dem Hinweis, dass er nicht mehr aktuell ist', 'Nur Vorbereitung ein-/ausgeblendet: grauer Hinweis „Nur Ansicht“ statt „Geändert“', 'Knöpfe oben in den Einstellungen kompakter in einer Zeile']],
   ['9.0', '13.12.2026', ['Neues Teilen: Jeder geteilte Plan hat eine eigene Kennung – „Änderungen senden“ aktualisiert den Plan bei allen Empfängern, auch ohne neuen Link', '„Live starten“ macht aus dem geteilten Plan einen Live-Plan; Empfänger folgen automatisch, Beenden und erneutes Starten bleibt dieselbe Übertragung', 'Ändert ein Empfänger den Plan selbst, wird daraus automatisch ein eigener Plan', 'Empfänger sehen Änderungen markiert: alte Zeiten durchgestrichen (auch bei Los und Vorbereitung), „neu“, „geändert“ und gestrichene Stationen an der richtigen Stelle; „Aktualisiert“ mit „Gesehen“', '„Neue Kennung“ in den Einstellungen koppelt bisherige Empfänger ab', 'Notiztext: Häkchen „Symbole“, „Kurz“ und „Bearbeitungslink“ direkt über dem Text', 'Ort: Adresse und/oder Link; die Adresse kommt automatisch als Ort in den Kalendereintrag, „Ort öffnen“ zeigt sie in einem Fenster', 'Verspätung mit derselben Zeitauswahl wie die Dauer', 'Kürzere Live-Texte; Kopfzeile der Einstellungen bricht sauber um', 'Vorschau im Chat: Absender und Empfänger durchspielen']],
