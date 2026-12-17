@@ -3507,7 +3507,7 @@ $('delGo').addEventListener('click', () => {
   if(!sh){ done(); return; }
   const body = JSON.stringify({v: 1, del: 1, t: Date.now(), d: myDev()});
   if(LIVE_DEMO){ demoPost(liveTopic(id), body); done(); return; }
-  fetch(LIVE_HOST + liveTopic(id), {method: 'POST', body}).then(r => { if(r.ok) done(); else toast(netErr('Löschen', r)); }).catch(() => toast(netErr('Löschen')));
+  ntfyPost(liveTopic(id), body).then(r => { if(r.ok) done(); else toast(netErr('Löschen', r)); }).catch(() => toast(netErr('Löschen')));
 });
 $('newPlan').addEventListener('click', () => {
   undoState = JSON.stringify(state);
@@ -3836,13 +3836,21 @@ document.addEventListener('click', e => {
   const t = Date.now(), p = encode(), body = JSON.stringify({v: 1, u: 1, p, t, d: myDev()});
   const ok = () => { state.chSent = chSig(); state.chT = t; save(); tplSyncCur(); chInfo(); toast(LIVE_DEMO ? 'Änderungen gesendet (Vorschau) – zum Ansehen unten auf „Empfänger“ umschalten.' : 'Änderungen an alle gesendet – sie sehen sie, sobald sie die App öffnen.'); };
   if(LIVE_DEMO){ demoPost(liveTopic(state.chId), body); ok(); return; }
-  fetch(LIVE_HOST + liveTopic(state.chId), {method: 'POST', body}).then(r => { if(r.ok) ok(); else toast(netErr('Senden', r)); }).catch(() => toast(netErr('Senden')));
+  ntfyPost(liveTopic(state.chId), body).then(r => { if(r.ok) ok(); else toast(netErr('Senden', r)); }).catch(() => toast(netErr('Senden')));
 });
 /* Mehrere Absender (Bearbeitungslink auf einem zweiten Gerät): Änderungen gleichen sich automatisch ab.
    Nachricht {o:1} – nur Absender übernehmen sie, Empfänger ignorieren sie (für die gibt es weiter „Änderungen senden“). */
 const DEV_ID = (() => { let d = ''; try { d = LS.getItem('tpDev') || ''; if(!d){ d = Math.random().toString(36).slice(2, 10); LS.setItem('tpDev', d); } } catch(e){ d = Math.random().toString(36).slice(2, 10); } return d; })();
 const myDev = () => LIVE_DEMO ? 'demo-' + demoDev : DEV_ID;
 let chOSig = null, chOId = '', chOTimer = 0;
+/* An ntfy.sh senden – mit Ausweichwegen, falls der Browser die normale Anfrage blockiert
+   (z. B. Datenschutz-/Werbeblocker, die nur das Lesen der Antwort verhindern): 1. fetch, 2. fetch ohne CORS.
+   Ergebnis: Response (normal) oder {ok: true, status: 0, via} (Ausweichweg – Zustellung nicht bestätigbar) */
+function ntfyPost(topic, body){
+  const url = LIVE_HOST + topic;
+  return fetch(url, {method: 'POST', body}).catch(() =>
+    fetch(url, {method: 'POST', body, mode: 'no-cors'}).then(() => ({ok: true, status: 0, via: 'no-cors'})));   // scheitert auch das: wirklich keine Verbindung
+}
 /* verständliche Fehlermeldung beim Senden an ntfy.sh */
 function netErr(what, r){
   if(r && r.status === 429) return `${what} gerade nicht möglich – zu viele Anfragen an den Server (ntfy.sh). Bitte in ein paar Minuten noch einmal.`;
@@ -3864,7 +3872,7 @@ function chSyncSend(){
   const t = Date.now(), id = state.chId, body = JSON.stringify({v: 1, o: 1, p: encode(), t, d: myDev(), ss: state.chSent === sig ? 1 : 0});
   const ok = () => { if(state.chId !== id) return; chOSig = sig; state.chO = t; save(); };
   if(LIVE_DEMO){ demoPost(liveTopic(id), body); ok(); return; }
-  fetch(LIVE_HOST + liveTopic(id), {method: 'POST', body}).then(r => { if(r.ok) ok(); }).catch(() => {});   /* klappt es nicht: beim nächsten Ändern erneut */
+  ntfyPost(liveTopic(id), body).then(r => { if(r.ok) ok(); }).catch(() => {});   /* klappt es nicht: beim nächsten Ändern erneut */
 }
 function chOwnerApply(o, kind){   // Stand eines anderen Absender-Geräts übernehmen
   const ch = state.chId, sent = state.chSent, ct = state.chT, ce = state.chEndAt, same = o.p === encode();
@@ -3920,7 +3928,7 @@ function livePublish(force){
   liveTimer = setTimeout(() => {
     if(!lid || state.liveId !== lid || !isLiveOwner()) return;   // inzwischen beendet bzw. gewechselt
     if(LIVE_DEMO){ demoPost(liveTopic(lid), p); liveSent = p; liveAt = Date.now(); liveErr = false; try { tplSyncCur(); } catch(e){} liveInfo(); return; }   // Vorschau: in den Nachrichtenspeicher
-    fetch(LIVE_HOST + liveTopic(lid), {method: 'POST', body: p})
+    ntfyPost(liveTopic(lid), p)
       .then(r => { liveErr = !r.ok; if(r.ok){ liveSent = p; liveAt = Date.now(); try { tplSyncCur(); } catch(e){} } liveInfo(); })
       .catch(() => { liveErr = true; liveInfo(); });
   }, force ? 0 : 700);
@@ -4050,7 +4058,7 @@ document.addEventListener('click', e => {
   const own = isLiveOwner();
   if(own){
     if(LIVE_DEMO){ clearTimeout(liveTimer); demoPost(liveTopic(state.liveId), JSON.stringify({v: 1, end: 1})); }
-    else { clearTimeout(liveTimer); fetch(LIVE_HOST + liveTopic(state.liveId), {method: 'POST', body: JSON.stringify({v: 1, end: 1})}).catch(() => {}); } }   // Zuschauer: „Live-Übertragung beendet“ (roter Punkt)
+    else { clearTimeout(liveTimer); ntfyPost(liveTopic(state.liveId), JSON.stringify({v: 1, end: 1})).catch(() => {}); } }   // Zuschauer: „Live-Übertragung beendet“ (roter Punkt)
   if(own && state.liveId){ try { liveStat[state.liveId] = {s: 'end', at: Date.now(), t: Date.now()}; } catch(x){} }   // Punkt unter „Gespeichert“ sofort rot
   state.liveId = ''; liveEnd(); if(own){ state.chSent = chSig(); state.chEndAt = Date.now() / 1000; } else state.chId = ''; save(); liveConnect(); update(); try { renderTpls(); } catch(x){}
   toast(own ? 'Live-Übertragung beendet – die anderen sehen keine neuen Verspätungen mehr.' : 'Du folgst dem Plan nicht mehr live.');
@@ -4513,8 +4521,9 @@ $('prepBtn').addEventListener('click', () => {
 });
 
 /* Version und Änderungen – bei jeder neuen Version hier UND in sw.js (CACHE) anpassen */
-const APP_VERSION = '9.7';   // größere Änderung: erste Zahl +1 (z. B. 3.9 → 4.0), kleine Änderung: zweite Zahl +1 (3.9 → 3.10)
+const APP_VERSION = '9.8';   // größere Änderung: erste Zahl +1 (z. B. 3.9 → 4.0), kleine Änderung: zweite Zahl +1 (3.9 → 3.10)
 const CHANGES = [
+  ['9.8', '17.12.2026', ['Senden an ntfy.sh mit Ausweichweg: blockiert der Browser die normale Anfrage (z. B. durch einen Werbe- oder Tracking-Blocker), wird automatisch ein zweiter, vereinfachter Weg versucht']],
   ['9.7', '17.12.2026', ['Senden/Löschen: genaue Meldung, woran es scheitert (zu viele Anfragen, Serverfehler, offline, ntfy.sh blockiert)', 'Bearbeitungslink: nach dem Öffnen kein falsches „Geändert, noch nicht gesendet“ mehr; die erste Änderung gleicht sich jetzt auch mit dem anderen Absender ab']],
   ['9.6', '14.12.2026', ['Gespeichert: grauer Punkt, wenn nur die Vorbereitung ein- oder ausgeblendet wurde (am Plan selbst nichts geändert)']],
   ['9.5', '14.12.2026', ['Gespeichert: Punkt nur noch bei Bedarf – grün live, gelb ungesendete Änderungen, rot kurz nach Ende einer Live-Übertragung', 'Symbole in den Kacheln: Teilen-Symbol beim Absender, Schloss beim Empfänger; gerade geöffneter Plan hervorgehoben', '„geteilt“ dezent auf der Startseite beim Absender', 'Neu: „Duplizieren“ (ersetzt „Neue Kennung“) – mit Rückfrage zum Speichern und Namensvorschlag „Name 2“, „Name 3“ …', '„Löschen“ auch für gespeicherte, nicht geteilte Pläne – entfernt den Plan auch aus „Gespeichert“; beim Empfänger erscheint ein gelöschter Plan rot und durchgestrichen', 'Meldungen und Knöpfe passen auch auf schmale Bildschirme']],
