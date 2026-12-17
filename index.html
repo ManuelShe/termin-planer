@@ -1563,7 +1563,7 @@ function chFromLink(text){
   if(ch && !live){ const sm = T.match(/[?&]s=([a-z0-9]{4,16})/i); if(sm && sm[1].toLowerCase() === liveKey(ch)){ try { const o = JSON.parse(LS.getItem('tpLiveOwn') || '[]'); if(!o.includes(ch)) LS.setItem('tpLiveOwn', JSON.stringify([...o, ch].slice(-20))); } catch(e){} } }
   return {ch, live, t: tm ? parseInt(tm[1], 36) || 0 : 0};
 }
-function chSet(text){ const L = chFromLink(text); state.chId = L.ch; state.liveId = L.live; state.chT = L.t; state.chO = 0; if(L.ch){ try { if(JSON.parse(LS.getItem('tpLiveOwn') || '[]').includes(L.ch)) state.chShared = true; } catch(e){} } }   // Bearbeitungslink: geteilter Plan, mit Abgleich unter den Absendern
+function chSet(text){ const L = chFromLink(text); state.chId = L.ch; state.liveId = L.live; state.chT = L.t; state.chO = 0; if(L.ch){ try { if(JSON.parse(LS.getItem('tpLiveOwn') || '[]').includes(L.ch)){ state.chShared = true; setTimeout(() => { try { if(state.chId === L.ch){ state.chSent = chSig(); save(); chSyncBase(); chInfo(); } } catch(e){} }, 0); } } catch(e){} } }   /* Bearbeitungslink: geöffneter Stand gilt als gesendet */   // Bearbeitungslink: geteilter Plan, mit Abgleich unter den Absendern
 function liveFromLink(text){
   const lm = String(text).match(/[?&]live=([a-z0-9]{8,32})/i); if(!lm) return '';
   const id = lm[1].toLowerCase(), km = String(text).match(/[?&]s=([a-z0-9]{4,16})/i);
@@ -3507,7 +3507,7 @@ $('delGo').addEventListener('click', () => {
   if(!sh){ done(); return; }
   const body = JSON.stringify({v: 1, del: 1, t: Date.now(), d: myDev()});
   if(LIVE_DEMO){ demoPost(liveTopic(id), body); done(); return; }
-  fetch(LIVE_HOST + liveTopic(id), {method: 'POST', body}).then(r => { if(r.ok) done(); else toast('Löschen gerade nicht möglich – bitte später noch einmal.'); }).catch(() => toast('Löschen gerade nicht möglich – keine Verbindung.'));
+  fetch(LIVE_HOST + liveTopic(id), {method: 'POST', body}).then(r => { if(r.ok) done(); else toast(netErr('Löschen', r)); }).catch(() => toast(netErr('Löschen')));
 });
 $('newPlan').addEventListener('click', () => {
   undoState = JSON.stringify(state);
@@ -3836,13 +3836,20 @@ document.addEventListener('click', e => {
   const t = Date.now(), p = encode(), body = JSON.stringify({v: 1, u: 1, p, t, d: myDev()});
   const ok = () => { state.chSent = chSig(); state.chT = t; save(); tplSyncCur(); chInfo(); toast(LIVE_DEMO ? 'Änderungen gesendet (Vorschau) – zum Ansehen unten auf „Empfänger“ umschalten.' : 'Änderungen an alle gesendet – sie sehen sie, sobald sie die App öffnen.'); };
   if(LIVE_DEMO){ demoPost(liveTopic(state.chId), body); ok(); return; }
-  fetch(LIVE_HOST + liveTopic(state.chId), {method: 'POST', body}).then(r => { if(r.ok) ok(); else toast('Senden gerade nicht möglich – bitte später noch einmal.'); }).catch(() => toast('Senden gerade nicht möglich – keine Verbindung.'));
+  fetch(LIVE_HOST + liveTopic(state.chId), {method: 'POST', body}).then(r => { if(r.ok) ok(); else toast(netErr('Senden', r)); }).catch(() => toast(netErr('Senden')));
 });
 /* Mehrere Absender (Bearbeitungslink auf einem zweiten Gerät): Änderungen gleichen sich automatisch ab.
    Nachricht {o:1} – nur Absender übernehmen sie, Empfänger ignorieren sie (für die gibt es weiter „Änderungen senden“). */
 const DEV_ID = (() => { let d = ''; try { d = LS.getItem('tpDev') || ''; if(!d){ d = Math.random().toString(36).slice(2, 10); LS.setItem('tpDev', d); } } catch(e){ d = Math.random().toString(36).slice(2, 10); } return d; })();
 const myDev = () => LIVE_DEMO ? 'demo-' + demoDev : DEV_ID;
 let chOSig = null, chOId = '', chOTimer = 0;
+/* verständliche Fehlermeldung beim Senden an ntfy.sh */
+function netErr(what, r){
+  if(r && r.status === 429) return `${what} gerade nicht möglich – zu viele Anfragen an den Server (ntfy.sh). Bitte in ein paar Minuten noch einmal.`;
+  if(r) return `${what} gerade nicht möglich – der Server (ntfy.sh) meldet Fehler ${r.status}. Bitte später noch einmal.`;
+  if(typeof navigator !== 'undefined' && navigator.onLine === false) return `${what} nicht möglich – das Gerät ist offline.`;
+  return `${what} nicht möglich – ntfy.sh ist nicht erreichbar. Evtl. blockiert das WLAN (z. B. Schul- oder Firmennetz) oder ein Werbe-/Inhaltsblocker den Dienst; mit mobilen Daten oder ohne Blocker versuchen.`;
+}
 function chSyncBase(){ chOId = state.chId || ''; chOSig = state.chId ? chSig() : null; }   // aktueller Stand gilt als abgeglichen
 function chSyncQueue(){
   if(liveApplying) return;
@@ -4506,8 +4513,9 @@ $('prepBtn').addEventListener('click', () => {
 });
 
 /* Version und Änderungen – bei jeder neuen Version hier UND in sw.js (CACHE) anpassen */
-const APP_VERSION = '9.6';   // größere Änderung: erste Zahl +1 (z. B. 3.9 → 4.0), kleine Änderung: zweite Zahl +1 (3.9 → 3.10)
+const APP_VERSION = '9.7';   // größere Änderung: erste Zahl +1 (z. B. 3.9 → 4.0), kleine Änderung: zweite Zahl +1 (3.9 → 3.10)
 const CHANGES = [
+  ['9.7', '17.12.2026', ['Senden/Löschen: genaue Meldung, woran es scheitert (zu viele Anfragen, Serverfehler, offline, ntfy.sh blockiert)', 'Bearbeitungslink: nach dem Öffnen kein falsches „Geändert, noch nicht gesendet“ mehr; die erste Änderung gleicht sich jetzt auch mit dem anderen Absender ab']],
   ['9.6', '14.12.2026', ['Gespeichert: grauer Punkt, wenn nur die Vorbereitung ein- oder ausgeblendet wurde (am Plan selbst nichts geändert)']],
   ['9.5', '14.12.2026', ['Gespeichert: Punkt nur noch bei Bedarf – grün live, gelb ungesendete Änderungen, rot kurz nach Ende einer Live-Übertragung', 'Symbole in den Kacheln: Teilen-Symbol beim Absender, Schloss beim Empfänger; gerade geöffneter Plan hervorgehoben', '„geteilt“ dezent auf der Startseite beim Absender', 'Neu: „Duplizieren“ (ersetzt „Neue Kennung“) – mit Rückfrage zum Speichern und Namensvorschlag „Name 2“, „Name 3“ …', '„Löschen“ auch für gespeicherte, nicht geteilte Pläne – entfernt den Plan auch aus „Gespeichert“; beim Empfänger erscheint ein gelöschter Plan rot und durchgestrichen', 'Meldungen und Knöpfe passen auch auf schmale Bildschirme']],
   ['9.4', '14.12.2026', ['Gespeichert: vergangene Termine unter eigenem Trenner „vorbei“ (mit Datum), dann „ohne Datum“', 'Bereich „Gespeichert“ als eigene, deutlich abgesetzte Box mit Lesezeichen-Symbol']],
