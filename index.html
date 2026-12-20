@@ -57,6 +57,8 @@ h1{font:800 clamp(28px,4.6vw,44px)/1.05 "Red Hat Display",sans-serif;margin:0;te
 .setbtn[aria-pressed=false] .slash{display:inline}
 .setbtn[aria-pressed=false]{background:rgba(0,0,0,.16);border-style:dashed}
 .setbtn:disabled{opacity:.45;cursor:not-allowed}
+.binreset{display:none;margin:-8px 0 16px}body.binon .binreset{display:block}.binreset .btn.ghost{min-height:34px;padding:0 12px;font-size:14px;color:#c62828;border-color:rgba(198,40,40,.45)}body.binon .binreset+.liveinfo.saveinfo{margin-top:0}
+@media print{.binreset{display:none!important}}   /* nur im Bearbeitungsmodus der Verspätungen */
 .btn.danger{background:#c62828;color:#fff;border-color:#c62828}.btn.ghost.danger{background:transparent;color:#c62828;border-color:rgba(198,40,40,.45)}
 .liveinfo.chinfo.chdel{color:#c62828}.liveinfo.chinfo.chdel .ldot{background:#c62828}
 body.chgone header.top{filter:grayscale(1)}body.chgone #plan,body.chgone .sbar{opacity:.45;filter:grayscale(1)}
@@ -760,6 +762,7 @@ input[type=url].field::placeholder{color:light-dark(#b3b5bb,#6c6f77);opacity:1} 
    <p class="summary"><span id="summary"></span><span class="shrmark" id="shrMark" hidden title="Geteilt – du bist Absender und kannst den Plan bearbeiten"> · <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg>geteilt</span></p>
    <p class="liveinfo" id="liveInfo" hidden></p>
    <p class="liveinfo chinfo" id="chInfo" hidden></p>
+   <p class="binreset" id="binResetRow"><button type="button" class="btn ghost" id="binReset" title="Alle eingetragenen Verspätungen und alle „Bin da“/„Bin los“-Rückmeldungen zurücksetzen">Verspätungen zurücksetzen</button></p>
    <p class="liveinfo saveinfo" id="saveInfo" hidden><button type="button" id="planSave" title="Unter „Gespeichert“ ablegen – Änderungen werden danach automatisch mitgespeichert">Speichern</button></p>
    <a class="routebtn hide" id="placeLink" href="#" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Ort öffnen</a>
    <a class="routebtn hide" id="routeLink" href="#" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="19" r="2.5"/><circle cx="18" cy="5" r="2.5"/><path d="M8.5 19H16a3.5 3.5 0 0 0 0-7H8a3.5 3.5 0 0 1 0-7h7.5"/></svg>Route öffnen</a>
@@ -2490,7 +2493,7 @@ function render(){
   //  sonst wie gewohnt
   if(!c.rel){
     const ownEv = [];
-    S.forEach((x, k) => { if(ownA(k)) ownEv.push(2 * k + 1); if(ownL(k)) ownEv.push(2 * k + 2); if(rideCa(x)) ownEv.push(2 * k + 2.5); });
+    S.forEach((x, k) => { if(ownA(k)) ownEv.push(2 * k + 1, 2 * k + 2, 2 * k + 2.5); if(ownL(k)) ownEv.push(2 * k + 2); if(rideCa(x)) ownEv.push(2 * k + 2.5); });   // ca-Ankunft: Verspätungen an derselben Station (später los, Fahrt) gehören dazu – Folgezeiten zeigen sie nicht noch einmal
     const refs = {};
     const refC = a => {   // Plan, als gäbe es nur die Verspätungen bis einschließlich Zeitpunkt a
       if(refs[a]) return refs[a];
@@ -4271,13 +4274,24 @@ $('binBtn').addEventListener('click', () => {
   binMode = !binMode; syncBin(); render();
   if(binMode) toast(relMode ? `Ohne feste Uhrzeit gibt es kein „${am() ? 'Gestartet' : 'Bin da'}“.` : am() ? 'Tippe bei einem Punkt auf „Gestartet“ oder „Fertig“ oder stelle Verspätung bzw. früher dran direkt ein – die Zeiten danach passen sich an.' : 'Tippe unterwegs bei der Station auf „Bin da“ oder stelle Verspätung bzw. früher dran direkt ein – die Zeiten danach passen sich an.');
 });
+/* Die angetippte Stelle bleibt auf dem Bildschirm an ihrem Platz, auch wenn die Seite dadurch länger/kürzer wird */
+function keepSpot(x, y, fn){
+  const hit = document.elementFromPoint(x, y), li = hit && hit.closest('#plan > li');
+  const idx = li ? li.dataset.i : null;
+  const ref = li || (hit && hit.closest('section, .card, header, p, div')) || null, top0 = ref ? ref.getBoundingClientRect().top : 0;
+  fn();
+  const now = idx != null ? $('plan').querySelector(`:scope > li[data-i="${idx}"]`) : ref && ref.isConnected ? ref : null;
+  if(!now) return;
+  const d = now.getBoundingClientRect().top - top0;
+  if(Math.abs(d) > 0.5) window.scrollBy({top: d, left: 0, behavior: 'instant'});
+}
 // Zweimal schnell auf den Bildschirm tippen (nicht auf Knöpfe/Felder): Verspätung/früher dran ein- bzw. ausblenden – wie der Knopf „Bin da“
 { let t0 = 0, x0 = 0, y0 = 0;
   document.querySelector('main.band').addEventListener('pointerup', e => {
     if(e.pointerType === 'mouse' && e.button > 0) return;
     if(e.target.closest('button, a, input, select, textarea, label, summary, [contenteditable], .sbar, #split') || $('sheet').open){ t0 = 0; return; }
     const now = e.timeStamp, near = Math.hypot(e.clientX - x0, e.clientY - y0) < 40;
-    if(t0 && now - t0 < 380 && near){ t0 = 0; if(!chRecv()) $('binBtn').click(); return; }
+    if(t0 && now - t0 < 380 && near){ t0 = 0; if(!chRecv()) keepSpot(e.clientX, e.clientY, () => $('binBtn').click()); return; }
     t0 = now; x0 = e.clientX; y0 = e.clientY;
   });
 }
@@ -4320,6 +4334,21 @@ $('plan').addEventListener('click', e => {
   const what = st.bin === 'los' || st.go ? 'los' : am() && s && s.type === 'end' ? 'fertig' : am() ? 'gestartet' : 'da';
   toast(diff > 0 ? `${dur(diff)} später ${what} als geplant – Zeiten danach angepasst.` : diff < 0 ? `${dur(-diff)} früher ${what} – Zeiten danach angepasst.` : `Pünktlich ${what}.`,
     'Rückgängig', () => { if(useLos){ state.losLate = before; state.losKnown = kWas; } else { s.wdelay = before; s.knownA = kWas; } renderStations(); update(); });
+});
+/* Alle Verspätungen und Rückmeldungen („Bin da“, „Bin los“, „Gestartet“, „Fertig“ …) zurücksetzen – mit Rückgängig */
+const BIN_KEYS = ['delay', 'wdelay', 'rdelay', 'knownA', 'knownD', 'knownL', 'knownR'];
+$('binReset').addEventListener('click', () => {
+  if(!binMode) return;
+  const any = state.stations.some(s => BIN_KEYS.some(k => s[k])) || !!state.losLate || !!state.losKnown;
+  if(!any){ toast(am() ? 'Es sind keine Verspätungen oder Rückmeldungen eingetragen.' : 'Es sind keine Verspätungen und kein „Bin da“ eingetragen.'); return; }
+  const before = {st: state.stations.map(s => BIN_KEYS.map(k => s[k])), ll: state.losLate, lk: state.losKnown};
+  state.stations.forEach(s => BIN_KEYS.forEach(k => { s[k] = k.startsWith('known') ? false : 0; }));
+  state.losLate = 0; state.losKnown = false;
+  renderStations(); update();
+  toast('Alle Verspätungen und Rückmeldungen zurückgesetzt.', 'Rückgängig', () => {
+    state.stations.forEach((s, i) => { const v = before.st[i]; if(v) BIN_KEYS.forEach((k, j) => { if(v[j] !== undefined) s[k] = v[j]; }); });
+    state.losLate = before.ll; state.losKnown = before.lk; renderStations(); update();
+  });
 });
 syncBin();
 
@@ -4521,8 +4550,9 @@ $('prepBtn').addEventListener('click', () => {
 });
 
 /* Version und Änderungen – bei jeder neuen Version hier UND in sw.js (CACHE) anpassen */
-const APP_VERSION = '9.8';   // größere Änderung: erste Zahl +1 (z. B. 3.9 → 4.0), kleine Änderung: zweite Zahl +1 (3.9 → 3.10)
+const APP_VERSION = '9.9';   // größere Änderung: erste Zahl +1 (z. B. 3.9 → 4.0), kleine Änderung: zweite Zahl +1 (3.9 → 3.10)
 const CHANGES = [
+  ['9.9', '20.12.2026', ['Neu: „Verspätungen zurücksetzen“ – im Bearbeitungsmodus der Verspätungen; löscht alle Verspätungen und Rückmeldungen (mit Rückgängig)', 'Doppeltippen: die angetippte Stelle bleibt auf dem Bildschirm an ihrem Platz', 'Ungefähre Zeiten: eine an der ca.-Station eingetragene Verspätung (z. B. „später los“) erscheint bei folgenden ca.-Zeiten nicht noch einmal']],
   ['9.8', '17.12.2026', ['Senden an ntfy.sh mit Ausweichweg: blockiert der Browser die normale Anfrage (z. B. durch einen Werbe- oder Tracking-Blocker), wird automatisch ein zweiter, vereinfachter Weg versucht']],
   ['9.7', '17.12.2026', ['Senden/Löschen: genaue Meldung, woran es scheitert (zu viele Anfragen, Serverfehler, offline, ntfy.sh blockiert)', 'Bearbeitungslink: nach dem Öffnen kein falsches „Geändert, noch nicht gesendet“ mehr; die erste Änderung gleicht sich jetzt auch mit dem anderen Absender ab']],
   ['9.6', '14.12.2026', ['Gespeichert: grauer Punkt, wenn nur die Vorbereitung ein- oder ausgeblendet wurde (am Plan selbst nichts geändert)']],
